@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 
 interface LoadingSpinnerProps {
   size?: "sm" | "md" | "lg";
@@ -8,8 +9,9 @@ interface LoadingSpinnerProps {
 
 export default function LoadingSpinner({
   size = "md",
-  message = "Carregando...",
+  message,
 }: LoadingSpinnerProps) {
+  const { t } = useTranslation();
   const sizeClasses = {
     sm: "w-4 h-4",
     md: "w-8 h-8",
@@ -27,14 +29,14 @@ export default function LoadingSpinner({
         <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-primary animate-spin"></div>
       </motion.div>
 
-      {message && (
+      {(message ?? t("common.loading")) && (
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
           className="text-muted-foreground text-sm"
         >
-          {message}
+          {message ?? t("common.loading")}
         </motion.p>
       )}
     </div>

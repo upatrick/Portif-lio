@@ -11,12 +11,12 @@ export default function Header() {
   const { t } = useTranslation();
 
   const navItems = [
-    { href: "#hero", label: t("header.nav.home"), icon: Sparkles },
-    { href: "#about", label: t("header.nav.about"), icon: User },
-    { href: "#experience", label: t("header.nav.experience"), icon: Briefcase },
-    { href: "#projects", label: t("header.nav.projects"), icon: Briefcase },
-    { href: "#skills", label: t("header.nav.skills"), icon: Code },
-    { href: "#contact", label: t("header.nav.contact"), icon: Mail },
+    { href: "#hero", label: t("header.nav.home"), mobileDescription: t("header.mobileNav.home"), icon: Sparkles },
+    { href: "#about", label: t("header.nav.about"), mobileDescription: t("header.mobileNav.about"), icon: User },
+    { href: "#experience", label: t("header.nav.experience"), mobileDescription: t("header.mobileNav.experience"), icon: Briefcase },
+    { href: "#projects", label: t("header.nav.projects"), mobileDescription: t("header.mobileNav.projects"), icon: Briefcase },
+    { href: "#skills", label: t("header.nav.skills"), mobileDescription: t("header.mobileNav.skills"), icon: Code },
+    { href: "#contact", label: t("header.nav.contact"), mobileDescription: t("header.mobileNav.contact"), icon: Mail },
   ];
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
@@ -136,7 +136,7 @@ export default function Header() {
               variant="ghost"
               size="icon"
               onClick={() => setIsOpen(!isOpen)}
-              aria-label="Toggle menu"
+              aria-label={t("header.menuToggle")}
               className="h-10 w-10 bg-background/50 backdrop-blur-sm border border-border/50 hover:bg-primary/10 hover:border-primary/30 transition-all duration-300"
             >
               <AnimatePresence mode="wait">
@@ -204,8 +204,7 @@ export default function Header() {
                     <div className="text-left">
                       <div className="font-medium">{item.label}</div>
                       <div className="text-xs text-muted-foreground mt-0.5">
-                        {item.href.substring(1).charAt(0).toUpperCase() +
-                          item.href.substring(1).slice(1)}
+                        {item.mobileDescription}
                       </div>
                     </div>
 

@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Sun, Moon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "./ui/button";
 
 export default function ThemeToggle() {
+  const { t } = useTranslation();
   const [theme, setTheme] = useState<"dark" | "light">("light");
 
   useEffect(() => {
@@ -42,7 +44,9 @@ export default function ThemeToggle() {
       size="icon"
       onClick={toggleTheme}
       className="relative overflow-hidden"
-      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+      aria-label={t("theme.switchTo", {
+        mode: t(theme === "dark" ? "theme.modes.light" : "theme.modes.dark"),
+      })}
     >
       <motion.div
         initial={false}
@@ -68,7 +72,7 @@ export default function ThemeToggle() {
         <Moon className="h-4 w-4" />
       </motion.div>
 
-      <span className="sr-only">Toggle theme</span>
+      <span className="sr-only">{t("theme.toggle")}</span>
     </Button>
   );
 }

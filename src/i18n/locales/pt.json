@@ -5,10 +5,19 @@
       "about": "Sobre",
       "experience": "Experiência",
       "projects": "Projetos",
-      "skills": "Skills",
+      "skills": "Habilidades",
       "contact": "Contato"
     },
-    "mobileFooter": "Navegue pelo portfólio e conheça meus trabalhos"
+    "mobileFooter": "Navegue pelo portfólio e conheça meus trabalhos",
+    "mobileNav": {
+      "home": "Página inicial",
+      "about": "Conheça minha trajetória",
+      "experience": "Minha experiência profissional",
+      "projects": "Projetos em andamento",
+      "skills": "Tecnologias e ferramentas",
+      "contact": "Entre em contato"
+    },
+    "menuToggle": "Alternar menu"
   },
   "hero": {
     "badge": "Disponível para novos projetos",
@@ -17,7 +26,7 @@
       "line2": "Desenvolvedor",
       "line3": "Fullstack"
     },
-    "description": "Eu construo interfaces modernas, rápidas e acessíveis. Foco em React, TypeScript e experiências elegantes que fazem a diferença.",
+    "description": "Crio experiências digitais modernas, intuitivas e acessíveis, unindo design e tecnologia para desenvolver aplicações rápidas, funcionais e escaláveis. Foco em React, TypeScript e interfaces que combinam estética, desempenho e usabilidade.",
     "buttons": {
       "viewProjects": "Ver Projetos",
       "contact": "Entre em Contato"
@@ -29,7 +38,7 @@
     },
     "profile": {
       "name": "Patrick Dutra",
-      "title": "Fullstack Developer",
+      "title": "Desenvolvedor Fullstack",
       "buttons": {
         "cv": "CV",
         "email": "Email"
@@ -41,7 +50,8 @@
     "title": "Desenvolvedor Fullstack",
     "subtitle": "Transformando ideias complexas em experiências digitais simples e elegantes.",
     "greeting": "Olá! Sou o Patrick",
-    "description1": "Desenvolvedor fullstack com mais de 3 anos de experiência criando interfaces modernas e acessíveis. Especializado em React, TypeScript, design systems, Node.js, Express, Docker e bancos de dados., transformo ideias complexas em experiências digitais simples e elegantes.",
+    "imageAlt": "Foto de perfil de Patrick Dutra",
+    "description1": "Desenvolvedor fullstack com mais de 4 anos de experiência criando interfaces modernas e acessíveis. Especializado em React, TypeScript, design systems, Node.js, Express, Docker e bancos de dados, transformo ideias complexas em experiências digitais simples e elegantes.",
     "description2": "Minha paixão está em combinar tecnologia de ponta com design centrado no usuário, sempre buscando a perfeição em cada detalhe. Quando não estou codando, você me encontra explorando novas tecnologias ou contribuindo para projetos open source.",
     "buttons": {
       "contact": "Vamos Conversar",
@@ -78,6 +88,7 @@
     "quickStats": {
       "response": "Resposta Rápida",
       "availability": "Disponibilidade",
+      "fullTime": "Tempo integral",
       "projects": "Projetos"
     },
     "info": {
@@ -95,7 +106,7 @@
       },
       "location": {
         "label": "Localização",
-        "value": "São Jose dos Campos, SP",
+        "value": "São José dos Campos, SP",
         "description": "Disponível para projetos remotos"
       }
     },
@@ -121,6 +132,7 @@
         "sending": "Enviando Mensagem..."
       },
       "success": "Mensagem enviada com sucesso! Entrarei em contato em até 24 horas.",
+      "sendFailed": "Falha ao enviar mensagem. Tente novamente.",
       "errors": {
         "nameMin": "Nome deve ter pelo menos 2 caracteres",
         "emailInvalid": "Email inválido",
@@ -131,11 +143,109 @@
   },
   "theme": {
     "toggle": "Alternar tema",
-    "switchTo": "Mudar para modo {{mode}}"
+    "switchTo": "Mudar para modo {{mode}}",
+    "modes": {
+      "light": "claro",
+      "dark": "escuro"
+    }
+  },
+  "common": {
+    "loading": "Carregando..."
+  },
+  "errorFallback": {
+    "title": "Ops! Algo deu errado",
+    "description": "Desculpe pelo inconveniente. Ocorreu um erro inesperado.",
+    "technicalDetails": "Detalhes técnicos",
+    "tryAgain": "Tentar novamente",
+    "reload": "Recarregar página",
+    "home": "Ir para início",
+    "contact": "Se o problema persistir, entre em contato conosco."
+  },
+  "seo": {
+    "title": "Patrick Dutra - Desenvolvedor Fullstack",
+    "description": "Desenvolvedor fullstack focado em criar experiências digitais excepcionais. Especialista em React, TypeScript, Three.js e design moderno.",
+    "siteName": "Patrick Dutra - Portfólio",
+    "language": "pt-BR",
+    "occupation": "Desenvolvedor Fullstack"
   },
   "language": {
     "toggle": "Alternar idioma",
-    "switchTo": "Mudar para {{language}}"
+    "switchTo": "Mudar para {{language}}",
+    "names": {
+      "english": "Inglês",
+      "portuguese": "Português"
+    }
+  },
+  "experience": {
+    "title": "Experiências Profissionais",
+    "subtitle": "Minha trajetória profissional no desenvolvimento de soluções digitais e suporte administrativo.",
+    "current": "Atual",
+    "linkedin": "Ver detalhes no LinkedIn",
+    "items": {
+      "jnjAssistant": {
+        "position": "Auxiliar Administrativo (Jovem Aprendiz)",
+        "period": "jul de 2021 – dez de 2022 · 1 ano e 6 meses",
+        "description": "Apoio administrativo, controle de planilhas, organização de relatórios e suporte a áreas operacionais."
+      },
+      "jnjDeveloper": {
+        "position": "Desenvolvedor Estagiário",
+        "period": "jan de 2023 – dez de 2024 · 2 anos",
+        "description": "Durante minha atuação como desenvolvedor na Johnson & Johnson, colaborei com equipes multidisciplinares no planejamento, desenvolvimento e entrega de soluções de software alinhadas aos objetivos estratégicos da empresa. Essa experiência aprimorou minha capacidade de comunicação, resolução de problemas em grupo e colaboração entre diferentes áreas, resultando em projetos mais eficientes e de alta qualidade."
+      },
+      "estrelaDeveloper": {
+        "position": "Desenvolvedor Júnior",
+        "period": "jan de 2025 – presente",
+        "description": "Desenvolvimento de soluções web internas utilizando React, Next.js e integração com APIs REST. Participei de todo o ciclo de desenvolvimento full stack, desde o planejamento até a entrega, com foco em performance, escalabilidade e melhoria contínua da experiência do usuário."
+      }
+    }
+  },
+  "skills": {
+    "badge": "Habilidades Técnicas",
+    "title": "Stack Tecnológica",
+    "description": "Tecnologias e ferramentas que utilizo para criar experiências digitais excepcionais e soluções inovadoras.",
+    "categories": {
+      "frontend": "Desenvolvimento Frontend",
+      "styling": "Estilo e Design",
+      "mobile": "Mobile e Responsividade",
+      "backend": "Backend e Ferramentas",
+      "devops": "DevOps e Nuvem",
+      "versionControl": "Controle de Versão"
+    },
+    "achievements": {
+      "projects": "Projetos Concluídos",
+      "years": "Anos de Experiência",
+      "clients": "Clientes Satisfeitos"
+    },
+    "skillNames": {
+      "responsiveDesign": "Design Responsivo"
+    },
+    "favorites": "Ferramentas e Tecnologias Favoritas",
+    "studying": "Estudando",
+    "tools": {
+      "performance": "Desempenho"
+    }
+  },
+  "footer": {
+    "description": "Desenvolvedor fullstack focado em criar experiências digitais excepcionais e interfaces que fazem a diferença no mundo tech.",
+    "stats": {
+      "projects": "Projetos",
+      "coffee": "Cafés",
+      "commits": "Commits"
+    },
+    "navigation": "Navegação",
+    "services": "Serviços",
+    "serviceItems": {
+      "web": "Desenvolvimento Web",
+      "design": "UI/UX Design",
+      "consulting": "Consultoria",
+      "mentoring": "Mentoria"
+    },
+    "quickContact": "Contato Rápido",
+    "phone": "Telefone",
+    "location": "Localização",
+    "locationValue": "São José dos Campos, SP",
+    "copyright": "Todos os direitos reservados.",
+    "backToTop": "Voltar ao topo"
   },
   "projects": {
     "title": {

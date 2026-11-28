@@ -4,11 +4,12 @@ import { useTranslation } from "react-i18next";
 import { Button } from "./ui/button";
 
 export default function LanguageToggle() {
-  const { i18n } = useTranslation();
-  const currentLanguage = i18n.language;
+  const { i18n, t } = useTranslation();
+  const currentLanguage = i18n.resolvedLanguage || i18n.language;
+  const isPortuguese = currentLanguage.startsWith("pt");
 
   const toggleLanguage = () => {
-    const newLanguage = currentLanguage === "pt" ? "en" : "pt";
+    const newLanguage = isPortuguese ? "en" : "pt";
     i18n.changeLanguage(newLanguage);
   };
 
@@ -18,13 +19,15 @@ export default function LanguageToggle() {
       size="icon"
       onClick={toggleLanguage}
       className="relative overflow-hidden"
-      aria-label={`Switch to ${currentLanguage === "pt" ? "English" : "Portuguese"}`}
+      aria-label={t("language.switchTo", {
+        language: t(isPortuguese ? "language.names.english" : "language.names.portuguese"),
+      })}
     >
       <motion.div
         initial={false}
         animate={{
-          scale: currentLanguage === "pt" ? 1 : 0,
-          rotate: currentLanguage === "pt" ? 0 : 180,
+          scale: isPortuguese ? 1 : 0,
+          rotate: isPortuguese ? 0 : 180,
         }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
         className="absolute inset-0 flex items-center justify-center text-lg"
@@ -35,8 +38,8 @@ export default function LanguageToggle() {
       <motion.div
         initial={false}
         animate={{
-          scale: currentLanguage === "en" ? 1 : 0,
-          rotate: currentLanguage === "en" ? 0 : -180,
+          scale: isPortuguese ? 0 : 1,
+          rotate: isPortuguese ? -180 : 0,
         }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
         className="absolute inset-0 flex items-center justify-center text-lg"
@@ -44,7 +47,7 @@ export default function LanguageToggle() {
         🇺🇸
       </motion.div>
 
-      <span className="sr-only">Toggle language</span>
+      <span className="sr-only">{t("language.toggle")}</span>
     </Button>
   );
 }

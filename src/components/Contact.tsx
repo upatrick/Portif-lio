@@ -84,7 +84,7 @@ export default function Contact() {
 
   const quickStats = [
     { icon: MessageSquare, label: t("contact.quickStats.response"), value: "< 24h" },
-    { icon: Clock, label: t("contact.quickStats.availability"), value: "Full-time" },
+    { icon: Clock, label: t("contact.quickStats.availability"), value: t("contact.quickStats.fullTime") },
     { icon: Heart, label: t("contact.quickStats.projects"), value: "30" },
   ];
   const {
@@ -118,7 +118,7 @@ export default function Contact() {
       reset();
     } catch (error) {
       console.error("EmailJS error:", error);
-      throw new Error("Falha ao enviar mensagem. Tente novamente.");
+      throw new Error(t("contact.form.sendFailed"));
     }
   };
 

@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { useTranslation } from "react-i18next";
 
 interface SEOProps {
   title?: string;
@@ -13,8 +14,8 @@ interface SEOProps {
 }
 
 export default function SEO({
-  title = "Patrick Dutra - Desenvolvedor Fullstack",
-  description = "Desenvolvedor fullstack focado em criar experiências digitais excepcionais. Especialista em React, TypeScript, Three.js e design moderno.",
+  title,
+  description,
   image = "/sparkles-gradient.svg",
   url = "https://patrickdutra.com",
   type = "website",
@@ -31,20 +32,23 @@ export default function SEO({
   publishedTime,
   modifiedTime,
 }: SEOProps) {
-  const siteName = "Patrick Dutra - Portfolio";
+  const { t } = useTranslation();
+  const pageTitle = title ?? t("seo.title");
+  const pageDescription = description ?? t("seo.description");
+  const siteName = t("seo.siteName");
 
   return (
     <Helmet>
       {/* Basic meta tags */}
-      <title>{title}</title>
-      <meta name="description" content={description} />
+      <title>{pageTitle}</title>
+      <meta name="description" content={pageDescription} />
       <meta name="keywords" content={keywords.join(", ")} />
       <meta name="author" content={author} />
       <link rel="canonical" href={url} />
 
       {/* Open Graph */}
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
+      <meta property="og:title" content={pageTitle} />
+      <meta property="og:description" content={pageDescription} />
       <meta property="og:image" content={image} />
       <meta property="og:url" content={url} />
       <meta property="og:type" content={type} />
@@ -60,7 +64,7 @@ export default function SEO({
 
       {/* Additional meta tags */}
       <meta name="robots" content="index, follow" />
-      <meta name="language" content="Portuguese" />
+      <meta name="language" content={t("seo.language")} />
       <meta name="revisit-after" content="7 days" />
       <meta name="theme-color" content="#000000" />
 
@@ -72,7 +76,7 @@ export default function SEO({
           name: author,
           url: url,
           image: image,
-          description: description,
+          description: pageDescription,
           sameAs: [
             "https://github.com/upatrick",
             "https://www.linkedin.com/feed/update/urn:li:activity:7027077877246377984",
@@ -80,7 +84,7 @@ export default function SEO({
           knowsAbout: keywords,
           hasOccupation: {
             "@type": "Occupation",
-            name: "Desenvolvedor Fullstack",
+            name: t("seo.occupation"),
             occupationLocation: {
               "@type": "City",
               name: "São Paulo",

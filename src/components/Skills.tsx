@@ -15,10 +15,11 @@ import {
   Star,
 } from "lucide-react";
 import { Card, CardContent } from "./ui/card";
+import { useTranslation } from "react-i18next";
 
 const skillCategories = [
   {
-    title: "Frontend Development",
+    titleKey: "skills.categories.frontend",
     icon: Code2,
     gradient: "from-blue-500 to-cyan-500",
     skills: [
@@ -29,7 +30,7 @@ const skillCategories = [
     ],
   },
   {
-    title: "Styling & Design",
+    titleKey: "skills.categories.styling",
     icon: Palette,
     gradient: "from-purple-500 to-pink-500",
     skills: [
@@ -40,7 +41,7 @@ const skillCategories = [
     ],
   },
   {
-    title: "Mobile & Responsive",
+    titleKey: "skills.categories.mobile",
     icon: Smartphone,
     gradient: "from-green-500 to-emerald-500",
     skills: [
@@ -50,7 +51,7 @@ const skillCategories = [
     ],
   },
   {
-    title: "Backend & Tools",
+    titleKey: "skills.categories.backend",
     icon: Database,
     gradient: "from-orange-500 to-red-500",
     skills: [
@@ -62,17 +63,17 @@ const skillCategories = [
     ],
   },
   {
-    title: "DevOps & Cloud",
+    titleKey: "skills.categories.devops",
     icon: Cloud,
     gradient: "from-indigo-500 to-blue-500",
+    statusKey: "skills.studying",
     skills: [
-      { name: "AWS", level: 70, icon: "☁️" },
+      { name: "AWS", level: 30, icon: "☁️" },
       { name: "Vercel", level: 90, icon: "▲" },
-      { name: "Docker", level: 65, icon: "🐳" },
     ],
   },
   {
-    title: "Version Control",
+    titleKey: "skills.categories.versionControl",
     icon: GitBranch,
     gradient: "from-gray-500 to-slate-500",
     skills: [
@@ -87,20 +88,26 @@ const tools = [
   { name: "VS Code", icon: "💻", color: "text-blue-500" },
   { name: "Figma", icon: Figma, color: "text-purple-500" },
   { name: "Git", icon: GitBranch, color: "text-orange-500" },
+  { name: "GitHub", icon: "🐙", color: "text-gray-800" },
   { name: "Vercel", icon: Cloud, color: "text-black" },
   { name: "Performance", icon: Zap, color: "text-yellow-500" },
   { name: "JavaScript", icon: "💛", color: "text-yellow-500" },
+  { name: "PHP", icon: "🐘", color: "text-indigo-500" },
+  { name: "TypeScript", icon: "🔷", color: "text-blue-600" },
+  { name: "Node.js", icon: "🟢", color: "text-green-600" },
+  { name: "Tailwind CSS", icon: "🎨", color: "text-cyan-500" },
   { name: "React", icon: "⚛️", color: "text-blue-500" },
-  { name: "SQL", icon: "🗄️", color: "text-green-500" },
 ];
 
 const achievements = [
-  { icon: Award, title: "Projetos Completados", value: "30+", color: "text-yellow-500" },
-  { icon: Star, title: "Anos de Experiência", value: "3+", color: "text-blue-500" },
-  { icon: Target, title: "Clientes Satisfeitos", value: "100%", color: "text-green-500" },
+  { icon: Award, titleKey: "skills.achievements.projects", value: "20+", color: "text-yellow-500" },
+  { icon: Star, titleKey: "skills.achievements.years", value: "4+", color: "text-blue-500" },
+  { icon: Target, titleKey: "skills.achievements.clients", value: "100%", color: "text-green-500" },
 ];
 
 const Skills = memo(function Skills() {
+  const { t } = useTranslation();
+
   return (
     <section
       id="skills"
@@ -123,14 +130,13 @@ const Skills = memo(function Skills() {
             className="inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r from-primary/10 to-purple-500/10 text-primary text-sm font-medium border border-primary/20 mb-4"
           >
             <Sparkles className="w-4 h-4 mr-2 animate-pulse" />
-            Habilidades Técnicas
+            {t("skills.badge")}
           </motion.div>
           <h2 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-primary to-purple-500 bg-clip-text text-transparent">
-            Stack Tecnológica
+            {t("skills.title")}
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Tecnologias e ferramentas que utilizo para criar experiências digitais
-            excepcionais e soluções inovadoras.
+            {t("skills.description")}
           </p>
         </motion.div>
 
@@ -144,7 +150,7 @@ const Skills = memo(function Skills() {
         >
           {achievements.map((achievement, index) => (
             <motion.div
-              key={achievement.title}
+              key={achievement.titleKey}
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
@@ -160,7 +166,9 @@ const Skills = memo(function Skills() {
               <div className="text-3xl font-bold text-primary mb-1">
                 {achievement.value}
               </div>
-              <div className="text-sm text-muted-foreground">{achievement.title}</div>
+              <div className="text-sm text-muted-foreground">
+                {t(achievement.titleKey)}
+              </div>
             </motion.div>
           ))}
         </motion.div>
@@ -169,7 +177,7 @@ const Skills = memo(function Skills() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {skillCategories.map((category, categoryIndex) => (
             <motion.div
-              key={category.title}
+              key={category.titleKey}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -186,8 +194,17 @@ const Skills = memo(function Skills() {
                       <category.icon className="h-6 w-6 text-white" />
                     </div>
                     <h3 className="font-semibold text-lg group-hover:text-primary transition-colors">
-                      {category.title}
+                      {t(category.titleKey)}
                     </h3>
+                    {"statusKey" in category && (
+                      <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full border border-indigo-500/20 bg-gradient-to-r from-indigo-500/10 to-blue-500/10 px-2.5 py-1 text-[11px] font-semibold text-indigo-600 shadow-sm dark:text-indigo-300">
+                        <span className="relative flex h-2 w-2">
+                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-indigo-400 opacity-60" />
+                          <span className="relative inline-flex h-2 w-2 rounded-full bg-indigo-500" />
+                        </span>
+                        {t(category.statusKey)}
+                      </span>
+                    )}
                   </div>
 
                   <div className="space-y-4">
@@ -203,7 +220,11 @@ const Skills = memo(function Skills() {
                         <div className="flex justify-between items-center">
                           <div className="flex items-center gap-2">
                             <span className="text-lg">{skill.icon}</span>
-                            <span className="font-medium text-sm">{skill.name}</span>
+                            <span className="font-medium text-sm">
+                              {skill.name === "Responsive Design"
+                                ? t("skills.skillNames.responsiveDesign")
+                                : skill.name}
+                            </span>
                           </div>
                           <span className="text-xs text-muted-foreground font-medium">
                             {skill.level}%
@@ -244,7 +265,7 @@ const Skills = memo(function Skills() {
           className="text-center"
         >
           <h3 className="text-2xl font-semibold mb-8 text-foreground">
-            Ferramentas & Tecnologias Favoritas
+            {t("skills.favorites")}
           </h3>
           <div className="flex flex-wrap justify-center gap-4">
             {tools.map((tool, index) => (
@@ -253,21 +274,36 @@ const Skills = memo(function Skills() {
                 initial={{ opacity: 0, scale: 0.8, rotate: -10 }}
                 whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: 0.8, duration: 0.5, type: "spring", stiffness: 300 }}
-                whileHover={{ scale: 1.1, rotate: 5 }}
-                className="group flex items-center gap-3 px-6 py-3 bg-background/50 backdrop-blur-sm rounded-2xl border border-border/50 hover:shadow-xl hover:border-primary/30"
+                transition={{
+                  delay: 0.8 + index * 0.04,
+                  duration: 0.08,
+                  type: "tween",
+                  ease: "easeOut",
+                }}
+                whileHover={{
+                  y: -8,
+                  scale: 1.12,
+                  rotate: index % 2 === 0 ? 3 : -3,
+                  boxShadow: "0 20px 40px rgba(99, 102, 241, 0.18)",
+                  transition: { duration: 0.12, ease: "easeOut" },
+                }}
+                whileTap={{ scale: 0.96 }}
+                className="group flex items-center gap-3 px-6 py-3 bg-background/50 backdrop-blur-sm rounded-2xl border border-border/50 hover:border-primary/50 transition-[border-color,background-color] duration-300 cursor-default"
               >
                 {typeof tool.icon === "string" ? (
-                  <span className="text-2xl group-hover:scale-110 transition-transform">
+                  <span className="text-2xl group-hover:scale-125 group-hover:-rotate-12 transition-all duration-300">
                     {tool.icon}
                   </span>
                 ) : (
-                  <tool.icon
-                    className={`h-5 w-5 ${tool.color} group-hover:scale-110 transition-transform`}
-                  />
+                  <motion.div
+                    whileHover={{ rotate: 360, scale: 1.25 }}
+                    transition={{ duration: 0.6, ease: "easeOut" }}
+                  >
+                    <tool.icon className={`h-5 w-5 ${tool.color}`} />
+                  </motion.div>
                 )}
                 <span className="font-medium text-sm group-hover:text-primary transition-colors">
-                  {tool.name}
+                  {tool.name === "Performance" ? t("skills.tools.performance") : tool.name}
                 </span>
               </motion.div>
             ))}

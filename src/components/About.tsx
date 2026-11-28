@@ -244,7 +244,7 @@ export default function About() {
                   <div className="w-80 h-80 mx-auto rounded-2xl bg-gradient-to-br from-primary/20 to-purple-500/20 border border-border/50 flex items-center justify-center shadow-2xl overflow-hidden backdrop-blur-sm">
                     <img
                       src="/TS-284.jpg"
-                      alt="Foto de perfil"
+                      alt={t("about.imageAlt")}
                       className="w-full h-full object-cover"
                       style={{
                         transform: "scale(1.2)",
@@ -344,7 +344,7 @@ export default function About() {
                     whileHover={{ scale: 1.1 }}
                     transition={{ duration: 0.2 }}
                   >
-                    3+
+                    4+
                   </motion.div>
                   <div className="text-sm text-muted-foreground">
                     {t("about.stats.years")}

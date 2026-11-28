@@ -23,7 +23,7 @@ export default function Hero() {
   const isMobile = useMemo(() => {
     return (
       /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-        navigator.userAgent
+        navigator.userAgent,
       ) || window.innerWidth < 768
     );
   }, []);
@@ -257,7 +257,7 @@ export default function Hero() {
                 className="text-center p-2 sm:p-3 md:p-4 bg-background/50 backdrop-blur-sm rounded-xl border border-border/50 hover:shadow-xl transition-all duration-300 cursor-pointer"
               >
                 <div className="text-lg sm:text-xl md:text-2xl font-bold text-primary">
-                  30+
+                  20+
                 </div>
                 <div className="text-[10px] sm:text-xs md:text-sm text-muted-foreground">
                   {t("hero.stats.projects")}
@@ -268,7 +268,7 @@ export default function Hero() {
                 className="text-center p-2 sm:p-3 md:p-4 bg-background/50 backdrop-blur-sm rounded-xl border border-border/50 hover:shadow-xl transition-all duration-300 cursor-pointer"
               >
                 <div className="text-lg sm:text-xl md:text-2xl font-bold text-primary">
-                  3+
+                  +
                 </div>
                 <div className="text-[10px] sm:text-xs md:text-sm text-muted-foreground">
                   {t("hero.stats.experience")}
@@ -345,7 +345,7 @@ export default function Hero() {
                     ))}
                   </div>
                   <div className="flex justify-center gap-1 sm:gap-1.5 md:gap-2 flex-wrap">
-                    {["MongoDB", "Git", "Php"].map((tech, index) => (
+                    {["MongoDB", "Git", "PHP"].map((tech, index) => (
                       <motion.span
                         key={tech}
                         initial={{ opacity: 0, scale: 0.8 }}

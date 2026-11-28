@@ -8,7 +8,16 @@
       "skills": "Skills",
       "contact": "Contact"
     },
-    "mobileFooter": "Browse the portfolio and discover my work"
+    "mobileFooter": "Browse the portfolio and discover my work",
+    "mobileNav": {
+      "home": "Go to homepage",
+      "about": "Get to know me",
+      "experience": "My professional experience",
+      "projects": "Projects in progress",
+      "skills": "Technologies and tools",
+      "contact": "Get in touch"
+    },
+    "menuToggle": "Toggle menu"
   },
   "hero": {
     "badge": "Available for new projects",
@@ -17,7 +26,7 @@
       "line2": "Developer",
       "line3": "Fullstack"
     },
-    "description": "I build modern, fast, and accessible interfaces. Focused on React, TypeScript, and elegant experiences that make a difference.",
+    "description": "I create modern, intuitive, and accessible digital experiences, bringing design and technology together to build fast, functional, and scalable applications. Focused on React, TypeScript, and interfaces that balance aesthetics, performance, and usability.",
     "buttons": {
       "viewProjects": "View Projects",
       "contact": "Get in Touch"
@@ -41,7 +50,8 @@
     "title": "Fullstack Developer",
     "subtitle": "Transforming complex ideas into simple and elegant digital experiences.",
     "greeting": "Hello! I'm Patrick",
-    "description1": "Fullstack developer with over 3 years of experience creating modern and accessible interfaces. Specialized in React, TypeScript, design systems, Node.js, Express, Docker, and databases, I transform complex ideas into simple and elegant digital experiences.",
+    "imageAlt": "Profile photo of Patrick Dutra",
+    "description1": "Full-stack developer with over 4 years of experience creating modern and accessible interfaces. Specialized in React, TypeScript, design systems, Node.js, Express, Docker, and databases, I transform complex ideas into simple and elegant digital experiences.",
     "description2": "My passion lies in combining cutting-edge technology with user-centered design, always seeking perfection in every detail. When I'm not coding, you'll find me exploring new technologies or contributing to open source projects.",
     "buttons": {
       "contact": "Let's Talk",
@@ -78,6 +88,7 @@
     "quickStats": {
       "response": "Quick Response",
       "availability": "Availability",
+      "fullTime": "Full-time",
       "projects": "Projects"
     },
     "info": {
@@ -95,7 +106,7 @@
       },
       "location": {
         "label": "Location",
-        "value": "São Paulo, Brazil",
+        "value": "São José dos Campos, Brazil",
         "description": "Available for remote projects"
       }
     },
@@ -121,6 +132,7 @@
         "sending": "Sending Message..."
       },
       "success": "Message sent successfully! I'll get back to you within 24 hours.",
+      "sendFailed": "Failed to send the message. Please try again.",
       "errors": {
         "nameMin": "Name must be at least 2 characters",
         "emailInvalid": "Invalid email",
@@ -131,11 +143,109 @@
   },
   "theme": {
     "toggle": "Toggle theme",
-    "switchTo": "Switch to {{mode}} mode"
+    "switchTo": "Switch to {{mode}} mode",
+    "modes": {
+      "light": "light",
+      "dark": "dark"
+    }
+  },
+  "common": {
+    "loading": "Loading..."
+  },
+  "errorFallback": {
+    "title": "Oops! Something went wrong",
+    "description": "Sorry for the inconvenience. An unexpected error occurred.",
+    "technicalDetails": "Technical details",
+    "tryAgain": "Try again",
+    "reload": "Reload page",
+    "home": "Go to homepage",
+    "contact": "If the problem persists, please contact us."
+  },
+  "seo": {
+    "title": "Patrick Dutra - Full-Stack Developer",
+    "description": "Full-stack developer focused on creating exceptional digital experiences. Specialized in React, TypeScript, Three.js, and modern design.",
+    "siteName": "Patrick Dutra - Portfolio",
+    "language": "en",
+    "occupation": "Full-Stack Developer"
   },
   "language": {
     "toggle": "Toggle language",
-    "switchTo": "Switch to {{language}}"
+    "switchTo": "Switch to {{language}}",
+    "names": {
+      "english": "English",
+      "portuguese": "Portuguese"
+    }
+  },
+  "experience": {
+    "title": "Professional Experience",
+    "subtitle": "My professional journey in developing digital solutions and providing administrative support.",
+    "current": "Current",
+    "linkedin": "View details on LinkedIn",
+    "items": {
+      "jnjAssistant": {
+        "position": "Administrative Assistant (Apprentice)",
+        "period": "Jul 2021 – Dec 2022 · 1 year 6 months",
+        "description": "Provided administrative support, maintained spreadsheets, organized reports, and assisted operational teams."
+      },
+      "jnjDeveloper": {
+        "position": "Software Developer Intern",
+        "period": "Jan 2023 – Dec 2024 · 2 years",
+        "description": "As a developer at Johnson & Johnson, I collaborated with multidisciplinary teams to plan, develop, and deliver software solutions aligned with the company's strategic goals. This experience strengthened my communication, group problem-solving, and cross-functional collaboration skills, contributing to more efficient, high-quality projects."
+      },
+      "estrelaDeveloper": {
+        "position": "Junior Developer",
+        "period": "Jan 2025 – present",
+        "description": "Develop internal web solutions using React, Next.js, and REST API integrations. I have participated in the full-stack development lifecycle, from planning to delivery, focusing on performance, scalability, and continuous improvement of the user experience."
+      }
+    }
+  },
+  "skills": {
+    "badge": "Technical Skills",
+    "title": "Technology Stack",
+    "description": "Technologies and tools I use to create exceptional digital experiences and innovative solutions.",
+    "categories": {
+      "frontend": "Frontend Development",
+      "styling": "Styling & Design",
+      "mobile": "Mobile & Responsive",
+      "backend": "Backend & Tools",
+      "devops": "DevOps & Cloud",
+      "versionControl": "Version Control"
+    },
+    "achievements": {
+      "projects": "Completed Projects",
+      "years": "Years of Experience",
+      "clients": "Satisfied Clients"
+    },
+    "skillNames": {
+      "responsiveDesign": "Responsive Design"
+    },
+    "favorites": "Favorite Tools & Technologies",
+    "studying": "Studying",
+    "tools": {
+      "performance": "Performance"
+    }
+  },
+  "footer": {
+    "description": "Full-stack developer focused on creating exceptional digital experiences and interfaces that make a difference in the tech world.",
+    "stats": {
+      "projects": "Projects",
+      "coffee": "Coffees",
+      "commits": "Commits"
+    },
+    "navigation": "Navigation",
+    "services": "Services",
+    "serviceItems": {
+      "web": "Web Development",
+      "design": "UI/UX Design",
+      "consulting": "Consulting",
+      "mentoring": "Mentoring"
+    },
+    "quickContact": "Quick Contact",
+    "phone": "Phone",
+    "location": "Location",
+    "locationValue": "São José dos Campos, Brazil",
+    "copyright": "All rights reserved.",
+    "backToTop": "Back to top"
   },
   "projects": {
     "title": {

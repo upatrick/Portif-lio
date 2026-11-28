@@ -14,6 +14,7 @@ import {
   Coffee,
   Zap,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "./ui/button";
 
 const socialLinks = [
@@ -35,24 +36,25 @@ const socialLinks = [
 
 const footerLinks = [
   {
-    title: "Navegação",
+    titleKey: "footer.navigation",
     icon: Sparkles,
     links: [
-      { label: "Início", href: "#hero" },
-      { label: "Sobre", href: "#about" },
-      { label: "Projetos", href: "#projects" },
-      { label: "Skills", href: "#skills" },
-      { label: "Contato", href: "#contact" },
+      { labelKey: "header.nav.home", href: "#hero" },
+      { labelKey: "header.nav.about", href: "#about" },
+      { labelKey: "header.nav.experience", href: "#experience" },
+      { labelKey: "header.nav.projects", href: "#projects" },
+      { labelKey: "header.nav.skills", href: "#skills" },
+      { labelKey: "header.nav.contact", href: "#contact" },
     ],
   },
   {
-    title: "Serviços",
+    titleKey: "footer.services",
     icon: Code,
     links: [
-      { label: "Desenvolvimento Web", href: "#" },
-      { label: "UI/UX Design", href: "#" },
-      { label: "Consultoria", href: "#" },
-      { label: "Mentoria", href: "#" },
+      { labelKey: "footer.serviceItems.web", href: "#" },
+      { labelKey: "footer.serviceItems.design", href: "#" },
+      { labelKey: "footer.serviceItems.consulting", href: "#" },
+      { labelKey: "footer.serviceItems.mentoring", href: "#" },
     ],
   },
 ];
@@ -60,34 +62,38 @@ const footerLinks = [
 const quickContact = [
   {
     icon: Mail,
-    label: "Email",
+    labelKey: "contact.info.email.label",
     value: "patrickdutra100@hotmail.com",
+    valueKey: undefined,
     href: "mailto:patrickdutra100@hotmail.com",
     gradient: "from-blue-500 to-cyan-500",
   },
   {
     icon: Phone,
-    label: "Telefone",
+    labelKey: "footer.phone",
     value: "+55 (12) 981706484",
+    valueKey: undefined,
     href: "tel:+5512981706484",
     gradient: "from-green-500 to-emerald-500",
   },
   {
     icon: MapPin,
-    label: "Localização",
-    value: "São Jose dos Campos, SP",
+    labelKey: "footer.location",
+    value: undefined,
+    valueKey: "footer.locationValue",
     href: "#",
     gradient: "from-purple-500 to-pink-500",
   },
 ];
 
 const stats = [
-  { icon: Code, label: "Projetos", value: "30+" },
-  { icon: Coffee, label: "Cafés", value: "∞" },
-  { icon: Zap, label: "Commits", value: "1000+" },
+  { icon: Code, labelKey: "footer.stats.projects", value: "20+" },
+  { icon: Coffee, labelKey: "footer.stats.coffee", value: "∞" },
+  { icon: Zap, labelKey: "footer.stats.commits", value: "1000+" },
 ];
 
 const Footer = memo(function Footer() {
+  const { t } = useTranslation();
   const scrollToTop = useCallback(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
@@ -120,15 +126,14 @@ const Footer = memo(function Footer() {
             </div>
 
             <p className="text-muted-foreground mb-8 leading-relaxed text-base">
-              Desenvolvedor fullstack focado em criar experiências digitais excepcionais e
-              interfaces que fazem a diferença no mundo tech.
+              {t("footer.description")}
             </p>
 
             {/* Stats */}
             <div className="grid grid-cols-3 gap-4 mb-8">
               {stats.map((stat, index) => (
                 <motion.div
-                  key={stat.label}
+                  key={stat.labelKey}
                   initial={{ opacity: 0, scale: 0.8 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
@@ -137,7 +142,7 @@ const Footer = memo(function Footer() {
                 >
                   <stat.icon className="w-5 h-5 text-primary mx-auto mb-2" />
                   <div className="text-lg font-bold text-primary">{stat.value}</div>
-                  <div className="text-xs text-muted-foreground">{stat.label}</div>
+                  <div className="text-xs text-muted-foreground">{t(stat.labelKey)}</div>
                 </motion.div>
               ))}
             </div>
@@ -171,7 +176,7 @@ const Footer = memo(function Footer() {
           <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-6">
             {footerLinks.map((section, sectionIndex) => (
               <motion.div
-                key={section.title}
+                key={section.titleKey}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -181,12 +186,12 @@ const Footer = memo(function Footer() {
                   <div className="p-1.5 bg-primary/10 rounded-lg">
                     <section.icon className="w-4 h-4 text-primary" />
                   </div>
-                  <h4 className="font-semibold text-base">{section.title}</h4>
+                  <h4 className="font-semibold text-base">{t(section.titleKey)}</h4>
                 </div>
                 <ul className="space-y-3">
                   {section.links.map((link, linkIndex) => (
                     <motion.li
-                      key={link.label}
+                      key={link.labelKey}
                       initial={{ opacity: 0, x: -10 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
@@ -199,7 +204,7 @@ const Footer = memo(function Footer() {
                         href={link.href}
                         className="text-muted-foreground hover:text-primary transition-all duration-300 hover:translate-x-1 inline-block text-sm"
                       >
-                        {link.label}
+                        {t(link.labelKey)}
                       </a>
                     </motion.li>
                   ))}
@@ -218,12 +223,12 @@ const Footer = memo(function Footer() {
           >
             <h4 className="font-semibold mb-6 text-lg flex items-center gap-2">
               <Mail className="w-5 h-5 text-primary" />
-              Contato Rápido
+              {t("footer.quickContact")}
             </h4>
             <div className="space-y-4">
               {quickContact.map((contact, index) => (
                 <motion.a
-                  key={contact.label}
+                  key={contact.labelKey || "email"}
                   href={contact.href}
                   initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -240,9 +245,11 @@ const Footer = memo(function Footer() {
                     </div>
                     <div className="flex-1">
                       <div className="font-medium text-sm group-hover:text-primary transition-colors">
-                        {contact.label}
+                        {t(contact.labelKey)}
                       </div>
-                      <div className="text-xs text-muted-foreground">{contact.value}</div>
+                      <div className="text-xs text-muted-foreground">
+                        {contact.valueKey ? t(contact.valueKey) : contact.value}
+                      </div>
                     </div>
                   </div>
                 </motion.a>
@@ -261,7 +268,7 @@ const Footer = memo(function Footer() {
         >
           <div className="flex flex-col sm:flex-row items-center gap-4 text-sm text-muted-foreground mb-6 lg:mb-0">
             <span>
-              © {new Date().getFullYear()} Patrick Dutra. Todos os direitos reservados.
+              © {new Date().getFullYear()} Patrick Dutra. {t("footer.copyright")}
             </span>
           </div>
 
@@ -272,7 +279,7 @@ const Footer = memo(function Footer() {
                 size="icon"
                 onClick={scrollToTop}
                 className="h-12 w-12 bg-background/50 backdrop-blur-sm border border-border/50 hover:shadow-xl hover:border-primary/30 transition-all duration-300"
-                aria-label="Voltar ao topo"
+                aria-label={t("footer.backToTop")}
               >
                 <ArrowUp className="h-5 w-5" />
               </Button>

@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { AlertTriangle, RefreshCw, Home } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "./ui/button";
 
 interface ErrorFallbackProps {
@@ -9,6 +10,8 @@ interface ErrorFallbackProps {
 }
 
 export default function ErrorFallback({ error, resetErrorBoundary }: ErrorFallbackProps) {
+  const { t } = useTranslation();
+
   const handleRefresh = () => {
     window.location.reload();
   };
@@ -35,10 +38,10 @@ export default function ErrorFallback({ error, resetErrorBoundary }: ErrorFallba
             <AlertTriangle className="w-8 h-8 text-red-500" />
           </div>
           <h1 className="text-2xl font-bold text-foreground mb-2">
-            Ops! Algo deu errado
+            {t("errorFallback.title")}
           </h1>
           <p className="text-muted-foreground mb-4">
-            Desculpe pelo inconveniente. Ocorreu um erro inesperado.
+            {t("errorFallback.description")}
           </p>
         </motion.div>
 
@@ -50,7 +53,7 @@ export default function ErrorFallback({ error, resetErrorBoundary }: ErrorFallba
             className="mb-6 text-left bg-muted/50 rounded-lg p-4 text-sm"
           >
             <summary className="cursor-pointer font-medium mb-2">
-              Detalhes técnicos
+              {t("errorFallback.technicalDetails")}
             </summary>
             <pre className="whitespace-pre-wrap text-xs text-muted-foreground">
               {error.message}
@@ -71,7 +74,7 @@ export default function ErrorFallback({ error, resetErrorBoundary }: ErrorFallba
               className="flex items-center gap-2"
             >
               <RefreshCw className="w-4 h-4" />
-              Tentar novamente
+              {t("errorFallback.tryAgain")}
             </Button>
           )}
 
@@ -81,12 +84,12 @@ export default function ErrorFallback({ error, resetErrorBoundary }: ErrorFallba
             className="flex items-center gap-2"
           >
             <RefreshCw className="w-4 h-4" />
-            Recarregar página
+            {t("errorFallback.reload")}
           </Button>
 
           <Button onClick={handleGoHome} className="flex items-center gap-2">
             <Home className="w-4 h-4" />
-            Ir para início
+            {t("errorFallback.home")}
           </Button>
         </motion.div>
 
@@ -96,7 +99,7 @@ export default function ErrorFallback({ error, resetErrorBoundary }: ErrorFallba
           transition={{ delay: 0.8 }}
           className="text-xs text-muted-foreground mt-6"
         >
-          Se o problema persistir, entre em contato conosco.
+          {t("errorFallback.contact")}
         </motion.p>
       </motion.div>
     </div>
