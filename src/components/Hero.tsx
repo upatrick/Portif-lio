@@ -268,7 +268,7 @@ export default function Hero() {
                 className="text-center p-2 sm:p-3 md:p-4 bg-background/50 backdrop-blur-sm rounded-xl border border-border/50 hover:shadow-xl transition-all duration-300 cursor-pointer"
               >
                 <div className="text-lg sm:text-xl md:text-2xl font-bold text-primary">
-                  +
+                  4+
                 </div>
                 <div className="text-[10px] sm:text-xs md:text-sm text-muted-foreground">
                   {t("hero.stats.experience")}
