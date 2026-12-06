@@ -30,21 +30,11 @@ Este é o repositório do meu portfólio pessoal, desenvolvido com React, TypeSc
    ```
    npm install
    ```
-3. Configure as variáveis de ambiente para EmailJS no arquivo `.env`:
-   ```
-   VITE_EMAILJS_SERVICE_ID=seu_service_id
-   VITE_EMAILJS_TEMPLATE_ID=seu_template_id
-   VITE_EMAILJS_PUBLIC_KEY=sua_public_key
-   ```
-4. Inicie o servidor de desenvolvimento:
+3. Inicie o servidor de desenvolvimento:
    ```
    npm run dev
    ```
-5. Acesse `http://localhost:3000` no navegador.
-
-## Deploy
-
-O projeto pode ser facilmente publicado em serviços como AWS Amplify, Vercel ou Netlify, com suporte a domínios personalizados e SSL automático.
+4. Abra no navegador o endereço exibido no terminal.
 
 ## Contato
 
