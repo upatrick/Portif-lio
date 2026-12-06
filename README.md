@@ -52,5 +52,5 @@ Para dúvidas ou sugestões, utilize o formulário de contato no site ou envie u
 
 ---
 
-https://main.d1zh6bfyycqt9p.amplifyapp.com
+https://patrickdutra.com.br
 Desenvolvido por Patrick Dutra
