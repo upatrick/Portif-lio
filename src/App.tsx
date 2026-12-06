@@ -2,6 +2,7 @@ import React, { Suspense, lazy } from "react";
 import { Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { ErrorBoundary } from "react-error-boundary";
+import { Analytics as VercelAnalytics } from "@vercel/analytics/react";
 import Layout from "./components/Layout";
 import SEO from "./components/SEO";
 import Analytics from "./components/Analytics";
@@ -23,6 +24,7 @@ export default function App() {
       <HelmetProvider>
         <SEO />
         <Analytics />
+        <VercelAnalytics />
         <Layout>
           <Suspense fallback={<LoadingSpinner />}>
             <Routes>
