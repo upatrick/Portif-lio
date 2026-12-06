@@ -1,10 +1,11 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { motion } from "framer-motion";
 import { Sparkles, Code, Zap, Loader } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 export default function Projects() {
   const { t } = useTranslation();
+  const isMobile = useMemo(() => window.innerWidth < 768, []);
   return (
     <section
       id="projects"
@@ -16,7 +17,7 @@ export default function Projects() {
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-purple-500/5 to-blue-500/10 blur-3xl" />
 
         {/* Floating Particles */}
-        {[...Array(10)].map((_, i) => (
+        {!isMobile && [...Array(10)].map((_, i) => (
           <motion.div
             key={i}
             className="absolute w-1 h-1 bg-primary/30 rounded-full"
@@ -42,7 +43,7 @@ export default function Projects() {
         ))}
 
         {/* Neon Glow Effects */}
-        <motion.div
+        {!isMobile && <motion.div
           className="absolute top-1/4 left-1/4 w-32 h-32 bg-primary/20 rounded-full blur-xl"
           animate={{
             scale: [1, 1.2, 1],
@@ -53,8 +54,8 @@ export default function Projects() {
             repeat: Infinity,
             ease: "easeInOut",
           }}
-        />
-        <motion.div
+        />}
+        {!isMobile && <motion.div
           className="absolute bottom-1/4 right-1/4 w-24 h-24 bg-purple-500/20 rounded-full blur-xl"
           animate={{
             scale: [1.2, 1, 1.2],
@@ -66,7 +67,7 @@ export default function Projects() {
             ease: "easeInOut",
             delay: 1,
           }}
-        />
+        />}
       </div>
 
       {/* Main Content */}
@@ -80,21 +81,21 @@ export default function Projects() {
           className="flex justify-center gap-6 mb-8"
         >
           <motion.div
-            animate={{ rotate: 360 }}
+            animate={isMobile ? undefined : { rotate: 360 }}
             transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
             className="p-4 bg-gradient-to-br from-primary/20 to-purple-500/20 rounded-full backdrop-blur-sm border border-primary/30"
           >
             <Code className="w-8 h-8 text-primary" />
           </motion.div>
           <motion.div
-            animate={{ scale: [1, 1.1, 1] }}
+            animate={isMobile ? undefined : { scale: [1, 1.1, 1] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
             className="p-4 bg-gradient-to-br from-purple-500/20 to-blue-500/20 rounded-full backdrop-blur-sm border border-purple-500/30"
           >
             <Zap className="w-8 h-8 text-purple-500" />
           </motion.div>
           <motion.div
-            animate={{ rotate: -360 }}
+            animate={isMobile ? undefined : { rotate: -360 }}
             transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
             className="p-4 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-full backdrop-blur-sm border border-blue-500/30"
           >
@@ -141,24 +142,24 @@ export default function Projects() {
           className="inline-flex items-center gap-3 px-6 py-3 bg-background/50 backdrop-blur-sm rounded-full border border-primary/20"
         >
           <motion.div
-            animate={{ rotate: 360 }}
+            animate={isMobile ? undefined : { rotate: 360 }}
             transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
           >
             <Loader className="w-5 h-5 text-primary" />
           </motion.div>
           <span className="text-primary font-medium">{t("projects.status")}</span>
           <motion.div
-            animate={{ opacity: [1, 0.5, 1] }}
+            animate={isMobile ? undefined : { opacity: [1, 0.5, 1] }}
             transition={{ duration: 1.5, repeat: Infinity }}
             className="flex gap-1"
           >
-            <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
+            <div className={`w-2 h-2 bg-primary rounded-full ${isMobile ? "" : "animate-pulse"}`} />
             <div
-              className="w-2 h-2 bg-purple-500 rounded-full animate-pulse"
+              className={`w-2 h-2 bg-purple-500 rounded-full ${isMobile ? "" : "animate-pulse"}`}
               style={{ animationDelay: "0.2s" }}
             />
             <div
-              className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"
+              className={`w-2 h-2 bg-blue-500 rounded-full ${isMobile ? "" : "animate-pulse"}`}
               style={{ animationDelay: "0.4s" }}
             />
           </motion.div>
@@ -184,7 +185,7 @@ export default function Projects() {
               transition={{ duration: 2, delay: 1, ease: "easeOut" }}
               className="h-2 bg-gradient-to-r from-primary via-purple-500 to-blue-500 rounded-full relative"
             >
-              <div className="absolute inset-0 bg-white/30 rounded-full animate-pulse" />
+              {!isMobile && <div className="absolute inset-0 bg-white/30 rounded-full animate-pulse" />}
             </motion.div>
           </div>
         </motion.div>
@@ -202,7 +203,7 @@ export default function Projects() {
       </div>
 
       {/* Additional Floating Elements */}
-      <motion.div
+      {!isMobile && <motion.div
         className="absolute top-20 left-10 w-2 h-2 bg-primary/50 rounded-full"
         animate={{
           y: [0, -10, 0],
@@ -213,8 +214,8 @@ export default function Projects() {
           repeat: Infinity,
           ease: "easeInOut",
         }}
-      />
-      <motion.div
+      />}
+      {!isMobile && <motion.div
         className="absolute bottom-20 right-10 w-3 h-3 bg-purple-500/50 rounded-full"
         animate={{
           y: [0, 10, 0],
@@ -226,8 +227,8 @@ export default function Projects() {
           ease: "easeInOut",
           delay: 1,
         }}
-      />
-      <motion.div
+      />}
+      {!isMobile && <motion.div
         className="absolute top-1/2 right-20 w-1 h-1 bg-blue-500/50 rounded-full"
         animate={{
           x: [0, 5, 0],
@@ -239,7 +240,7 @@ export default function Projects() {
           ease: "easeInOut",
           delay: 0.5,
         }}
-      />
+      />}
     </section>
   );
 }

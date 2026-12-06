@@ -1,4 +1,4 @@
-import React, { useMemo, useCallback } from "react";
+import React, { lazy, Suspense, useMemo, useCallback } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowDown,
@@ -15,7 +15,8 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "./ui/button";
-import SceneCanvas from "./3d/SceneCanvas";
+
+const SceneCanvas = lazy(() => import("./3d/SceneCanvas"));
 
 export default function Hero() {
   const { t } = useTranslation();
@@ -54,18 +55,26 @@ export default function Hero() {
       className="min-h-screen flex items-center justify-center relative overflow-hidden px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 md:pt-32 lg:pt-0 lg:-mt-20"
     >
       {/* 3D Background */}
-      <div className="absolute inset-0">
-        <SceneCanvas className="w-full h-full" />
-      </div>
+      {!isMobile && (
+        <div className="absolute inset-0">
+          <Suspense fallback={null}>
+            <SceneCanvas className="w-full h-full" />
+          </Suspense>
+        </div>
+      )}
 
       {/* Enhanced Background Effects */}
       <div className="absolute inset-0">
         {/* Blur Background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-purple-500/5 to-blue-500/10 blur-3xl" />
+        <div
+          className={`absolute inset-0 bg-gradient-to-br from-primary/10 via-purple-500/5 to-blue-500/10 ${
+            isMobile ? "" : "blur-3xl"
+          }`}
+        />
 
         {/* Floating Particles */}
         {useMemo(() => {
-          const particleCount = isMobile ? 5 : 10;
+          const particleCount = isMobile || prefersReducedMotion ? 0 : 10;
           return [...Array(particleCount)].map((_, i) => {
             const size = Math.random() * 3 + 1; // Random size between 1-4px
             const colors = [
@@ -121,7 +130,7 @@ export default function Hero() {
         }, [isMobile, prefersReducedMotion])}
 
         {/* Neon Glow Effects */}
-        {!prefersReducedMotion && (
+        {!prefersReducedMotion && !isMobile && (
           <>
             <motion.div
               className="absolute top-1/4 left-1/4 w-40 h-40 bg-primary/20 rounded-full blur-2xl"
@@ -393,7 +402,7 @@ export default function Hero() {
             </div>
 
             {/* Enhanced Floating elements */}
-            {!prefersReducedMotion && (
+            {!prefersReducedMotion && !isMobile && (
               <>
                 <motion.div
                   animate={{

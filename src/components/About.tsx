@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { motion } from "framer-motion";
 import {
   User,
@@ -18,6 +18,7 @@ import { Button } from "./ui/button";
 
 export default function About() {
   const { t } = useTranslation();
+  const isMobile = useMemo(() => window.innerWidth < 768, []);
 
   const highlights = [
     {
@@ -70,7 +71,7 @@ export default function About() {
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-purple-500/3 to-blue-500/5 blur-3xl" />
 
         {/* Floating Particles */}
-        {[...Array(10)].map((_, i) => (
+        {!isMobile && [...Array(10)].map((_, i) => (
           <motion.div
             key={i}
             className="absolute w-1 h-1 bg-primary/30 rounded-full"
@@ -96,31 +97,35 @@ export default function About() {
         ))}
 
         {/* Neon Glow Effects */}
-        <motion.div
-          className="absolute top-1/4 left-1/4 w-32 h-32 bg-primary/15 rounded-full blur-xl"
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.3, 0.6, 0.3],
-          }}
-          transition={{
-            duration: 4,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-        <motion.div
-          className="absolute bottom-1/4 right-1/4 w-24 h-24 bg-purple-500/15 rounded-full blur-xl"
-          animate={{
-            scale: [1.2, 1, 1.2],
-            opacity: [0.4, 0.7, 0.4],
-          }}
-          transition={{
-            duration: 3,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 1,
-          }}
-        />
+        {!isMobile && (
+          <>
+            <motion.div
+              className="absolute top-1/4 left-1/4 w-32 h-32 bg-primary/15 rounded-full blur-xl"
+              animate={{
+                scale: [1, 1.2, 1],
+                opacity: [0.3, 0.6, 0.3],
+              }}
+              transition={{
+                duration: 4,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            />
+            <motion.div
+              className="absolute bottom-1/4 right-1/4 w-24 h-24 bg-purple-500/15 rounded-full blur-xl"
+              animate={{
+                scale: [1.2, 1, 1.2],
+                opacity: [0.4, 0.7, 0.4],
+              }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: 1,
+              }}
+            />
+          </>
+        )}
       </div>
 
       <div className="container max-w-6xl relative z-10">

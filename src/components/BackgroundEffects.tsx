@@ -1,7 +1,17 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { motion } from "framer-motion";
 
 export default function BackgroundEffects() {
+  const isMobile = useMemo(() => window.innerWidth < 768, []);
+
+  if (isMobile) {
+    return (
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute inset-0 bg-gradient-to-br from-transparent via-primary/5 to-transparent" />
+      </div>
+    );
+  }
+
   const orbs = [
     {
       size: "w-96 h-96",
