@@ -174,12 +174,12 @@ export default function Projects() {
         >
           <div className="flex justify-between text-sm text-muted-foreground mb-2">
             <span>{t("projects.progress")}</span>
-            <span>55%</span>
+            <span>75%</span>
           </div>
           <div className="w-full bg-secondary/50 rounded-full h-2 overflow-hidden">
             <motion.div
               initial={{ width: 0 }}
-              whileInView={{ width: "55%" }}
+              whileInView={{ width: "75%" }}
               viewport={{ once: true }}
               transition={{ duration: 2, delay: 1, ease: "easeOut" }}
               className="h-2 bg-gradient-to-r from-primary via-purple-500 to-blue-500 rounded-full relative"

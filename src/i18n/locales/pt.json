@@ -52,7 +52,7 @@
     "greeting": "Olá! Sou o Patrick",
     "imageAlt": "Foto de perfil de Patrick Dutra",
     "description1": "Desenvolvedor fullstack com mais de 4 anos de experiência criando interfaces modernas e acessíveis. Especializado em React, TypeScript, design systems, Node.js, Express, Docker e bancos de dados, transformo ideias complexas em experiências digitais simples e elegantes.",
-    "description2": "Minha paixão está em combinar tecnologia de ponta com design centrado no usuário, sempre buscando a perfeição em cada detalhe. Quando não estou codando, você me encontra explorando novas tecnologias ou contribuindo para projetos open source.",
+    "description2": "Gosto de unir código, experiência de uso e atenção aos detalhes para transformar requisitos em soluções simples e bem feitas. Fora do trabalho, costumo explorar novas tecnologias e aprender na prática com projetos pessoais e open source.",
     "buttons": {
       "contact": "Vamos Conversar",
       "projects": "Ver Projetos"
@@ -189,12 +189,38 @@
       },
       "jnjDeveloper": {
         "position": "Desenvolvedor Estagiário",
-        "period": "jan de 2023 – dez de 2024 · 2 anos",
-        "description": "Durante minha atuação como desenvolvedor na Johnson & Johnson, colaborei com equipes multidisciplinares no planejamento, desenvolvimento e entrega de soluções de software alinhadas aos objetivos estratégicos da empresa. Essa experiência aprimorou minha capacidade de comunicação, resolução de problemas em grupo e colaboração entre diferentes áreas, resultando em projetos mais eficientes e de alta qualidade."
+        "period": "jan de 2023 – dez de 2025 · 3 anos",
+        "summary": "Contribuí para o desenvolvimento full stack do JanssenPro, portal da Johnson & Johnson voltado a profissionais da saúde, criando interfaces e módulos customizados com Drupal e JavaScript, além de implementar regras de negócio e integrações com PHP no back-end.",
+        "highlights": [
+          {
+            "title": "Desenvolvimento Drupal",
+            "text": "Criei módulos customizados em PHP para demandas além das opções disponíveis no painel."
+          },
+          {
+            "title": "Interface com Twig",
+            "text": "Desenvolvi temas customizados, mantendo consistência visual e estrutura responsiva."
+          },
+          {
+            "title": "Layout Builder",
+            "text": "Construí e mantive páginas que permitiram às equipes editar layouts de forma autônoma."
+          },
+          {
+            "title": "Qualidade automatizada",
+            "text": "Escrevi testes com PHPUnit e Jest, reduzindo riscos de regressões nas entregas."
+          },
+          {
+            "title": "Performance",
+            "text": "Implementei melhorias que reduziram o tempo de carregamento e aprimoraram a experiência."
+          },
+          {
+            "title": "Entrega e colaboração",
+            "text": "Publiquei de dev à produção e participei ativamente das cerimônias ágeis com equipes multidisciplinares."
+          }
+        ]
       },
       "estrelaDeveloper": {
         "position": "Desenvolvedor Júnior",
-        "period": "jan de 2025 – presente",
+        "period": "jan de 2026 – presente",
         "description": "Desenvolvimento de soluções web internas utilizando React, Next.js e integração com APIs REST. Participei de todo o ciclo de desenvolvimento full stack, desde o planejamento até a entrega, com foco em performance, escalabilidade e melhoria contínua da experiência do usuário."
       }
     }

@@ -56,6 +56,7 @@ export default function About() {
     "MongoDB",
     "Git",
     "Figma",
+    "Java",
   ];
 
   return (

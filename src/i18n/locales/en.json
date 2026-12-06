@@ -52,7 +52,7 @@
     "greeting": "Hello! I'm Patrick",
     "imageAlt": "Profile photo of Patrick Dutra",
     "description1": "Full-stack developer with over 4 years of experience creating modern and accessible interfaces. Specialized in React, TypeScript, design systems, Node.js, Express, Docker, and databases, I transform complex ideas into simple and elegant digital experiences.",
-    "description2": "My passion lies in combining cutting-edge technology with user-centered design, always seeking perfection in every detail. When I'm not coding, you'll find me exploring new technologies or contributing to open source projects.",
+    "description2": "I enjoy bringing code, user experience, and attention to detail together to turn requirements into simple, well-crafted solutions. Outside of work, I like exploring new technologies and learning through personal projects and open source contributions.",
     "buttons": {
       "contact": "Let's Talk",
       "projects": "View Projects"
@@ -189,12 +189,38 @@
       },
       "jnjDeveloper": {
         "position": "Software Developer Intern",
-        "period": "Jan 2023 – Dec 2024 · 2 years",
-        "description": "As a developer at Johnson & Johnson, I collaborated with multidisciplinary teams to plan, develop, and deliver software solutions aligned with the company's strategic goals. This experience strengthened my communication, group problem-solving, and cross-functional collaboration skills, contributing to more efficient, high-quality projects."
+        "period": "Jan 2023 – Dec 2025 · 3 years",
+        "summary": "Contributed to the full-stack development of JanssenPro, Johnson & Johnson's portal for healthcare professionals, creating custom interfaces and modules with Drupal and JavaScript while implementing business rules and integrations with PHP on the back end.",
+        "highlights": [
+          {
+            "title": "Drupal development",
+            "text": "Built custom PHP modules for requirements beyond what the admin panel could support."
+          },
+          {
+            "title": "Twig interface",
+            "text": "Developed custom themes while maintaining visual consistency and responsive structure."
+          },
+          {
+            "title": "Layout Builder",
+            "text": "Built and maintained pages that enabled content teams to edit layouts independently."
+          },
+          {
+            "title": "Automated quality",
+            "text": "Wrote PHPUnit and Jest tests, reducing regression risks across releases."
+          },
+          {
+            "title": "Performance",
+            "text": "Implemented improvements that reduced load times and enhanced the user experience."
+          },
+          {
+            "title": "Delivery and collaboration",
+            "text": "Delivered changes through dev, stage, and production while collaborating with multidisciplinary agile teams."
+          }
+        ]
       },
       "estrelaDeveloper": {
         "position": "Junior Developer",
-        "period": "Jan 2025 – present",
+        "period": "Jan 2026 – present",
         "description": "Develop internal web solutions using React, Next.js, and REST API integrations. I have participated in the full-stack development lifecycle, from planning to delivery, focusing on performance, scalability, and continuous improvement of the user experience."
       }
     }

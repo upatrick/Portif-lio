@@ -79,7 +79,7 @@ export default function SEO({
           description: pageDescription,
           sameAs: [
             "https://github.com/upatrick",
-            "https://www.linkedin.com/feed/update/urn:li:activity:7027077877246377984",
+            "https://www.linkedin.com/in/patrick-dutra-791b43237/",
           ],
           knowsAbout: keywords,
           hasOccupation: {

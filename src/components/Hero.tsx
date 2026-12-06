@@ -345,7 +345,7 @@ export default function Hero() {
                     ))}
                   </div>
                   <div className="flex justify-center gap-1 sm:gap-1.5 md:gap-2 flex-wrap">
-                    {["MongoDB", "Git", "PHP"].map((tech, index) => (
+                    {["MongoDB", "Git", "PHP", "Java"].map((tech, index) => (
                       <motion.span
                         key={tech}
                         initial={{ opacity: 0, scale: 0.8 }}

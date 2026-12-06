@@ -27,7 +27,7 @@ const socialLinks = [
   },
   {
     icon: Linkedin,
-    href: "https://www.linkedin.com/feed/update/urn:li:activity:7027077877246377984",
+    href: "https://www.linkedin.com/in/patrick-dutra-791b43237/",
     label: "LinkedIn",
     gradient: "from-blue-600 to-blue-800",
     hoverColor: "hover:text-blue-600",
