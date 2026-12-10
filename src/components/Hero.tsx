@@ -380,10 +380,12 @@ export default function Hero() {
                     size="sm"
                     variant="outline"
                     onClick={handleDownloadCV}
-                    className="flex items-center justify-center gap-1.5 sm:gap-2 hover:bg-primary hover:text-white transition-all duration-300 text-[10px] sm:text-xs h-8 sm:h-9"
+                    className="flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-all duration-300 text-[10px] sm:text-xs h-8 sm:h-9"
                   >
-                    <Download className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                    {t("hero.profile.buttons.cv")}
+                    <Download className="h-3.5 w-3.5 flex-shrink-0" />
+                    <span className="leading-none">
+                      {t("hero.profile.buttons.cv")}
+                    </span>
                   </Button>
                   <Button
                     size="sm"
@@ -392,10 +394,12 @@ export default function Hero() {
                         .getElementById("contact")
                         ?.scrollIntoView({ behavior: "smooth" })
                     }
-                    className="flex items-center justify-center gap-1.5 sm:gap-2 bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 text-white text-[10px] sm:text-xs h-8 sm:h-9"
+                    className="flex items-center justify-center gap-2 bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 text-white text-[10px] sm:text-xs h-8 sm:h-9"
                   >
-                    <Mail className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                    {t("hero.profile.buttons.email")}
+                    <Mail className="h-3.5 w-3.5 flex-shrink-0" />
+                    <span className="leading-none">
+                      {t("hero.profile.buttons.email")}
+                    </span>
                   </Button>
                 </div>
               </div>
