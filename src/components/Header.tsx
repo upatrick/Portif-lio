@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Menu, X, Sparkles, Code, User, Briefcase, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -9,6 +9,7 @@ import LanguageToggle from "./LanguageToggle";
 
 export default function Header() {
   const { t } = useTranslation();
+  const reduceMotion = useReducedMotion();
 
   const navItems = [
     { href: "#hero", label: t("header.nav.home"), mobileDescription: t("header.mobileNav.home"), icon: Sparkles },
@@ -25,13 +26,12 @@ export default function Header() {
   useEffect(() => {
     const handleScroll = () => {
       const sections = navItems.map((item) => item.href.substring(1));
-      const scrollPosition = window.scrollY + 100;
 
       for (const section of sections) {
         const element = document.getElementById(section);
         if (element) {
-          const { offsetTop, offsetHeight } = element;
-          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+          const { top, bottom } = element.getBoundingClientRect();
+          if (top <= 100 && bottom > 100) {
             setActiveSection(section);
             break;
           }
@@ -41,16 +41,43 @@ export default function Header() {
       setIsScrolled(window.scrollY > 20);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousDocumentOverflow = document.documentElement.style.overflow;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousDocumentOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
+
   const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
     setIsOpen(false);
+
+    const element = document.getElementById(href.slice(1));
+    if (element) {
+      requestAnimationFrame(() => {
+        element.scrollIntoView({
+          behavior: reduceMotion ? "auto" : "smooth",
+          block: "start",
+        });
+      });
+    }
   };
 
   return (
@@ -69,10 +96,12 @@ export default function Header() {
         <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
           <Link to="/" className="flex items-center gap-3 group">
             <div className="relative">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-r from-primary to-purple-600 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
-              </div>
-              <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-background animate-pulse"></div>
+              <img
+                src="/logo-p-escuro.png"
+                alt=""
+                aria-hidden="true"
+                className="h-8 w-8 rounded-xl object-cover transition-transform duration-300 group-hover:scale-110 sm:h-10 sm:w-10"
+              />
             </div>
             <span className="text-lg sm:text-xl font-bold bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent group-hover:from-primary/90 group-hover:to-purple-600/90 transition-all duration-300">
               Patrick Dutra
@@ -85,24 +114,45 @@ export default function Header() {
           {navItems.map((item, index) => (
             <motion.button
               key={item.href}
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1, duration: 0.5 }}
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{
+                opacity: 1,
+                scale: 1,
+                transition: { delay: index * 0.1, duration: 0.5 },
+              }}
+              whileHover={item.href === "#hero" ? "hover" : { scale: 1.1, y: -3 }}
+              whileFocus={item.href === "#hero" ? "hover" : undefined}
+              variants={{
+                hover: {
+                  y: reduceMotion ? 0 : -6,
+                  scale: reduceMotion ? 1 : 1.04,
+                  boxShadow: "0 14px 30px rgba(109, 62, 185, 0.22)",
+                  transition: { type: "spring", stiffness: 380, damping: 26 },
+                },
+              }}
+              transition={{ type: "spring", stiffness: 380, damping: 26 }}
               onClick={() => scrollToSection(item.href)}
-              className={`group relative px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 ${
+              className={`group relative isolate px-4 py-2 rounded-xl text-sm font-medium transition-colors duration-300 ${
                 activeSection === item.href.substring(1)
                   ? "text-primary bg-primary/10 shadow-lg"
-                  : "text-muted-foreground hover:text-primary hover:bg-primary/5"
+                  : "text-muted-foreground hover:text-primary hover:bg-primary/5 hover:shadow-lg"
               }`}
             >
-              <div className="flex items-center gap-2">
-                <item.icon
-                  className={`w-4 h-4 transition-transform duration-300 ${
-                    activeSection === item.href.substring(1)
-                      ? "scale-110"
-                      : "group-hover:scale-110"
-                  }`}
-                />
+              <div className="relative z-10 flex items-center gap-2">
+                <motion.span
+                  aria-hidden="true"
+                  className="grid h-4 w-4 place-items-center rounded-md"
+                  variants={{
+                    hover: {
+                      rotate: reduceMotion ? 0 : -12,
+                      scale: reduceMotion ? 1 : 1.18,
+                      backgroundColor: "rgba(139, 92, 246, 0.22)",
+                    },
+                  }}
+                  transition={{ type: "spring", stiffness: 430, damping: 18 }}
+                >
+                  <item.icon className="h-4 w-4" />
+                </motion.span>
                 <span>{item.label}</span>
               </div>
 
@@ -117,7 +167,17 @@ export default function Header() {
               )}
 
               {/* Hover effect */}
-              <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-purple-500/5 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              {item.href === "#hero" ? (
+                <motion.span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-[inherit] border border-violet-500/50 bg-gradient-to-br from-violet-500/20 via-purple-500/5 to-transparent"
+                  initial={{ opacity: 0 }}
+                  variants={{ hover: { opacity: 1 } }}
+                  transition={{ duration: reduceMotion ? 0 : 0.2 }}
+                />
+              ) : (
+                <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-purple-500/5 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              )}
             </motion.button>
           ))}
 
@@ -175,7 +235,7 @@ export default function Header() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="md:hidden border-t border-border/50 bg-background/95 backdrop-blur-xl"
+            className="md:hidden min-h-[calc(100dvh-4rem)] max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-border/50 bg-background/95 backdrop-blur-xl sm:min-h-[calc(100dvh-4.5rem)] sm:max-h-[calc(100dvh-4.5rem)]"
           >
             <nav className="container py-6 px-4 sm:px-6 lg:px-8">
               <div className="grid gap-2">

@@ -7,6 +7,7 @@ import {
   ArrowUp,
   Sparkles,
   Mail,
+  MessageCircle,
   MapPin,
   Phone,
   Code,
@@ -16,6 +17,10 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "./ui/button";
+
+const linkedinUrl = "https://www.linkedin.com/in/patrick-dutra-791b43237/";
+const emailAddress = "patrickdutra100@hotmail.com";
+const emailUrl = `mailto:${emailAddress}`;
 
 const socialLinks = [
   {
@@ -27,7 +32,7 @@ const socialLinks = [
   },
   {
     icon: Linkedin,
-    href: "https://www.linkedin.com/in/patrick-dutra-791b43237/",
+    href: linkedinUrl,
     label: "LinkedIn",
     gradient: "from-blue-600 to-blue-800",
     hoverColor: "hover:text-blue-600",
@@ -48,13 +53,13 @@ const footerLinks = [
     ],
   },
   {
-    titleKey: "footer.services",
-    icon: Code,
+    titleKey: "footer.letsTalk",
+    icon: MessageCircle,
     links: [
-      { labelKey: "footer.serviceItems.web", href: "#" },
-      { labelKey: "footer.serviceItems.design", href: "#" },
-      { labelKey: "footer.serviceItems.consulting", href: "#" },
-      { labelKey: "footer.serviceItems.mentoring", href: "#" },
+      { labelKey: "footer.contactLinks.form", href: "#contact" },
+      { labelKey: "footer.contactLinks.email", href: emailUrl },
+      { labelKey: "footer.contactLinks.linkedin", href: linkedinUrl },
+      { labelKey: "footer.contactLinks.cv", href: "/cv_.pdf", download: "Patrick_Dutra_CV.pdf" },
     ],
   },
 ];
@@ -63,9 +68,9 @@ const quickContact = [
   {
     icon: Mail,
     labelKey: "contact.info.email.label",
-    value: "patrickdutra100@hotmail.com",
+    value: emailAddress,
     valueKey: undefined,
-    href: "mailto:patrickdutra100@hotmail.com",
+    href: emailUrl,
     gradient: "from-blue-500 to-cyan-500",
   },
   {
@@ -87,7 +92,7 @@ const quickContact = [
 ];
 
 const stats = [
-  { icon: Code, labelKey: "footer.stats.projects", value: "20+" },
+  { icon: Code, labelKey: "footer.stats.projects", value: "10+" },
   { icon: Coffee, labelKey: "footer.stats.coffee", value: "∞" },
   { icon: Zap, labelKey: "footer.stats.commits", value: "1000+" },
 ];
@@ -99,15 +104,17 @@ const Footer = memo(function Footer() {
   }, []);
 
   return (
-    <footer className="relative bg-gradient-to-br from-background via-muted/10 to-background border-t border-border/50 overflow-hidden">
+    <footer id="footer" className="section-surface relative overflow-hidden">
       {/* Background Effects */}
-      <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-purple-500/5" />
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl opacity-30" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl opacity-30" />
+      <div className="section-backdrop pointer-events-none absolute inset-0 hidden md:block">
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-purple-500/5" />
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl opacity-30" />
+        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl opacity-30" />
+      </div>
 
-      <div className="container max-w-6xl py-16 sm:py-20 px-4 sm:px-6 lg:px-8 relative">
+      <div className="container relative max-w-6xl px-4 py-4 sm:px-6 md:py-16 lg:px-8 lg:py-20">
         {/* Main Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-12">
+        <div className="mb-12 hidden grid-cols-1 gap-8 lg:grid lg:grid-cols-12 lg:gap-12 md:grid">
           {/* Brand Section */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -117,9 +124,12 @@ const Footer = memo(function Footer() {
             className="lg:col-span-4"
           >
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 bg-gradient-to-r from-primary to-purple-600 rounded-xl flex items-center justify-center">
-                <Sparkles className="w-5 h-5 text-white" />
-              </div>
+              <img
+                src="/logo-p-escuro.png"
+                alt=""
+                aria-hidden="true"
+                className="h-10 w-10 rounded-xl object-cover"
+              />
               <h3 className="text-2xl font-bold bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent">
                 Patrick Dutra
               </h3>
@@ -173,7 +183,7 @@ const Footer = memo(function Footer() {
           </motion.div>
 
           {/* Links Sections */}
-          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="lg:col-span-5 grid grid-cols-2 gap-4 sm:gap-6">
             {footerLinks.map((section, sectionIndex) => (
               <motion.div
                 key={section.titleKey}
@@ -182,13 +192,13 @@ const Footer = memo(function Footer() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: sectionIndex * 0.1 }}
               >
-                <div className="flex items-center gap-2 mb-4">
+                <div className="mb-3 flex items-center gap-2 sm:mb-4">
                   <div className="p-1.5 bg-primary/10 rounded-lg">
                     <section.icon className="w-4 h-4 text-primary" />
                   </div>
                   <h4 className="font-semibold text-base">{t(section.titleKey)}</h4>
                 </div>
-                <ul className="space-y-3">
+                <ul className="space-y-1.5">
                   {section.links.map((link, linkIndex) => (
                     <motion.li
                       key={link.labelKey}
@@ -202,7 +212,8 @@ const Footer = memo(function Footer() {
                     >
                       <a
                         href={link.href}
-                        className="text-muted-foreground hover:text-primary transition-all duration-300 hover:translate-x-1 inline-block text-sm"
+                        download={"download" in link ? link.download : undefined}
+                        className="flex min-h-9 items-center rounded-lg px-2 text-xs leading-5 text-muted-foreground transition-all duration-300 hover:translate-x-1 hover:bg-primary/5 hover:text-primary sm:text-sm"
                       >
                         {t(link.labelKey)}
                       </a>
@@ -221,7 +232,7 @@ const Footer = memo(function Footer() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="lg:col-span-3"
           >
-            <h4 className="font-semibold mb-6 text-lg flex items-center gap-2">
+            <h4 className="mb-4 flex items-center gap-2 text-base font-semibold sm:mb-6 sm:text-lg">
               <Mail className="w-5 h-5 text-primary" />
               {t("footer.quickContact")}
             </h4>
@@ -235,7 +246,7 @@ const Footer = memo(function Footer() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   whileHover={{ scale: 1.02, y: -2 }}
-                  className="group block p-4 bg-background/50 backdrop-blur-sm rounded-xl border border-border/50 hover:shadow-xl hover:border-primary/30 transition-all duration-300"
+                  className="group block rounded-xl border border-border/50 bg-background/50 p-3 backdrop-blur-sm transition-all duration-300 hover:border-primary/30 hover:shadow-xl sm:p-4"
                 >
                   <div className="flex items-center gap-3">
                     <div
@@ -264,15 +275,13 @@ const Footer = memo(function Footer() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.5 }}
-          className="flex flex-col lg:flex-row items-center justify-between pt-8 border-t border-border/50"
+          className="flex flex-col items-center justify-center border-t border-border/50 py-4 text-center text-sm text-muted-foreground md:flex-row md:justify-between md:pt-8 md:text-left"
         >
-          <div className="flex flex-col sm:flex-row items-center gap-4 text-sm text-muted-foreground mb-6 lg:mb-0">
-            <span>
-              © {new Date().getFullYear()} Patrick Dutra. {t("footer.copyright")}
-            </span>
+          <div className="flex items-center">
+            <span>© 2026 Patrick Dutra</span>
           </div>
 
-          <div className="flex items-center gap-6">
+          <div className="hidden items-center gap-6 md:flex">
             <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
               <Button
                 variant="ghost"

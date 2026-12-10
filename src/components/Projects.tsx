@@ -9,10 +9,10 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-background via-background/50 to-primary/5"
+      className="section-surface relative min-h-screen flex items-center justify-center overflow-hidden"
     >
       {/* Background Effects */}
-      <div className="absolute inset-0">
+      <div className="section-backdrop absolute inset-0">
         {/* Blur Background */}
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-purple-500/5 to-blue-500/10 blur-3xl" />
 
@@ -141,12 +141,10 @@ export default function Projects() {
           transition={{ duration: 0.6, delay: 0.6 }}
           className="inline-flex items-center gap-3 px-6 py-3 bg-background/50 backdrop-blur-sm rounded-full border border-primary/20"
         >
-          <motion.div
-            animate={isMobile ? undefined : { rotate: 360 }}
-            transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-          >
-            <Loader className="w-5 h-5 text-primary" />
-          </motion.div>
+          <Loader
+            aria-hidden="true"
+            className="h-5 w-5 text-primary motion-safe:animate-spin motion-safe:[animation-duration:2s]"
+          />
           <span className="text-primary font-medium">{t("projects.status")}</span>
           <motion.div
             animate={isMobile ? undefined : { opacity: [1, 0.5, 1] }}

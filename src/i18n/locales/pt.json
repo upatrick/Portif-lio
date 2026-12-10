@@ -22,18 +22,18 @@
   "hero": {
     "badge": "Disponível para novos projetos",
     "title": {
-      "line1": "Designer &",
+      "line1": "Patrick Dutra",
       "line2": "Desenvolvedor",
       "line3": "Fullstack"
     },
-    "description": "Crio experiências digitais modernas, intuitivas e acessíveis, unindo design e tecnologia para desenvolver aplicações rápidas, funcionais e escaláveis. Foco em React, TypeScript e interfaces que combinam estética, desempenho e usabilidade.",
+    "description": "Crio aplicações web com React, TypeScript e PHP, com experiência em portais e sistemas internos.",
     "buttons": {
       "viewProjects": "Ver Projetos",
       "contact": "Entre em Contato"
     },
     "stats": {
       "projects": "Projetos",
-      "experience": "Anos Exp.",
+      "experience": "Anos",
       "satisfaction": "Satisfação"
     },
     "profile": {
@@ -48,10 +48,9 @@
   "about": {
     "badge": "Sobre Mim",
     "title": "Desenvolvedor Fullstack",
-    "subtitle": "Transformando ideias complexas em experiências digitais simples e elegantes.",
     "greeting": "Olá! Sou o Patrick",
     "imageAlt": "Foto de perfil de Patrick Dutra",
-    "description1": "Desenvolvedor fullstack com mais de 4 anos de experiência criando interfaces modernas e acessíveis. Especializado em React, TypeScript, design systems, Node.js, Express, Docker e bancos de dados, transformo ideias complexas em experiências digitais simples e elegantes.",
+    "description1": "Desenvolvedor fullstack com experiência na criação de interfaces e aplicações web. Trabalho com React, TypeScript, Node.js, PHP e bancos de dados, transformando necessidades de produto em soluções claras e funcionais.",
     "description2": "Gosto de unir código, experiência de uso e atenção aos detalhes para transformar requisitos em soluções simples e bem feitas. Fora do trabalho, costumo explorar novas tecnologias e aprender na prática com projetos pessoais e open source.",
     "buttons": {
       "contact": "Vamos Conversar",
@@ -84,7 +83,6 @@
   "contact": {
     "badge": "Vamos Conversar",
     "title": "Entre em Contato",
-    "subtitle": "Estou sempre interessado em novos projetos e oportunidades de colaboração. Vamos discutir como posso ajudar a transformar suas ideias em realidade.",
     "quickStats": {
       "response": "Resposta Rápida",
       "availability": "Disponibilidade",
@@ -178,14 +176,27 @@
   },
   "experience": {
     "title": "Experiências Profissionais",
-    "subtitle": "Minha trajetória profissional no desenvolvimento de soluções digitais e suporte administrativo.",
     "current": "Atual",
     "linkedin": "Ver detalhes no LinkedIn",
     "items": {
       "jnjAssistant": {
         "position": "Auxiliar Administrativo (Jovem Aprendiz)",
         "period": "jul de 2021 – dez de 2022 · 1 ano e 6 meses",
-        "description": "Apoio administrativo, controle de planilhas, organização de relatórios e suporte a áreas operacionais."
+        "summary": "Apoiei as rotinas administrativas e as equipes operacionais da Johnson & Johnson.",
+        "highlights": [
+          {
+            "title": "Controle de planilhas",
+            "text": "Mantive e organizei planilhas para apoiar as rotinas administrativas."
+          },
+          {
+            "title": "Relatórios",
+            "text": "Organizei informações e relatórios para as áreas da empresa."
+          },
+          {
+            "title": "Suporte operacional",
+            "text": "Colaborei com equipes operacionais em demandas do dia a dia."
+          }
+        ]
       },
       "jnjDeveloper": {
         "position": "Desenvolvedor Estagiário",
@@ -221,14 +232,27 @@
       "estrelaDeveloper": {
         "position": "Desenvolvedor Júnior",
         "period": "jan de 2026 – presente",
-        "description": "Desenvolvimento de soluções web internas utilizando React, Next.js e integração com APIs REST. Participei de todo o ciclo de desenvolvimento full stack, desde o planejamento até a entrega, com foco em performance, escalabilidade e melhoria contínua da experiência do usuário."
+        "summary": "Desenvolvo soluções web internas para apoiar processos e equipes da empresa.",
+        "highlights": [
+          {
+            "title": "Aplicações web",
+            "text": "Desenvolvo soluções internas utilizando React e Next.js."
+          },
+          {
+            "title": "Integração com APIs",
+            "text": "Conecto as aplicações a serviços internos por meio de APIs REST."
+          },
+          {
+            "title": "Ciclo de desenvolvimento",
+            "text": "Atuo do planejamento à entrega, com atenção à performance e à experiência de uso."
+          }
+        ]
       }
     }
   },
   "skills": {
     "badge": "Habilidades Técnicas",
     "title": "Stack Tecnológica",
-    "description": "Tecnologias e ferramentas que utilizo para criar experiências digitais excepcionais e soluções inovadoras.",
     "categories": {
       "frontend": "Desenvolvimento Frontend",
       "styling": "Estilo e Design",
@@ -239,7 +263,7 @@
     },
     "achievements": {
       "projects": "Projetos Concluídos",
-      "years": "Anos de Experiência",
+      "years": "Anos",
       "clients": "Clientes Satisfeitos"
     },
     "skillNames": {
@@ -259,18 +283,17 @@
       "commits": "Commits"
     },
     "navigation": "Navegação",
-    "services": "Serviços",
-    "serviceItems": {
-      "web": "Desenvolvimento Web",
-      "design": "UI/UX Design",
-      "consulting": "Consultoria",
-      "mentoring": "Mentoria"
+    "letsTalk": "Vamos conversar?",
+    "contactLinks": {
+      "form": "Entre em contato",
+      "email": "Enviar e-mail",
+      "linkedin": "Conectar no LinkedIn",
+      "cv": "Baixar currículo"
     },
     "quickContact": "Contato Rápido",
     "phone": "Telefone",
     "location": "Localização",
     "locationValue": "São José dos Campos, SP",
-    "copyright": "Todos os direitos reservados.",
     "backToTop": "Voltar ao topo"
   },
   "projects": {

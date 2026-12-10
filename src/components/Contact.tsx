@@ -85,7 +85,7 @@ export default function Contact() {
   const quickStats = [
     { icon: MessageSquare, label: t("contact.quickStats.response"), value: "< 24h" },
     { icon: Clock, label: t("contact.quickStats.availability"), value: t("contact.quickStats.fullTime") },
-    { icon: Heart, label: t("contact.quickStats.projects"), value: "30" },
+    { icon: Heart, label: t("contact.quickStats.projects"), value: "10+" },
   ];
   const {
     register,
@@ -125,7 +125,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-20 bg-gradient-to-br from-background via-muted/10 to-background relative overflow-hidden"
+      className="section-surface relative overflow-hidden py-20"
     >
       <div className="container max-w-6xl">
         {/* Header */}
@@ -149,9 +149,6 @@ export default function Contact() {
           <h2 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-primary to-purple-500 bg-clip-text text-transparent">
             {t("contact.title")}
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            {t("contact.subtitle")}
-          </p>
         </motion.div>
 
         {/* Quick Stats */}
@@ -377,7 +374,8 @@ export default function Contact() {
 
                   <Button
                     type="submit"
-                    className="w-full h-12 bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 text-white shadow-lg hover:shadow-xl transition-all duration-300"
+                    variant="gradient"
+                    className="w-full h-12 shadow-lg hover:shadow-xl transition-all duration-300"
                     disabled={isSubmitting}
                   >
                     {isSubmitting ? (

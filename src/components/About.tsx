@@ -63,10 +63,10 @@ export default function About() {
   return (
     <section
       id="about"
-      className="py-20 bg-gradient-to-br from-background via-muted/20 to-background relative overflow-hidden"
+      className="section-surface relative overflow-hidden py-20"
     >
       {/* Enhanced Background Effects */}
-      <div className="absolute inset-0">
+      <div className="section-backdrop absolute inset-0">
         {/* Blur Background */}
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-purple-500/3 to-blue-500/5 blur-3xl" />
 
@@ -149,9 +149,6 @@ export default function About() {
           <h2 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-primary to-purple-500 bg-clip-text text-transparent">
             {t("about.title")}
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            {t("about.subtitle")}
-          </p>
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -207,18 +204,19 @@ export default function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.6, duration: 0.6 }}
-              className="flex gap-4"
+              className="grid w-fit max-w-full grid-cols-2 gap-2 sm:w-[23rem] sm:gap-4"
             >
               <Button
+                variant="gradient"
                 onClick={() =>
                   document
                     .getElementById("contact")
                     ?.scrollIntoView({ behavior: "smooth" })
                 }
-                className="group bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 text-white shadow-lg hover:shadow-xl transition-all duration-300"
+                className="group h-10 w-full px-2 text-xs shadow-lg transition-all duration-300 hover:shadow-xl sm:px-4 sm:text-sm"
               >
                 {t("about.buttons.contact")}
-                <Heart className="w-4 h-4 ml-2 group-hover:scale-110 transition-transform" />
+                <Heart className="w-4 h-4 ml-2 shrink-0 group-hover:scale-110 transition-transform" />
               </Button>
               <Button
                 variant="outline"
@@ -227,10 +225,10 @@ export default function About() {
                     .getElementById("projects")
                     ?.scrollIntoView({ behavior: "smooth" })
                 }
-                className="group border-2 hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+                className="group h-10 w-full border-2 px-2 text-xs sm:px-4 sm:text-sm hover:bg-primary hover:text-primary-foreground transition-all duration-300"
               >
                 {t("about.buttons.projects")}
-                <Target className="w-4 h-4 ml-2 group-hover:scale-110 transition-transform" />
+                <Target className="w-4 h-4 ml-2 shrink-0 group-hover:scale-110 transition-transform" />
               </Button>
             </motion.div>
           </motion.div>
@@ -326,7 +324,7 @@ export default function About() {
                     whileHover={{ scale: 1.1 }}
                     transition={{ duration: 0.2 }}
                   >
-                    20+
+                    10+
                   </motion.div>
                   <div className="text-sm text-muted-foreground">
                     {t("about.stats.projects")}
@@ -350,7 +348,7 @@ export default function About() {
                     whileHover={{ scale: 1.1 }}
                     transition={{ duration: 0.2 }}
                   >
-                    4+
+                    3+
                   </motion.div>
                   <div className="text-sm text-muted-foreground">
                     {t("about.stats.years")}

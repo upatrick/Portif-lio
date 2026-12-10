@@ -1,5 +1,5 @@
 import React, { memo, useCallback } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   Code2,
   Palette,
@@ -100,18 +100,19 @@ const tools = [
 ];
 
 const achievements = [
-  { icon: Award, titleKey: "skills.achievements.projects", value: "20+", color: "text-yellow-500" },
-  { icon: Star, titleKey: "skills.achievements.years", value: "4+", color: "text-blue-500" },
+  { icon: Award, titleKey: "skills.achievements.projects", value: "10+", color: "text-yellow-500" },
+  { icon: Star, titleKey: "skills.achievements.years", value: "3+", color: "text-blue-500" },
   { icon: Target, titleKey: "skills.achievements.clients", value: "100%", color: "text-green-500" },
 ];
 
 const Skills = memo(function Skills() {
   const { t } = useTranslation();
+  const reduceMotion = useReducedMotion();
 
   return (
     <section
       id="skills"
-      className="py-20 bg-gradient-to-br from-background via-muted/20 to-background relative overflow-hidden"
+      className="section-surface relative overflow-hidden py-20"
     >
       <div className="container max-w-6xl">
         {/* Header */}
@@ -135,9 +136,6 @@ const Skills = memo(function Skills() {
           <h2 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-primary to-purple-500 bg-clip-text text-transparent">
             {t("skills.title")}
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            {t("skills.description")}
-          </p>
         </motion.div>
 
         {/* Achievements */}
@@ -271,38 +269,42 @@ const Skills = memo(function Skills() {
             {tools.map((tool, index) => (
               <motion.div
                 key={tool.name}
-                initial={{ opacity: 0, scale: 0.8, rotate: -10 }}
-                whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{
-                  delay: 0.8 + index * 0.04,
-                  duration: 0.08,
-                  type: "tween",
-                  ease: "easeOut",
+                transition={{ type: "spring", stiffness: 380, damping: 26 }}
+                whileHover="hover"
+                variants={{
+                  hover: {
+                    y: reduceMotion ? 0 : -6,
+                    scale: reduceMotion ? 1 : 1.04,
+                    boxShadow: "0 14px 30px rgba(109, 62, 185, 0.22)",
+                  },
                 }}
-                whileHover={{
-                  y: -8,
-                  scale: 1.12,
-                  rotate: index % 2 === 0 ? 3 : -3,
-                  boxShadow: "0 20px 40px rgba(99, 102, 241, 0.18)",
-                  transition: { duration: 0.12, ease: "easeOut" },
-                }}
-                whileTap={{ scale: 0.96 }}
-                className="group flex items-center gap-3 px-6 py-3 bg-background/50 backdrop-blur-sm rounded-2xl border border-border/50 hover:border-primary/50 transition-[border-color,background-color] duration-300 cursor-default"
+                className="relative isolate flex cursor-default items-center gap-3 overflow-hidden rounded-2xl border border-border/50 bg-background/50 px-6 py-3 backdrop-blur-sm"
               >
-                {typeof tool.icon === "string" ? (
-                  <span className="text-2xl group-hover:scale-125 group-hover:-rotate-12 transition-all duration-300">
-                    {tool.icon}
-                  </span>
-                ) : (
-                  <motion.div
-                    whileHover={{ rotate: 360, scale: 1.25 }}
-                    transition={{ duration: 0.6, ease: "easeOut" }}
-                  >
-                    <tool.icon className={`h-5 w-5 ${tool.color}`} />
-                  </motion.div>
-                )}
-                <span className="font-medium text-sm group-hover:text-primary transition-colors">
+                <motion.span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-[inherit] border border-violet-500/50 bg-gradient-to-br from-violet-500/20 via-purple-500/5 to-transparent"
+                  initial={{ opacity: 0 }}
+                  variants={{ hover: { opacity: 1 } }}
+                  transition={{ duration: reduceMotion ? 0 : 0.2 }}
+                />
+                <motion.span
+                  aria-hidden="true"
+                  className={`relative grid h-8 w-8 place-items-center rounded-lg bg-violet-500/10 text-xl leading-none ${tool.color}`}
+                  variants={{
+                    hover: {
+                      rotate: reduceMotion ? 0 : index % 2 === 0 ? -12 : 12,
+                      scale: reduceMotion ? 1 : 1.18,
+                      backgroundColor: "rgba(139, 92, 246, 0.22)",
+                    },
+                  }}
+                  transition={{ type: "spring", stiffness: 430, damping: 18 }}
+                >
+                  {typeof tool.icon === "string" ? tool.icon : <tool.icon className="h-5 w-5" />}
+                </motion.span>
+                <span className="relative text-sm font-medium text-foreground">
                   {tool.name === "Performance" ? t("skills.tools.performance") : tool.name}
                 </span>
               </motion.div>

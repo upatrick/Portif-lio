@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Sun, Moon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Button } from "./ui/button";
+import AnimatedIconButton from "./ui/animated-icon-button";
 
 export default function ThemeToggle() {
   const { t } = useTranslation();
+  const reduceMotion = useReducedMotion();
   const [theme, setTheme] = useState<"dark" | "light">("light");
 
   useEffect(() => {
@@ -39,11 +40,8 @@ export default function ThemeToggle() {
   };
 
   return (
-    <Button
-      variant="ghost"
-      size="icon"
+    <AnimatedIconButton
       onClick={toggleTheme}
-      className="relative overflow-hidden"
       aria-label={t("theme.switchTo", {
         mode: t(theme === "dark" ? "theme.modes.light" : "theme.modes.dark"),
       })}
@@ -54,7 +52,7 @@ export default function ThemeToggle() {
           scale: theme === "dark" ? 1 : 0,
           rotate: theme === "dark" ? 0 : 180,
         }}
-        transition={{ duration: 0.3, ease: "easeInOut" }}
+        transition={{ duration: reduceMotion ? 0 : 0.3, ease: "easeInOut" }}
         className="absolute inset-0 flex items-center justify-center"
       >
         <Sun className="h-4 w-4" />
@@ -66,13 +64,13 @@ export default function ThemeToggle() {
           scale: theme === "light" ? 1 : 0,
           rotate: theme === "light" ? 0 : -180,
         }}
-        transition={{ duration: 0.3, ease: "easeInOut" }}
+        transition={{ duration: reduceMotion ? 0 : 0.3, ease: "easeInOut" }}
         className="absolute inset-0 flex items-center justify-center"
       >
         <Moon className="h-4 w-4" />
       </motion.div>
 
       <span className="sr-only">{t("theme.toggle")}</span>
-    </Button>
+    </AnimatedIconButton>
   );
 }

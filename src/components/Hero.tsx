@@ -1,7 +1,6 @@
 import React, { lazy, Suspense, useMemo, useCallback } from "react";
 import { motion } from "framer-motion";
 import {
-  ArrowDown,
   Download,
   Mail,
   Eye,
@@ -33,16 +32,9 @@ export default function Hero() {
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }, []);
 
-  const scrollToNext = useCallback(() => {
-    const aboutSection = document.getElementById("about");
-    if (aboutSection) {
-      aboutSection.scrollIntoView({ behavior: "smooth" });
-    }
-  }, []);
-
   const handleDownloadCV = useCallback(() => {
     const link = document.createElement("a");
-    link.href = "/cv.pdf";
+    link.href = "/cv_.pdf";
     link.download = "Patrick_Dutra_CV.pdf";
     document.body.appendChild(link);
     link.click();
@@ -52,11 +44,11 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="min-h-screen flex items-center justify-center relative overflow-hidden px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 md:pt-32 lg:pt-0 lg:-mt-20"
+      className="flex items-center justify-center relative overflow-hidden px-4 pt-6 pb-14 sm:px-6 sm:pt-8 md:min-h-screen md:pb-0 md:pt-32 lg:px-8 lg:pt-0 lg:-mt-20"
     >
       {/* 3D Background */}
       {!isMobile && (
-        <div className="absolute inset-0">
+        <div className="section-backdrop absolute inset-0">
           <Suspense fallback={null}>
             <SceneCanvas className="w-full h-full" />
           </Suspense>
@@ -64,7 +56,7 @@ export default function Hero() {
       )}
 
       {/* Enhanced Background Effects */}
-      <div className="absolute inset-0">
+      <div className="section-backdrop absolute inset-0">
         {/* Blur Background */}
         <div
           className={`absolute inset-0 bg-gradient-to-br from-primary/10 via-purple-500/5 to-blue-500/10 ${
@@ -221,22 +213,22 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8, duration: 0.6 }}
-              className="flex flex-col sm:flex-row gap-3 sm:gap-3 md:gap-4"
+              className="flex flex-col items-stretch gap-3 sm:flex-row md:gap-4"
             >
               <Button
+                variant="gradient"
                 size="lg"
                 onClick={() =>
                   document
                     .getElementById("projects")
                     ?.scrollIntoView({ behavior: "smooth" })
                 }
-                className="group relative overflow-hidden bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 text-white shadow-lg hover:shadow-xl transition-all duration-300 text-sm sm:text-base h-11 sm:h-12"
+                className="group shadow-lg hover:shadow-xl transition-all duration-300 text-sm sm:text-base h-11 sm:h-12"
               >
-                <span className="relative z-10 flex items-center justify-center gap-2">
-                  <Eye className="w-4 h-4 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" />
-                  {t("hero.buttons.viewProjects")}
+                <span className="relative z-10 flex w-40 items-center gap-2 text-left sm:w-auto">
+                  <Eye aria-hidden="true" className="h-4 w-4 shrink-0 group-hover:translate-x-1 transition-transform" />
+                  <span>{t("hero.buttons.viewProjects")}</span>
                 </span>
-                <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-pink-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </Button>
 
               <Button
@@ -249,8 +241,10 @@ export default function Hero() {
                 }
                 className="group border-2 hover:bg-primary hover:text-primary-foreground transition-all duration-300 text-sm sm:text-base h-11 sm:h-12"
               >
-                <MessageCircle className="w-4 h-4 sm:w-4 sm:h-4 mr-2 group-hover:scale-110 transition-transform" />
-                {t("hero.buttons.contact")}
+                <span className="flex w-40 items-center gap-2 text-left sm:w-auto">
+                  <MessageCircle aria-hidden="true" className="h-4 w-4 shrink-0 group-hover:scale-110 transition-transform" />
+                  <span>{t("hero.buttons.contact")}</span>
+                </span>
               </Button>
             </motion.div>
 
@@ -266,7 +260,7 @@ export default function Hero() {
                 className="text-center p-2 sm:p-3 md:p-4 bg-background/50 backdrop-blur-sm rounded-xl border border-border/50 hover:shadow-xl transition-all duration-300 cursor-pointer"
               >
                 <div className="text-lg sm:text-xl md:text-2xl font-bold text-primary">
-                  20+
+                  10+
                 </div>
                 <div className="text-[10px] sm:text-xs md:text-sm text-muted-foreground">
                   {t("hero.stats.projects")}
@@ -277,7 +271,7 @@ export default function Hero() {
                 className="text-center p-2 sm:p-3 md:p-4 bg-background/50 backdrop-blur-sm rounded-xl border border-border/50 hover:shadow-xl transition-all duration-300 cursor-pointer"
               >
                 <div className="text-lg sm:text-xl md:text-2xl font-bold text-primary">
-                  4+
+                  3+
                 </div>
                 <div className="text-[10px] sm:text-xs md:text-sm text-muted-foreground">
                   {t("hero.stats.experience")}
@@ -312,9 +306,9 @@ export default function Hero() {
                   whileHover={{ scale: 1.05 }}
                   className="relative flex-shrink-0"
                 >
-                  <div className="w-20 sm:w-24 md:w-28 lg:w-32 h-20 sm:h-24 md:h-28 lg:h-32 rounded-full bg-gradient-to-br from-primary to-purple-500 p-1">
-                    <div className="w-full h-full rounded-full bg-background flex items-center justify-center">
-                      <Code className="w-8 sm:w-10 md:w-11 lg:w-12 h-8 sm:h-10 md:h-11 lg:h-12 text-primary" />
+                  <div className="h-20 w-20 rounded-full bg-gradient-to-br from-primary to-purple-500 p-1 sm:h-24 sm:w-24 md:h-28 md:w-28 lg:h-32 lg:w-32">
+                    <div className="flex h-full w-full items-center justify-center rounded-full bg-background">
+                      <Code className="h-8 w-8 text-primary sm:h-10 sm:w-10 md:h-11 md:w-11 lg:h-12 lg:w-12" />
                     </div>
                   </div>
                   <div className="absolute -bottom-1 sm:-bottom-2 -right-1 sm:-right-2 w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 lg:w-8 lg:h-8 bg-green-500 rounded-full border-2 sm:border-3 lg:border-4 border-background flex items-center justify-center">
@@ -354,7 +348,7 @@ export default function Hero() {
                     ))}
                   </div>
                   <div className="flex justify-center gap-1 sm:gap-1.5 md:gap-2 flex-wrap">
-                    {["MongoDB", "Git", "PHP", "Java"].map((tech, index) => (
+                    {["JavaScript", "Git", "PHP", "Java"].map((tech, index) => (
                       <motion.span
                         key={tech}
                         initial={{ opacity: 0, scale: 0.8 }}
@@ -380,25 +374,26 @@ export default function Hero() {
                     size="sm"
                     variant="outline"
                     onClick={handleDownloadCV}
-                    className="flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-all duration-300 text-[10px] sm:text-xs h-8 sm:h-9"
+                    className="flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300 text-[10px] sm:text-xs h-8 sm:h-9"
                   >
-                    <Download className="h-3.5 w-3.5 flex-shrink-0" />
-                    <span className="leading-none">
-                      {t("hero.profile.buttons.cv")}
+                    <span className="flex w-14 items-center gap-2 text-left">
+                      <Download aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                      <span>{t("hero.profile.buttons.cv")}</span>
                     </span>
                   </Button>
                   <Button
                     size="sm"
+                    variant="gradient"
                     onClick={() =>
                       document
                         .getElementById("contact")
                         ?.scrollIntoView({ behavior: "smooth" })
                     }
-                    className="flex items-center justify-center gap-2 bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 text-white text-[10px] sm:text-xs h-8 sm:h-9"
+                    className="text-[10px] sm:text-xs h-8 sm:h-9"
                   >
-                    <Mail className="h-3.5 w-3.5 flex-shrink-0" />
-                    <span className="leading-none">
-                      {t("hero.profile.buttons.email")}
+                    <span className="flex w-14 items-center gap-2 text-left">
+                      <Mail aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                      <span>{t("hero.profile.buttons.email")}</span>
                     </span>
                   </Button>
                 </div>
@@ -454,25 +449,6 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Enhanced Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5, duration: 0.6 }}
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 hidden lg:block z-10"
-        >
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            className="w-6 h-10 border-2 border-muted-foreground/30 rounded-full flex justify-center bg-background/50 backdrop-blur-sm"
-          >
-            <motion.div
-              animate={{ y: [0, 12, 0] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              className="w-1 h-3 bg-primary rounded-full mt-2"
-            />
-          </motion.div>
-        </motion.div>
       </div>
     </section>
   );

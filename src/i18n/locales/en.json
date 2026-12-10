@@ -22,18 +22,18 @@
   "hero": {
     "badge": "Available for new projects",
     "title": {
-      "line1": "Designer &",
-      "line2": "Developer",
-      "line3": "Fullstack"
+      "line1": "Patrick Dutra",
+      "line2": "Full-Stack",
+      "line3": "Developer"
     },
-    "description": "I create modern, intuitive, and accessible digital experiences, bringing design and technology together to build fast, functional, and scalable applications. Focused on React, TypeScript, and interfaces that balance aesthetics, performance, and usability.",
+    "description": "I build web applications with React, TypeScript, and PHP, with experience in portals and internal systems.",
     "buttons": {
       "viewProjects": "View Projects",
       "contact": "Get in Touch"
     },
     "stats": {
       "projects": "Projects",
-      "experience": "Years Exp.",
+      "experience": "Years",
       "satisfaction": "Satisfaction"
     },
     "profile": {
@@ -48,10 +48,9 @@
   "about": {
     "badge": "About Me",
     "title": "Fullstack Developer",
-    "subtitle": "Transforming complex ideas into simple and elegant digital experiences.",
     "greeting": "Hello! I'm Patrick",
     "imageAlt": "Profile photo of Patrick Dutra",
-    "description1": "Full-stack developer with over 4 years of experience creating modern and accessible interfaces. Specialized in React, TypeScript, design systems, Node.js, Express, Docker, and databases, I transform complex ideas into simple and elegant digital experiences.",
+    "description1": "Full-stack developer experienced in building interfaces and web applications. I work with React, TypeScript, Node.js, PHP, and databases, turning product needs into clear, functional solutions.",
     "description2": "I enjoy bringing code, user experience, and attention to detail together to turn requirements into simple, well-crafted solutions. Outside of work, I like exploring new technologies and learning through personal projects and open source contributions.",
     "buttons": {
       "contact": "Let's Talk",
@@ -84,7 +83,6 @@
   "contact": {
     "badge": "Let's Talk",
     "title": "Get in Touch",
-    "subtitle": "I'm always interested in new projects and collaboration opportunities. Let's discuss how I can help turn your ideas into reality.",
     "quickStats": {
       "response": "Quick Response",
       "availability": "Availability",
@@ -178,14 +176,27 @@
   },
   "experience": {
     "title": "Professional Experience",
-    "subtitle": "My professional journey in developing digital solutions and providing administrative support.",
     "current": "Current",
     "linkedin": "View details on LinkedIn",
     "items": {
       "jnjAssistant": {
         "position": "Administrative Assistant (Apprentice)",
         "period": "Jul 2021 – Dec 2022 · 1 year 6 months",
-        "description": "Provided administrative support, maintained spreadsheets, organized reports, and assisted operational teams."
+        "summary": "Supported Johnson & Johnson's administrative routines and operational teams.",
+        "highlights": [
+          {
+            "title": "Spreadsheet management",
+            "text": "Maintained and organized spreadsheets to support administrative routines."
+          },
+          {
+            "title": "Reports",
+            "text": "Organized information and reports for company teams."
+          },
+          {
+            "title": "Operational support",
+            "text": "Helped operational teams with their day-to-day needs."
+          }
+        ]
       },
       "jnjDeveloper": {
         "position": "Software Developer Intern",
@@ -221,14 +232,27 @@
       "estrelaDeveloper": {
         "position": "Junior Developer",
         "period": "Jan 2026 – present",
-        "description": "Develop internal web solutions using React, Next.js, and REST API integrations. I have participated in the full-stack development lifecycle, from planning to delivery, focusing on performance, scalability, and continuous improvement of the user experience."
+        "summary": "I build internal web solutions to support the company's processes and teams.",
+        "highlights": [
+          {
+            "title": "Web applications",
+            "text": "Develop internal solutions using React and Next.js."
+          },
+          {
+            "title": "API integrations",
+            "text": "Connect applications to internal services through REST APIs."
+          },
+          {
+            "title": "Development lifecycle",
+            "text": "Contribute from planning through delivery, with attention to performance and user experience."
+          }
+        ]
       }
     }
   },
   "skills": {
     "badge": "Technical Skills",
     "title": "Technology Stack",
-    "description": "Technologies and tools I use to create exceptional digital experiences and innovative solutions.",
     "categories": {
       "frontend": "Frontend Development",
       "styling": "Styling & Design",
@@ -239,7 +263,7 @@
     },
     "achievements": {
       "projects": "Completed Projects",
-      "years": "Years of Experience",
+      "years": "Years",
       "clients": "Satisfied Clients"
     },
     "skillNames": {
@@ -259,18 +283,17 @@
       "commits": "Commits"
     },
     "navigation": "Navigation",
-    "services": "Services",
-    "serviceItems": {
-      "web": "Web Development",
-      "design": "UI/UX Design",
-      "consulting": "Consulting",
-      "mentoring": "Mentoring"
+    "letsTalk": "Let's talk",
+    "contactLinks": {
+      "form": "Get in touch",
+      "email": "Send an email",
+      "linkedin": "Connect on LinkedIn",
+      "cv": "Download résumé"
     },
     "quickContact": "Quick Contact",
     "phone": "Phone",
     "location": "Location",
     "locationValue": "São José dos Campos, Brazil",
-    "copyright": "All rights reserved.",
     "backToTop": "Back to top"
   },
   "projects": {
