@@ -1,12 +1,10 @@
 // Service Worker for caching assets
-const CACHE_NAME = 'portfolio-v2';
+const CACHE_NAME = 'portfolio-v3';
 const urlsToCache = [
   '/manifest.json',
   '/favicon.svg',
-  '/cv.pdf',
   '/sparkles-gradient.svg',
-  '/TS-284.jpg',
-  '/og-image.png'
+  '/logo-p-escuro.png'
 ];
 
 // Install event - cache initial resources
@@ -57,11 +55,35 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  event.respondWith(
-    caches.open(CACHE_NAME).then((cache) =>
-      cache.match(request).then((response) => response || fetch(request))
-    )
-  );
+  if (requestUrl.pathname.startsWith('/assets/')) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match(request);
+      if (cached) return cached;
+      const response = await fetch(request);
+      if (response.ok) {
+        await cache.put(request, response.clone()).catch(() => {});
+      }
+      return response;
+    })());
+    return;
+  }
+
+  // Refresh unversioned files so an updated photo or CV remains available.
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    try {
+      const response = await fetch(request);
+      if (response.ok && /\.(webp|png|jpg|svg|pdf|json)$/.test(requestUrl.pathname)) {
+        await cache.put(request, response.clone()).catch(() => {});
+      }
+      return response;
+    } catch (error) {
+      const cached = await cache.match(request);
+      if (cached) return cached;
+      throw error;
+    }
+  })());
 });
 
 // Activate event - clean up old caches

@@ -4,12 +4,14 @@ import { Suspense, useMemo } from "react";
 import FloatingParticles from "./FloatingParticles";
 import Hero3DObject from "./Hero3DObject";
 import LightingRig from "./LightingRig";
+import { useInView } from "react-intersection-observer";
 
 interface SceneCanvasProps {
   className?: string;
 }
 
 export default function SceneCanvas({ className }: SceneCanvasProps) {
+  const { ref, inView } = useInView({ threshold: 0 });
   const isMobile = useMemo(() => {
     return (
       /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
@@ -24,8 +26,9 @@ export default function SceneCanvas({ className }: SceneCanvasProps) {
   }
 
   return (
-    <div className={className}>
+    <div ref={ref} className={className}>
       <Canvas
+        frameloop={inView ? "always" : "never"}
         shadows={false}
         gl={{
           antialias: false,

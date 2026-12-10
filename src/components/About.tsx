@@ -1,5 +1,6 @@
-import React, { useMemo } from "react";
-import { motion } from "framer-motion";
+import React from "react";
+import useLiteEffects from "../lib/useLiteEffects";
+import useContentMotion from "./ui/content-motion";
 import {
   User,
   Code,
@@ -18,7 +19,8 @@ import { Button } from "./ui/button";
 
 export default function About() {
   const { t } = useTranslation();
-  const isMobile = useMemo(() => window.innerWidth < 768, []);
+  const motion = useContentMotion();
+  const isMobile = useLiteEffects();
 
   const highlights = [
     {
@@ -247,7 +249,13 @@ export default function About() {
                   {/* Main image placeholder */}
                   <div className="w-80 h-80 mx-auto rounded-2xl bg-gradient-to-br from-primary/20 to-purple-500/20 border border-border/50 flex items-center justify-center shadow-2xl overflow-hidden backdrop-blur-sm">
                     <img
-                      src="/TS-284.jpg"
+                      src="/profile-640.webp"
+                      srcSet="/profile-640.webp 640w, /profile-960.webp 960w"
+                      sizes="384px"
+                      width={320}
+                      height={320}
+                      loading="lazy"
+                      decoding="async"
                       alt={t("about.imageAlt")}
                       className="w-full h-full object-cover"
                       style={{

@@ -2,8 +2,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { motion } from "framer-motion";
-import emailjs from "@emailjs/browser";
+import useContentMotion from "./ui/content-motion";
 import { useTranslation } from "react-i18next";
 import {
   Mail,
@@ -54,6 +53,7 @@ const createContactSchema = (t: any) =>
 
 export default function Contact() {
   const { t } = useTranslation();
+  const motion = useContentMotion();
 
   const contactInfo = [
     {
@@ -112,6 +112,7 @@ export default function Contact() {
         to_name: "Patrick Dutra",
       };
 
+      const { default: emailjs } = await import("@emailjs/browser");
       await emailjs.send(serviceId, templateId, templateParams, publicKey);
 
       // Reset form after successful submission
@@ -361,9 +362,6 @@ export default function Contact() {
                           : "focus:border-primary"
                       }`}
                     />
-                    <p className="text-xs text-muted-foreground italic">
-                      {t("contact.form.contactNote")}
-                    </p>
                     {errors.message && (
                       <p className="text-xs text-destructive flex items-center gap-1">
                         <span className="w-1 h-1 bg-destructive rounded-full"></span>

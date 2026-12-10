@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
+import useContentMotion from "./ui/content-motion";
 import {
   Building2,
   Code,
@@ -46,6 +46,7 @@ const experiences: ExperienceItem[] = [
 
 export default function Experience() {
   const { t } = useTranslation();
+  const motion = useContentMotion();
 
   return (
     <section id="experience" className="py-16">
@@ -95,7 +96,7 @@ export default function Experience() {
                         </h3>
                       </div>
                       {exp.current && (
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary">
+                        <span className="inline-flex w-fit self-start items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary">
                           {t("experience.current")}
                         </span>
                       )}

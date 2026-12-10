@@ -1,5 +1,5 @@
 import React, { lazy, Suspense, useMemo, useCallback } from "react";
-import { motion } from "framer-motion";
+import useContentMotion from "./ui/content-motion";
 import {
   Download,
   Mail,
@@ -15,22 +15,16 @@ import {
 import { useTranslation } from "react-i18next";
 import { Button } from "./ui/button";
 
+import useLiteEffects from "../lib/useLiteEffects";
+
 const SceneCanvas = lazy(() => import("./3d/SceneCanvas"));
 
 export default function Hero() {
   const { t } = useTranslation();
+  const motion = useContentMotion();
 
-  const isMobile = useMemo(() => {
-    return (
-      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-        navigator.userAgent,
-      ) || window.innerWidth < 768
-    );
-  }, []);
-
-  const prefersReducedMotion = useMemo(() => {
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  }, []);
+  const isMobile = useLiteEffects();
+  const prefersReducedMotion = isMobile;
 
   const handleDownloadCV = useCallback(() => {
     const link = document.createElement("a");

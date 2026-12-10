@@ -1,11 +1,13 @@
-import React, { useMemo } from "react";
-import { motion } from "framer-motion";
+import React from "react";
+import useLiteEffects from "../lib/useLiteEffects";
+import useContentMotion from "./ui/content-motion";
 import { Sparkles, Code, Zap, Loader } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 export default function Projects() {
   const { t } = useTranslation();
-  const isMobile = useMemo(() => window.innerWidth < 768, []);
+  const motion = useContentMotion();
+  const isMobile = useLiteEffects();
   return (
     <section
       id="projects"

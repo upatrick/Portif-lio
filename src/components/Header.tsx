@@ -24,7 +24,9 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
+    let frame = 0;
+    const updateSection = () => {
+      frame = 0;
       const sections = navItems.map((item) => item.href.substring(1));
 
       for (const section of sections) {
@@ -41,9 +43,15 @@ export default function Header() {
       setIsScrolled(window.scrollY > 20);
     };
 
-    handleScroll();
+    const handleScroll = () => {
+      if (!frame) frame = requestAnimationFrame(updateSection);
+    };
+    updateSection();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   useEffect(() => {

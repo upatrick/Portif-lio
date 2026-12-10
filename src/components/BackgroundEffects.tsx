@@ -1,8 +1,9 @@
-import React, { useMemo } from "react";
+import React from "react";
+import useLiteEffects from "../lib/useLiteEffects";
 import { motion } from "framer-motion";
 
 export default function BackgroundEffects() {
-  const isMobile = useMemo(() => window.innerWidth < 768, []);
+  const isMobile = useLiteEffects();
 
   if (isMobile) {
     return (
