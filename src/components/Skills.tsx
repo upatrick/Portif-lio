@@ -1,6 +1,5 @@
 import React, { memo, useCallback } from "react";
-import { useReducedMotion } from "framer-motion";
-import useContentMotion from "./ui/content-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   Code2,
   Palette,
@@ -108,7 +107,6 @@ const achievements = [
 
 const Skills = memo(function Skills() {
   const { t } = useTranslation();
-  const motion = useContentMotion();
   const reduceMotion = useReducedMotion();
 
   return (

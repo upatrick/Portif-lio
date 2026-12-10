@@ -1,5 +1,5 @@
 import React from "react";
-import useContentMotion from "./ui/content-motion";
+import { motion } from "framer-motion";
 import {
   Building2,
   Code,
@@ -46,7 +46,6 @@ const experiences: ExperienceItem[] = [
 
 export default function Experience() {
   const { t } = useTranslation();
-  const motion = useContentMotion();
 
   return (
     <section id="experience" className="py-16">

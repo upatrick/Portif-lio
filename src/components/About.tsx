@@ -1,6 +1,6 @@
 import React from "react";
 import useLiteEffects from "../lib/useLiteEffects";
-import useContentMotion from "./ui/content-motion";
+import { motion } from "framer-motion";
 import {
   User,
   Code,
@@ -19,7 +19,6 @@ import { Button } from "./ui/button";
 
 export default function About() {
   const { t } = useTranslation();
-  const motion = useContentMotion();
   const isMobile = useLiteEffects();
 
   const highlights = [

@@ -1,5 +1,5 @@
 import React, { memo, useCallback } from "react";
-import useContentMotion from "./ui/content-motion";
+import { motion } from "framer-motion";
 import {
   Github,
   Linkedin,
@@ -99,7 +99,6 @@ const stats = [
 
 const Footer = memo(function Footer() {
   const { t } = useTranslation();
-  const motion = useContentMotion();
   const scrollToTop = useCallback(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);

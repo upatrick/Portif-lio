@@ -1,5 +1,5 @@
 import React, { lazy, Suspense, useMemo, useCallback } from "react";
-import useContentMotion from "./ui/content-motion";
+import { motion } from "framer-motion";
 import {
   Download,
   Mail,
@@ -21,7 +21,6 @@ const SceneCanvas = lazy(() => import("./3d/SceneCanvas"));
 
 export default function Hero() {
   const { t } = useTranslation();
-  const motion = useContentMotion();
 
   const isMobile = useLiteEffects();
   const prefersReducedMotion = isMobile;

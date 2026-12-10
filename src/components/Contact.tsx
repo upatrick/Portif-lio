@@ -2,7 +2,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import useContentMotion from "./ui/content-motion";
+import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import {
   Mail,
@@ -53,7 +53,6 @@ const createContactSchema = (t: any) =>
 
 export default function Contact() {
   const { t } = useTranslation();
-  const motion = useContentMotion();
 
   const contactInfo = [
     {
