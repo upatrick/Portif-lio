@@ -123,6 +123,12 @@ html {
   scroll-padding-top: 4rem;
 }
 
+@media (min-width: 640px) {
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+}
+
 @media (min-width: 768px) {
   .section-surface {
     background: radial-gradient(ellipse closest-side at 50% 48%, hsl(var(--muted) / .33), transparent);
@@ -159,6 +165,18 @@ html {
     box-shadow: 0 16px 48px rgb(0 0 0 / .18);
   }
 
+  .section-panel--projects {
+    background: hsl(var(--background) / .56);
+    -webkit-backdrop-filter: blur(20px) saturate(130%);
+    backdrop-filter: blur(20px) saturate(130%);
+    border-color: hsl(var(--border) / .5);
+  }
+
+  .dark .section-panel--projects {
+    background: hsl(var(--background) / .62);
+    border-color: hsl(var(--foreground) / .1);
+  }
+
   .section-panel::after {
     content: "";
     position: absolute;
@@ -179,29 +197,89 @@ html {
   }
 }
 
+.section-chapter { display: none; }
+
 @media (max-width: 767px) {
-  .section-stack,
+  .section-stack {
+    display: block;
+    background: hsl(var(--background));
+  }
   .section-panel {
-    display: contents;
+    display: block;
+    position: relative;
+    min-width: 0;
   }
+  .section-panel > section {
+    padding-block: 44px 64px;
+    border-radius: 28px 28px 0 0;
+    border-top: 1px solid hsl(262 70% 55% / .16);
+    background:
+      radial-gradient(ellipse 90% 240px at 10% 0%, hsl(262 70% 55% / .07), transparent),
+      linear-gradient(to bottom, hsl(var(--muted) / .45), hsl(var(--background)) 360px);
+  }
+  .section-panel:nth-child(even) > section {
+    background:
+      radial-gradient(ellipse 90% 240px at 90% 0%, hsl(220 75% 55% / .07), transparent),
+      linear-gradient(to bottom, hsl(var(--muted) / .45), hsl(var(--background)) 360px);
+  }
+  .section-chapter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 24px 20px;
+  }
+  .section-chapter__number {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    border: 1px solid hsl(262 70% 55% / .2);
+    background: hsl(262 70% 55% / .07);
+    color: hsl(var(--foreground));
+    font: 500 11px ui-monospace, monospace;
+  }
+  .section-chapter__line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, hsl(262 70% 55% / .4), hsl(var(--border) / .6));
+  }
+  .section-chapter__label {
+    color: hsl(var(--muted-foreground));
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+  }
+  .section-chapter__dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: hsl(262 70% 65%);
+  }
+  .section-backdrop {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 80px, #000 calc(100% - 80px), transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 80px, #000 calc(100% - 80px), transparent);
+  }
+  #hero {
+    background: hsl(var(--background));
+  }
+  .section-stack--footer #footer {
+    border-top: 0;
+    background: linear-gradient(to bottom, hsl(var(--background)), hsl(var(--muted) / .2));
+  }
+}
 
-  #about,
-  #skills {
-    background: linear-gradient(to bottom right, hsl(var(--background)), hsl(var(--muted) / .2), hsl(var(--background)));
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .section-panel[data-visible="true"] {
+    animation: mobile-section-arrive 480ms cubic-bezier(.22, 1, .36, 1) both;
   }
+}
 
-  #projects {
-    background: linear-gradient(to bottom right, hsl(var(--background)), hsl(var(--background) / .5), hsl(var(--primary) / .05));
-  }
-
-  #contact,
-  #footer {
-    background: linear-gradient(to bottom right, hsl(var(--background)), hsl(var(--muted) / .1), hsl(var(--background)));
-  }
-
-  #footer {
-    border-top: 1px solid hsl(var(--border) / .5);
-  }
+@keyframes mobile-section-arrive {
+  from { opacity: .92; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
 }
 
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
@@ -262,7 +340,7 @@ body,
 }
 
 @media (max-width: 767px), (pointer: coarse) {
-  header,
+  header:not(.site-navigation),
   [class*="backdrop-blur"],
   .glass {
     backdrop-filter: none !important;

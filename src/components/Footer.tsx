@@ -211,7 +211,7 @@ const Footer = memo(function Footer() {
                       }}
                     >
                       <a
-                        href={link.href}
+                          href={link.href.startsWith("#") ? `/${link.href}` : link.href}
                         download={"download" in link ? link.download : undefined}
                         className="flex min-h-9 items-center rounded-lg px-2 text-xs leading-5 text-muted-foreground transition-all duration-300 hover:translate-x-1 hover:bg-primary/5 hover:text-primary sm:text-sm"
                       >

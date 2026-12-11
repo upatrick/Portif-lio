@@ -1,15 +1,18 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Menu, X, Sparkles, Code, User, Briefcase, Mail } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Button } from "./ui/button";
 import ThemeToggle from "./ThemeToggle";
 import LanguageToggle from "./LanguageToggle";
+import "../styles/navigation.css";
 
 export default function Header() {
   const { t } = useTranslation();
   const reduceMotion = useReducedMotion();
+  const location = useLocation();
+  const navigate = useNavigate();
 
   const navItems = [
     { href: "#hero", label: t("header.nav.home"), mobileDescription: t("header.mobileNav.home"), icon: Sparkles },
@@ -22,6 +25,10 @@ export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
   const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    if (location.pathname.startsWith("/projects/")) setActiveSection("projects");
+  }, [location.pathname]);
 
   useEffect(() => {
     let frame = 0;
@@ -76,6 +83,10 @@ export default function Header() {
 
   const scrollToSection = (href: string) => {
     setIsOpen(false);
+    if (location.pathname !== "/") {
+      navigate(`/${href}`);
+      return;
+    }
 
     const element = document.getElementById(href.slice(1));
     if (element) {
@@ -90,14 +101,12 @@ export default function Header() {
 
   return (
     <motion.header
-      initial={{ y: -100 }}
+      initial={reduceMotion ? false : { y: -100 }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.6 }}
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-background/95 backdrop-blur-xl border-b border-border/50 shadow-lg"
-          : "bg-background/80 backdrop-blur-md border-b border-border/30"
-      }`}
+      transition={{ duration: reduceMotion ? 0 : 0.6 }}
+      data-scrolled={isScrolled}
+      data-menu-open={isOpen}
+      className="site-navigation fixed top-0 w-full z-50"
     >
       <div className="container flex items-center justify-between h-16 sm:h-18 px-4 sm:px-6 lg:px-8">
         {/* Logo */}

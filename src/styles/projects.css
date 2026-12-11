@@ -1,0 +1,65 @@
+﻿.project-eyebrow { @apply text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground; }
+.project-story {
+  @apply grid overflow-hidden rounded-3xl border border-border bg-card text-card-foreground md:grid-cols-2;
+}
+.project-story__copy { @apply flex flex-col items-start p-6 sm:p-9 lg:p-10; }
+.project-pill { @apply rounded-full border border-border bg-secondary/50 px-3 py-1 text-xs font-medium; }
+.project-pill--personal { @apply border-emerald-700/20 bg-emerald-50 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200; }
+.project-story__cta { @apply mt-8 inline-flex min-h-11 items-center gap-3 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground; }
+.project-story:hover { @apply border-violet-400 dark:border-violet-500; }
+.project-story:hover .project-story__cta { @apply bg-violet-700 text-white dark:bg-violet-300 dark:text-violet-950; }
+.project-cover {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 320px;
+  padding: clamp(24px, 4vw, 52px);
+  color: #f4f4ff;
+  background: #191a36;
+}
+.project-cover--janssenpro { background: radial-gradient(ellipse at 100% 100%, #424c7c, transparent 70%), #191a36; }
+.project-cover--photo { padding: 0; aspect-ratio: 3 / 2; }
+.project-cover--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.project-cover--photo figcaption {
+  position: absolute; bottom: 16px; left: 16px; max-width: calc(100% - 32px);
+  padding: 6px 12px; border-radius: 999px; background: rgb(0 0 0 / .8); color: #fff;
+  font-size: 11px; line-height: 1.5; letter-spacing: .03em;
+}
+.project-detail > .project-cover--photo { width: 100%; aspect-ratio: 16 / 9; }
+.project-cover--edge { background: radial-gradient(ellipse at 100% 0%, #655181, transparent 70%), #302340; }
+.project-cover--minifazenda { background: radial-gradient(ellipse at 100% 100%, #42634e, transparent 70%), #173c32; color: #f0f5de; }
+.project-cover__orbit {
+  position: absolute; z-index: -1; width: 80%; aspect-ratio: 1; right: -25%; top: 12%;
+  border: 1px solid #ffffff20; border-radius: 50%;
+  box-shadow: 0 0 0 36px #ffffff06, 0 0 0 72px #ffffff05, 0 0 0 108px #ffffff04;
+}
+.project-cover--edge .project-cover__orbit { border-radius: 22%; transform: rotate(-25deg); }
+.project-cover--minifazenda .project-cover__orbit { border-radius: 45% 55% 25% 75%; transform: rotate(30deg); }
+.project-cover__label { font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+.project-cover__wordmark { display: flex; flex-direction: column; align-items: flex-start; margin: 44px 0; }
+.project-cover__wordmark > span:first-of-type { font-size: clamp(28px, 3.6vw, 48px); font-weight: 500; line-height: 1.1; letter-spacing: -.045em; }
+.project-cover__caption { margin-top: 12px; font-size: 13px; letter-spacing: .04em; }
+.project-cover__footer { font-size: 10px; letter-spacing: .08em; }
+.project-cover__footer > span { opacity: .8; }
+.project-detail__title { font-size: clamp(2.6rem, 8vw, 6rem); font-weight: 500; line-height: 1.05; letter-spacing: -.055em; overflow-wrap: anywhere; }
+.project-detail > .project-cover { @apply rounded-3xl; min-height: clamp(280px, 35vw, 460px); }
+.project-detail > .project-cover .project-cover__wordmark > span:first-of-type { font-size: clamp(36px, 7vw, 80px); }
+.project-detail__content { @apply grid gap-12 py-12 md:grid-cols-[240px_minmax(0,1fr)] md:gap-16 md:py-20; }
+.project-tag { @apply rounded-md border border-border px-2.5 py-1.5 text-xs; }
+.project-action { @apply inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 py-2 text-sm; }
+.project-action:hover { @apply bg-secondary; }
+.project-next { @apply flex items-center justify-between gap-6 border-y border-border py-10 sm:py-14; }
+.project-next:hover { @apply text-violet-700 dark:text-violet-300; }
+:is(.project-story, .project-action, .project-next):focus-visible { @apply outline outline-2 outline-offset-4 outline-ring; }
+@media (min-width: 768px) {
+  .project-story > .project-cover { margin: 12px 12px 12px 0; border-radius: 16px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-story, .project-action, .project-next, .project-story__cta { transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease; }
+  .project-story__cta svg { transition: transform 180ms ease; }
+  .project-story:hover .project-story__cta svg { transform: translate(2px, -2px); }
+}

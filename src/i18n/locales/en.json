@@ -13,7 +13,7 @@
       "home": "Go to homepage",
       "about": "Get to know me",
       "experience": "My professional experience",
-      "projects": "Projects in progress",
+      "projects": "Explore my projects",
       "skills": "Technologies and tools",
       "contact": "Get in touch"
     },
@@ -296,13 +296,54 @@
     "backToTop": "Back to top"
   },
   "projects": {
-    "title": {
-      "line1": "Projects",
-      "line2": "in Progress"
+    "photos": {
+      "illustrative": "Illustrative image",
+      "janssenpro": "Illustrative photo of a healthcare professional using a phone.",
+      "edge": "Illustrative photo of a modern office; it does not show a J&J workplace.",
+      "minifazenda": "Illustrative photo of a field at sunset; not a screenshot of the game."
     },
-    "subtitle": "Something amazing is being prepared. New innovative projects are under development to surprise and delight.",
-    "status": "In Development",
-    "progress": "Progress",
-    "cta": "Stay tuned for upcoming updates!"
+    "eyebrow": "Selected work",
+    "title": "Projects",
+    "subtitle": "Explore the projects and the work behind each one.",
+    "groups": {
+      "professional": "Professional · Johnson & Johnson",
+      "personal": "Personal project"
+    },
+    "categories": {
+      "professional": "Professional project · J&J",
+      "personal": "Game · Personal project"
+    },
+    "contribution": "My contribution",
+    "technologies": "Technologies",
+    "contactPrompt": "Let’s talk about your next project.",
+    "contact": "Get in touch",
+    "items": {
+      "janssenpro": {
+        "description": "A Johnson & Johnson portal for healthcare professionals.",
+        "contribution": "I contributed to full-stack development with custom interfaces and modules using Drupal, JavaScript and PHP. I developed responsive themes with Twig, built pages with Layout Builder and wrote tests with PHPUnit and Jest.",
+        "cover": "Healthcare professionals portal",
+        "overview": "JanssenPro is a Johnson & Johnson portal for healthcare professionals. My work involved full-stack development, including responsive interfaces, custom themes and modules."
+      },
+      "edge": {
+        "description": "A professional project carried out in the context of Johnson & Johnson.",
+        "cover": "Professional project",
+        "overview": "Edge LATAM is part of my professional project experience in the context of Johnson & Johnson."
+      },
+      "minifazenda": {
+        "description": "A game developed as a personal project.",
+        "cover": "Independent game · Personal project",
+        "overview": "MiniFazenda is a game I develop as a personal project, separate from my professional work."
+      }
+    },
+    "view": "View project",
+    "detail": {
+      "back": "All projects",
+      "next": "Next project",
+      "overview": "About the project",
+      "context": "Context",
+      "type": "Category",
+      "facts": "Project information",
+      "notFound": "Project not found"
+    }
   }
 }

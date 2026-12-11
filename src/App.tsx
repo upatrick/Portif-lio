@@ -11,6 +11,7 @@ import ErrorFallback from "./components/ErrorFallback";
 
 // Lazy load pages for code splitting
 const Home = lazy(() => import("./pages/Home"));
+const ProjectDetails = lazy(() => import("./pages/ProjectDetails"));
 
 export default function App() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
           <Suspense fallback={<LoadingSpinner />}>
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/projects/:slug" element={<ProjectDetails />} />
             </Routes>
           </Suspense>
         </Layout>

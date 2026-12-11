@@ -1,245 +1,43 @@
-import React from "react";
-import useLiteEffects from "../lib/useLiteEffects";
-import { motion } from "framer-motion";
-import { Sparkles, Code, Zap, Loader } from "lucide-react";
+﻿import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { projects } from "../data/projects";
+import ProjectCover from "./ProjectCover";
+import "../styles/projects.css";
 
 export default function Projects() {
   const { t } = useTranslation();
-  const isMobile = useLiteEffects();
   return (
-    <section
-      id="projects"
-      className="section-surface relative min-h-screen flex items-center justify-center overflow-hidden"
-    >
-      {/* Background Effects */}
-      <div className="section-backdrop absolute inset-0">
-        {/* Blur Background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-purple-500/5 to-blue-500/10 blur-3xl" />
-
-        {/* Floating Particles */}
-        {!isMobile && [...Array(10)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-1 h-1 bg-primary/30 rounded-full"
-            initial={{
-              x: Math.random() * window.innerWidth,
-              y: Math.random() * window.innerHeight,
-              opacity: 0,
-            }}
-            animate={{
-              y: [null, -20, 20],
-              opacity: [0, 1, 0],
-            }}
-            transition={{
-              duration: 3 + Math.random() * 2,
-              repeat: Infinity,
-              delay: Math.random() * 2,
-            }}
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-            }}
-          />
-        ))}
-
-        {/* Neon Glow Effects */}
-        {!isMobile && <motion.div
-          className="absolute top-1/4 left-1/4 w-32 h-32 bg-primary/20 rounded-full blur-xl"
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.3, 0.6, 0.3],
-          }}
-          transition={{
-            duration: 4,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />}
-        {!isMobile && <motion.div
-          className="absolute bottom-1/4 right-1/4 w-24 h-24 bg-purple-500/20 rounded-full blur-xl"
-          animate={{
-            scale: [1.2, 1, 1.2],
-            opacity: [0.4, 0.7, 0.4],
-          }}
-          transition={{
-            duration: 3,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 1,
-          }}
-        />}
-      </div>
-
-      {/* Main Content */}
-      <div className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-        {/* Animated Icons */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="flex justify-center gap-6 mb-8"
-        >
-          <motion.div
-            animate={isMobile ? undefined : { rotate: 360 }}
-            transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-            className="p-4 bg-gradient-to-br from-primary/20 to-purple-500/20 rounded-full backdrop-blur-sm border border-primary/30"
-          >
-            <Code className="w-8 h-8 text-primary" />
-          </motion.div>
-          <motion.div
-            animate={isMobile ? undefined : { scale: [1, 1.1, 1] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            className="p-4 bg-gradient-to-br from-purple-500/20 to-blue-500/20 rounded-full backdrop-blur-sm border border-purple-500/30"
-          >
-            <Zap className="w-8 h-8 text-purple-500" />
-          </motion.div>
-          <motion.div
-            animate={isMobile ? undefined : { rotate: -360 }}
-            transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-            className="p-4 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-full backdrop-blur-sm border border-blue-500/30"
-          >
-            <Sparkles className="w-8 h-8 text-blue-500" />
-          </motion.div>
-        </motion.div>
-
-        {/* Main Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, delay: 0.2 }}
-          className="mb-6"
-        >
-          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4">
-            <span className="bg-gradient-to-r from-primary via-purple-500 to-blue-500 bg-clip-text text-transparent">
-              {t("projects.title.line1")}
-            </span>
-            <br />
-            <span className="bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-500 bg-clip-text text-transparent">
-              {t("projects.title.line2")}
-            </span>
-          </h2>
-        </motion.div>
-
-        {/* Subtitle */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="text-lg sm:text-xl md:text-2xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed"
-        >
-          {t("projects.subtitle")}
-        </motion.p>
-
-        {/* Status Indicator */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="inline-flex items-center gap-3 px-6 py-3 bg-background/50 backdrop-blur-sm rounded-full border border-primary/20"
-        >
-          <Loader
-            aria-hidden="true"
-            className="h-5 w-5 text-primary motion-safe:animate-spin motion-safe:[animation-duration:2s]"
-          />
-          <span className="text-primary font-medium">{t("projects.status")}</span>
-          <motion.div
-            animate={isMobile ? undefined : { opacity: [1, 0.5, 1] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            className="flex gap-1"
-          >
-            <div className={`w-2 h-2 bg-primary rounded-full ${isMobile ? "" : "animate-pulse"}`} />
-            <div
-              className={`w-2 h-2 bg-purple-500 rounded-full ${isMobile ? "" : "animate-pulse"}`}
-              style={{ animationDelay: "0.2s" }}
-            />
-            <div
-              className={`w-2 h-2 bg-blue-500 rounded-full ${isMobile ? "" : "animate-pulse"}`}
-              style={{ animationDelay: "0.4s" }}
-            />
-          </motion.div>
-        </motion.div>
-
-        {/* Progress Bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="mt-12 max-w-md mx-auto"
-        >
-          <div className="flex justify-between text-sm text-muted-foreground mb-2">
-            <span>{t("projects.progress")}</span>
-            <span>75%</span>
+    <section id="projects" aria-labelledby="projects-heading" className="section-surface py-20 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <header className="mb-10 flex flex-col gap-5 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="project-eyebrow mb-4">{t("projects.eyebrow")}</p>
+            <h2 id="projects-heading" className="text-4xl font-medium tracking-tight sm:text-6xl">{t("projects.title")}</h2>
           </div>
-          <div className="w-full bg-secondary/50 rounded-full h-2 overflow-hidden">
-            <motion.div
-              initial={{ width: 0 }}
-              whileInView={{ width: "75%" }}
-              viewport={{ once: true }}
-              transition={{ duration: 2, delay: 1, ease: "easeOut" }}
-              className="h-2 bg-gradient-to-r from-primary via-purple-500 to-blue-500 rounded-full relative"
-            >
-              {!isMobile && <div className="absolute inset-0 bg-white/30 rounded-full animate-pulse" />}
-            </motion.div>
-          </div>
-        </motion.div>
-
-        {/* Call to Action */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 1 }}
-          className="mt-12"
-        >
-          <p className="text-muted-foreground">{t("projects.cta")}</p>
-        </motion.div>
+          <p className="max-w-sm text-base leading-7 text-muted-foreground">{t("projects.subtitle")}</p>
+        </header>
+        <div className="space-y-6 sm:space-y-8">
+          {projects.map((project, index) => (
+            <article key={project.id} aria-labelledby={`card-${project.id}`}>
+              <Link to={`/projects/${project.slug}`} className="project-story group" aria-labelledby={`card-${project.id} view-${project.id}`}>
+                <div className="project-story__copy">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span aria-hidden="true" className="font-mono text-xs text-muted-foreground">0{index + 1} / 03</span>
+                    <span className={`project-pill ${project.category === "personal" ? "project-pill--personal" : ""}`}>{t(`projects.categories.${project.category}`)}</span>
+                  </div>
+                  <div className="mt-10 sm:mt-14">
+                    <h3 id={`card-${project.id}`} className="text-3xl font-medium tracking-tight sm:text-4xl">{project.name}</h3>
+                    <p className="mt-4 max-w-md text-sm leading-7 text-muted-foreground sm:text-base">{t(`projects.items.${project.id}.description`)}</p>
+                  </div>
+                  <span id={`view-${project.id}`} className="project-story__cta">{t("projects.view")}<ArrowUpRight aria-hidden="true" size={17} /></span>
+                </div>
+                <ProjectCover project={project} />
+              </Link>
+            </article>
+          ))}
+        </div>
       </div>
-
-      {/* Additional Floating Elements */}
-      {!isMobile && <motion.div
-        className="absolute top-20 left-10 w-2 h-2 bg-primary/50 rounded-full"
-        animate={{
-          y: [0, -10, 0],
-          opacity: [0.5, 1, 0.5],
-        }}
-        transition={{
-          duration: 3,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-      />}
-      {!isMobile && <motion.div
-        className="absolute bottom-20 right-10 w-3 h-3 bg-purple-500/50 rounded-full"
-        animate={{
-          y: [0, 10, 0],
-          opacity: [0.3, 0.8, 0.3],
-        }}
-        transition={{
-          duration: 4,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: 1,
-        }}
-      />}
-      {!isMobile && <motion.div
-        className="absolute top-1/2 right-20 w-1 h-1 bg-blue-500/50 rounded-full"
-        animate={{
-          x: [0, 5, 0],
-          opacity: [0.4, 1, 0.4],
-        }}
-        transition={{
-          duration: 2.5,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: 0.5,
-        }}
-      />}
     </section>
   );
 }
