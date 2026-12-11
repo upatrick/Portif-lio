@@ -1,12 +1,21 @@
-﻿import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+﻿import { useRef } from "react";
+import { Link } from "react-router-dom";
+import { IconArrowUpRight as ArrowUpRight } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { projects } from "../data/projects";
 import ProjectCover from "./ProjectCover";
 import "../styles/projects.css";
 
 export default function Projects() {
   const { t } = useTranslation();
+  const storiesRef = useRef<HTMLOListElement>(null);
+  const reduceMotion = useReducedMotion() ?? false;
+  const { scrollYProgress } = useScroll({
+    target: storiesRef,
+    offset: ["start start", "end end"],
+  });
+
   return (
     <section id="projects" aria-labelledby="projects-heading" className="section-surface py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -17,27 +26,71 @@ export default function Projects() {
           </div>
           <p className="max-w-sm text-base leading-7 text-muted-foreground">{t("projects.subtitle")}</p>
         </header>
-        <div className="space-y-6 sm:space-y-8">
+        <ol ref={storiesRef} className="project-story-list">
           {projects.map((project, index) => (
-            <article key={project.id} aria-labelledby={`card-${project.id}`}>
-              <Link to={`/projects/${project.slug}`} className="project-story group" aria-labelledby={`card-${project.id} view-${project.id}`}>
-                <div className="project-story__copy">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span aria-hidden="true" className="font-mono text-xs text-muted-foreground">0{index + 1} / 03</span>
-                    <span className={`project-pill ${project.category === "personal" ? "project-pill--personal" : ""}`}>{t(`projects.categories.${project.category}`)}</span>
-                  </div>
-                  <div className="mt-10 sm:mt-14">
-                    <h3 id={`card-${project.id}`} className="text-3xl font-medium tracking-tight sm:text-4xl">{project.name}</h3>
-                    <p className="mt-4 max-w-md text-sm leading-7 text-muted-foreground sm:text-base">{t(`projects.items.${project.id}.description`)}</p>
-                  </div>
-                  <span id={`view-${project.id}`} className="project-story__cta">{t("projects.view")}<ArrowUpRight aria-hidden="true" size={17} /></span>
-                </div>
-                <ProjectCover project={project} />
-              </Link>
-            </article>
+            <ProjectStory
+              key={project.id}
+              project={project}
+              index={index}
+              total={projects.length}
+              scrollYProgress={scrollYProgress}
+              reduceMotion={reduceMotion}
+            />
           ))}
-        </div>
+        </ol>
       </div>
     </section>
+  );
+}
+
+function ProjectStory({
+  project,
+  index,
+  total,
+  scrollYProgress,
+  reduceMotion,
+}: {
+  project: (typeof projects)[number];
+  index: number;
+  total: number;
+  scrollYProgress: MotionValue<number>;
+  reduceMotion: boolean;
+}) {
+  const { t } = useTranslation();
+  const scale = useTransform(scrollYProgress, (progress) => {
+    const collapsedSteps = Math.min(Math.max(progress * total - index, 0), total - index - 1);
+    return 1 - collapsedSteps * 0.04;
+  });
+
+  return (
+    <motion.li
+      className="project-story-list__item"
+      style={{
+        scale: reduceMotion ? 1 : scale,
+        top: `calc(6.5rem + ${index * 0.75}rem)`,
+        zIndex: index + 1,
+      }}
+      initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.18 }}
+      transition={{ duration: 0.5, delay: reduceMotion ? 0 : index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <article aria-labelledby={`card-${project.id}`}>
+        <Link to={`/projects/${project.slug}`} className="project-story group" aria-labelledby={`card-${project.id} view-${project.id}`}>
+          <div className="project-story__copy">
+            <div className="flex flex-wrap items-center gap-3">
+              <span aria-hidden="true" className="font-mono text-xs text-muted-foreground">0{index + 1} / 03</span>
+              <span className={`project-pill ${project.category === "personal" ? "project-pill--personal" : ""}`}>{t(`projects.categories.${project.category}`)}</span>
+            </div>
+            <div className="mt-10 sm:mt-14">
+              <h3 id={`card-${project.id}`} className="text-3xl font-medium tracking-tight sm:text-4xl">{project.name}</h3>
+              <p className="mt-4 max-w-md text-sm leading-7 text-muted-foreground sm:text-base">{t(`projects.items.${project.id}.description`)}</p>
+            </div>
+            <span id={`view-${project.id}`} className="project-story__cta">{t("projects.view")}<ArrowUpRight aria-hidden="true" size={17} /></span>
+          </div>
+          <ProjectCover project={project} />
+        </Link>
+      </article>
+    </motion.li>
   );
 }

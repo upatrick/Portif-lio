@@ -26,7 +26,7 @@
       "line2": "Full-Stack",
       "line3": "Developer"
     },
-    "description": "I build web applications with React, TypeScript, and PHP, with experience in portals and internal systems.",
+    "description": "From interface to server, I build web applications from scratch.",
     "buttons": {
       "viewProjects": "View Projects",
       "contact": "Get in Touch"
@@ -298,9 +298,9 @@
   "projects": {
     "photos": {
       "illustrative": "Illustrative image",
-      "janssenpro": "Illustrative photo of a healthcare professional using a phone.",
-      "edge": "Illustrative photo of a modern office; it does not show a J&J workplace.",
-      "minifazenda": "Illustrative photo of a field at sunset; not a screenshot of the game."
+      "janssenpro": "Screenshot of Janssen Pro Acesso featuring resources on access to medicines and pharmacoeconomics.",
+      "edge": "Photo of a gathering with the Johnson & Johnson team.",
+      "minifazenda": "Mini Fazenda reference image showing crops, a character and farm buildings."
     },
     "eyebrow": "Selected work",
     "title": "Projects",
@@ -319,20 +319,46 @@
     "contact": "Get in touch",
     "items": {
       "janssenpro": {
-        "description": "A Johnson & Johnson portal for healthcare professionals.",
+        "description": "A Johnson & Johnson portal for healthcare professionals, featuring content on access to medicines and pharmacoeconomics.",
         "contribution": "I contributed to full-stack development with custom interfaces and modules using Drupal, JavaScript and PHP. I developed responsive themes with Twig, built pages with Layout Builder and wrote tests with PHPUnit and Jest.",
         "cover": "Healthcare professionals portal",
-        "overview": "JanssenPro is a Johnson & Johnson portal for healthcare professionals. My work involved full-stack development, including responsive interfaces, custom themes and modules."
+        "overview": "JanssenPro brings together information and resources for healthcare professionals. Its Janssen Pro Acesso section presents materials on access to medicines, health technology assessment and pharmacoeconomics, organized by topic and category. My work on the portal involved full-stack development of responsive interfaces, custom themes and modules."
       },
       "edge": {
-        "description": "A professional project carried out in the context of Johnson & Johnson.",
-        "cover": "Professional project",
-        "overview": "Edge LATAM is part of my professional project experience in the context of Johnson & Johnson."
+        "description": "A Johnson & Johnson web application built with Next.js, Microsoft authentication and contact features.",
+        "cover": "Web application ? Authentication and integrations",
+        "overview": "EDGE LATAM is a project developed in the context of Johnson & Johnson. The application uses Next.js and integrates Microsoft Azure AD authentication through NextAuth.js. Features included session management, contact information entry and a video hero section.",
+        "contribution": "I participated in application development and maintenance alongside multidisciplinary teams, contributing to integrations, authentication, feature improvements and interface updates.",
+        "highlights": [
+          {
+            "title": "Microsoft authentication",
+            "text": "Microsoft Azure AD integration using NextAuth.js and AzureADProvider."
+          },
+          {
+            "title": "Session management",
+            "text": "SessionProvider makes authentication state available to application components."
+          },
+          {
+            "title": "Contact features",
+            "text": "Integrated features to support contact information entry."
+          },
+          {
+            "title": "Video interface",
+            "text": "A video hero in the application?s main feature section."
+          }
+        ]
       },
       "minifazenda": {
-        "description": "A game developed as a personal project.",
+        "description": "A browser farming game with planting, harvesting, animals and farm progression, inspired by classic social games.",
         "cover": "Independent game · Personal project",
-        "overview": "MiniFazenda is a game I develop as a personal project, separate from my professional work."
+        "overview": "Mini Fazenda is a farming simulation game in development, with nostalgic visuals and Brazilian elements. Each player has a farm to grow crops, care for animals, sell produce and arrange buildings and decorations. Missions, levels and wildlife visitors such as cavies, carpenter bees and seriemas are part of its progression.",
+        "contribution": "I develop the React interface and Node.js server, connecting gameplay to planting, economy and progression rules. The project includes registration, login, sessions and individual farm persistence, with support for SQLite, PostgreSQL and PGlite.",
+        "highlights": [
+          { "title": "Farming cycle", "text": "Planting and harvesting with growth timers, inventory, produce sales and animal care." },
+          { "title": "Interactive land", "text": "Camera zoom, character movement and building and decoration placement with space validation." },
+          { "title": "Progression and identity", "text": "Rewarded missions, experience, levels and an album of Brazilian wildlife visitors." },
+          { "title": "Accounts and persistence", "text": "A Node.js API with authentication and database storage for each player's progress." }
+        ]
       }
     },
     "view": "View project",

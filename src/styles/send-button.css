@@ -1,0 +1,41 @@
+/* From Uiverse.io by marcelodolza - https://uiverse.io/marcelodolza/fat-zebra-11
+   MIT License, Copyright (c) marcelodolza (Marcelo Dolza) */
+.contact-send { --send-primary:#ff5569; --send-neutral-1:#f7f8f7; --send-neutral-2:#e7e7e7; --send-radius:14px; cursor:pointer; border-radius:var(--send-radius); text-shadow:0 1px 1px rgb(0 0 0 / .3); border:none; box-shadow:0 .5px .5px 1px rgb(255 255 255 / .2),0 10px 20px rgb(0 0 0 / .2),0 4px 5px rgb(0 0 0 / .05); display:flex; align-items:center; justify-content:center; position:relative; isolation:isolate; transition:all .3s ease; width:100%; min-width:200px; padding:20px; height:68px; font-family:var(--font-body); font-style:normal; font-size:18px; font-weight:600; color:#202020; }
+.contact-send:hover { transform:scale(1.02); box-shadow:0 0 1px 2px rgb(255 255 255 / .3),0 15px 30px rgb(0 0 0 / .3),0 10px 3px -3px rgb(0 0 0 / .04); }
+.contact-send:active { transform:scale(1); box-shadow:0 0 1px 2px rgb(255 255 255 / .3),0 10px 3px -3px rgb(0 0 0 / .2); }
+.contact-send::after { content:""; position:absolute; inset:0; border-radius:var(--send-radius); border:2.5px solid transparent; background:linear-gradient(var(--send-neutral-1),var(--send-neutral-2)) padding-box,linear-gradient(to bottom,rgb(0 0 0 / .1),rgb(0 0 0 / .45)) border-box; z-index:0; transition:all .4s ease; }
+.contact-send:hover::after { transform:scale(1.05,1.1); box-shadow:inset 0 -1px 3px #fff; }
+.contact-send::before { content:""; inset:7px 6px 6px; position:absolute; background:linear-gradient(to top,var(--send-neutral-1),var(--send-neutral-2)); border-radius:30px; filter:blur(.5px); z-index:2; }
+.contact-send__state { padding-left:29px; z-index:2; display:flex; position:relative; }
+.contact-send__text { display:flex; align-items:center; justify-content:center; }
+.contact-send__icon { position:absolute; left:0; top:0; bottom:0; margin:auto; transform:scale(1.25); transition:all .3s ease; display:flex; align-items:center; justify-content:center; }
+.contact-send__icon svg { overflow:visible; }
+.contact-send__outline { position:absolute; border-radius:inherit; overflow:hidden; z-index:1; opacity:0; transition:opacity .4s ease; inset:-2px -3.5px; }
+.contact-send__outline::before { content:""; position:absolute; inset:-100%; background:conic-gradient(from 180deg,transparent 60%,white 80%,transparent 100%); animation:contact-send-spin 2s linear infinite paused; }
+.contact-send:hover .contact-send__outline { opacity:1; }
+.contact-send:hover .contact-send__outline::before { animation-play-state:running; }
+.contact-send__text span { display:block; opacity:0; animation:contact-send-slide .8s ease forwards calc(var(--i) * .03s); }
+.contact-send:hover .contact-send__text span { opacity:1; animation:contact-send-wave .5s ease forwards calc(var(--i) * .02s); }
+.contact-send__default .contact-send__icon svg { animation:contact-send-land .6s ease forwards; }
+.contact-send:hover .contact-send__default .contact-send__icon { transform:rotate(45deg) scale(1.25); }
+.contact-send[data-state="sending"] .contact-send__default svg { animation:contact-send-takeoff .8s linear forwards; }
+.contact-send:not([data-state="default"]) .contact-send__default { position:absolute; pointer-events:none; }
+.contact-send:not([data-state="default"]) .contact-send__default .contact-send__text span { animation:contact-send-disappear .6s ease forwards calc(var(--i) * .03s); }
+.contact-send[data-state="sent"] .contact-send__default { visibility:hidden; }
+.contact-send[data-state="sending"] .contact-send__default .contact-send__icon { transform:rotate(0) scale(1.25); }
+.contact-send__default .contact-send__icon::before { content:""; position:absolute; top:50%; height:2px; width:0; left:-5px; background:linear-gradient(to right,transparent,rgb(0 0 0 / .5)); }
+.contact-send[data-state="sending"] .contact-send__default .contact-send__icon::before { animation:contact-send-contrail .8s linear forwards; }
+.contact-send__sent svg { transform:scale(1.25); margin-right:8px; opacity:0; animation:contact-send-appear 1.2s ease forwards .8s; }
+.contact-send[data-state="sent"] .contact-send__sent .contact-send__text span { opacity:0; animation:contact-send-slide .8s ease forwards calc(var(--i) * .2s); }
+.contact-send__pending { z-index:3; opacity:0; animation:contact-send-slide .5s ease forwards .8s; }
+.contact-send:disabled { cursor:wait; }
+.contact-send:focus-visible { outline:3px solid var(--send-primary); outline-offset:8px; }
+@keyframes contact-send-spin { to { transform:rotate(360deg); } }
+@keyframes contact-send-wave { 30% { opacity:1; transform:translateY(4px); } 50% { opacity:1; transform:translateY(-3px); color:var(--send-primary); } 100% { opacity:1; transform:translate(0); } }
+@keyframes contact-send-slide { 0% { opacity:0; transform:translate(5px,-20px) rotate(-90deg); color:var(--send-primary); filter:blur(5px); } 30% { opacity:1; transform:translateY(4px); filter:blur(0); } 50% { opacity:1; transform:translateY(-3px); } 100% { opacity:1; transform:translate(0); } }
+@keyframes contact-send-disappear { from { opacity:1; } to { opacity:0; transform:translate(5px,20px); color:var(--send-primary); filter:blur(5px); } }
+@keyframes contact-send-takeoff { 0% { opacity:1; } 60% { opacity:1; transform:translateX(70px) rotate(45deg) scale(2); } 100% { opacity:0; transform:translateX(160px) rotate(45deg) scale(0); } }
+@keyframes contact-send-land { from { transform:translate(-60px,30px) rotate(-50deg) scale(2); opacity:0; filter:blur(3px); } to { transform:translate(0); opacity:1; filter:blur(0); } }
+@keyframes contact-send-contrail { 0% { width:0; opacity:1; } 8% { width:15px; } 60% { opacity:.7; width:80px; } 100% { opacity:0; width:160px; } }
+@keyframes contact-send-appear { 0% { opacity:0; transform:scale(4) rotate(-40deg); color:var(--send-primary); filter:blur(4px); } 30% { opacity:1; transform:scale(.6); filter:blur(1px); } 50% { opacity:1; transform:scale(1.2); filter:blur(0); } 100% { opacity:1; transform:scale(1); } }
+@media (prefers-reduced-motion:reduce) { .contact-send,.contact-send::before,.contact-send::after,.contact-send *,.contact-send *::before { animation:none !important; transition:none !important; transform:none !important; } .contact-send__text span,.contact-send__sent svg,.contact-send__pending { opacity:1 !important; } .contact-send:not([data-state="default"]) .contact-send__default { visibility:hidden; } }

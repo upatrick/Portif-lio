@@ -1,17 +1,6 @@
 import React, { lazy, Suspense, useMemo, useCallback } from "react";
 import { motion } from "framer-motion";
-import {
-  Download,
-  Mail,
-  Eye,
-  MessageCircle,
-  Sparkles,
-  Code,
-  Palette,
-  Zap,
-  Star,
-  Loader,
-} from "lucide-react";
+import { IconDownload as Download, IconMail as Mail, IconEye as Eye, IconMessageCircle as MessageCircle, IconSparkles as Sparkles, IconCode as Code, IconPalette as Palette, IconBolt as Zap, IconStar as Star, IconLoader as Loader } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "./ui/button";
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Sun, Moon } from "lucide-react";
+import { IconSun as Sun, IconMoon as Moon } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import AnimatedIconButton from "./ui/animated-icon-button";
 

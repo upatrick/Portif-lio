@@ -1,17 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import {
-  Building2,
-  Code,
-  Briefcase,
-  ExternalLink,
-  LayoutGrid,
-  Gauge,
-  Rocket,
-  Users,
-  Zap,
-  type LucideIcon,
-} from "lucide-react";
+import { IconBuildingSkyscraper as Building2, IconCode as Code, IconBriefcase as Briefcase, IconExternalLink as ExternalLink, IconLayoutGrid as LayoutGrid, IconGauge as Gauge, IconRocket as Rocket, IconUsers as Users, IconBolt as Zap, type Icon as LucideIcon } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
 interface ExperienceItem {
@@ -66,7 +55,7 @@ export default function Experience() {
           {/* Timeline line */}
           <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary/50 via-primary/30 to-transparent hidden md:block" />
 
-          <div className="space-y-8">
+          <div className="experience-stack space-y-8">
             {experiences.map((exp, index) => (
               <motion.div
                 key={index}
@@ -74,7 +63,8 @@ export default function Experience() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="relative"
+                className="experience-stack__item relative"
+                style={{ "--experience-index": index } as React.CSSProperties}
               >
                 {/* Timeline dot */}
                 <div className="absolute left-6 top-6 w-4 h-4 bg-primary rounded-full border-4 border-background hidden md:block" />

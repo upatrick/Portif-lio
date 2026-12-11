@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowUpRight, ArrowRight } from "lucide-react";
+import { IconArrowLeft as ArrowLeft, IconArrowUpRight as ArrowUpRight, IconArrowRight as ArrowRight } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { projects } from "../data/projects";
 import ProjectCover from "../components/ProjectCover";
@@ -40,7 +40,7 @@ export default function ProjectDetails() {
         <h1 ref={heading} tabIndex={-1} id="project-title" className="project-detail__title">{project.name}</h1>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">{t(`projects.items.${project.id}.description`)}</p>
       </header>
-      <ProjectCover project={project} />
+      <ProjectCover project={project} priority />
       <div className="project-detail__content">
         <aside aria-label={t("projects.detail.facts")}>
           <dl className="space-y-7">

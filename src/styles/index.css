@@ -199,6 +199,54 @@ html {
 
 .section-chapter { display: none; }
 
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  #skills { overflow: visible; }
+  .skills-stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+    align-items: start;
+    isolation: isolate;
+    padding-bottom: 84px;
+  }
+  .skills-stack > .skills-stack__item {
+    position: sticky;
+    top: calc(5rem + var(--skill-index) * .75rem);
+    z-index: calc(var(--skill-index) + 1);
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .skills-stack__item { height: 100%; }
+  .skills-stack__motion {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .skills-stack__motion > div {
+    background: hsl(var(--card));
+    border-radius: 24px;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: 0 -8px 24px rgb(0 0 0 / .12);
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .experience-stack { isolation: isolate; padding-bottom: 24px; }
+  .experience-stack > .experience-stack__item {
+    position: sticky;
+    top: calc(5rem + var(--experience-index) * .75rem);
+    z-index: calc(var(--experience-index) + 1);
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .experience-stack__item > div:last-child {
+    background: hsl(var(--card));
+    border-radius: 24px;
+    box-shadow: 0 -8px 24px rgb(0 0 0 / .12);
+    transform: none !important;
+  }
+}
+
 @media (max-width: 767px) {
   .section-stack {
     display: block;
@@ -208,26 +256,10 @@ html {
     display: block;
     position: relative;
     min-width: 0;
-<<<<<<< HEAD
-=======
   }
   .section-panel > section {
     padding-block: 44px 64px;
     border-radius: 0;
-    border-top: 0;
-    background:
-      radial-gradient(ellipse 90% 240px at 10% 0%, hsl(262 70% 55% / .09), transparent),
-      linear-gradient(
-        to bottom,
-        hsl(var(--background)) 0,
-        hsl(var(--muted) / .32) 72px,
-        hsl(var(--background)) 360px
-      );
->>>>>>> 1b652389574e8238aef8378c94d622b3a463ce30
-  }
-  .section-panel > section {
-    padding-block: 44px 64px;
-    border-radius: 28px 28px 0 0;
     border-top: 1px solid hsl(262 70% 55% / .16);
     background:
       radial-gradient(ellipse 90% 240px at 10% 0%, hsl(262 70% 55% / .07), transparent),
@@ -287,7 +319,6 @@ html {
   }
 }
 
-<<<<<<< HEAD
 @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
   .section-panel[data-visible="true"] {
     animation: mobile-section-arrive 480ms cubic-bezier(.22, 1, .36, 1) both;
@@ -295,42 +326,8 @@ html {
 }
 
 @keyframes mobile-section-arrive {
-  from { opacity: .92; translate: 0 8px; }
+  from { opacity: .74; translate: 0 14px; }
   to { opacity: 1; translate: 0 0; }
-=======
-  .section-panel:nth-child(even) > section {
-    background:
-      radial-gradient(ellipse 90% 240px at 90% 0%, hsl(220 75% 55% / .09), transparent),
-      linear-gradient(
-        to bottom,
-        hsl(var(--background)) 0,
-        hsl(var(--muted) / .32) 72px,
-        hsl(var(--background)) 360px
-      );
-  }
-  .section-backdrop {
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 80px, #000 calc(100% - 80px), transparent);
-    mask-image: linear-gradient(to bottom, transparent, #000 80px, #000 calc(100% - 80px), transparent);
-  }
-  #hero {
-    background: hsl(var(--background));
-  }
-  .section-stack--footer #footer {
-    border-top: 0;
-    background: linear-gradient(to bottom, hsl(var(--background)), hsl(var(--muted) / .2));
-  }
-}
-
-@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
-  .section-panel[data-visible="true"] {
-    animation: mobile-section-arrive 480ms cubic-bezier(.22, 1, .36, 1) both;
-  }
-}
-
-@keyframes mobile-section-arrive {
-  from { opacity: .74; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
->>>>>>> 1b652389574e8238aef8378c94d622b3a463ce30
 }
 
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {

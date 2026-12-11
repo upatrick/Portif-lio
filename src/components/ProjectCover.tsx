@@ -1,12 +1,12 @@
-import { Sprout } from "lucide-react";
+import { IconSeeding as Sprout } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import type { Project } from "../data/projects";
 
-export default function ProjectCover({ project }: { project: Project }) {
+export default function ProjectCover({ project, priority = false }: { project: Project; priority?: boolean }) {
   const { t } = useTranslation();
   if (project.image) return (
-    <figure className="project-cover project-cover--photo">
-      <img src={project.image.src} alt={t(project.image.altKey)} loading="lazy" decoding="async" width={1400} height={933} />
+    <figure className={`project-cover project-cover--photo${project.image.fit === "contain" ? " project-cover--contain" : ""}`}>
+      <img src={project.image.src} alt={t(project.image.altKey)} loading={priority ? "eager" : "lazy"} decoding="async" width={project.image.width ?? 1400} height={project.image.height ?? 933} />
       {project.image.illustrative && <figcaption>{t("projects.photos.illustrative")}</figcaption>}
     </figure>
   );

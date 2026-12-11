@@ -1,4 +1,6 @@
 ﻿.project-eyebrow { @apply text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground; }
+.project-story-list { @apply flex flex-col gap-6 sm:gap-8; }
+.project-story-list__item { min-width: 0; transform-origin: top center; }
 .project-story {
   @apply grid overflow-hidden rounded-3xl border border-border bg-card text-card-foreground md:grid-cols-2;
 }
@@ -24,6 +26,16 @@
 .project-cover--janssenpro { background: radial-gradient(ellipse at 100% 100%, #424c7c, transparent 70%), #191a36; }
 .project-cover--photo { padding: 0; aspect-ratio: 3 / 2; }
 .project-cover--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.project-cover--photo img { transition: transform 500ms cubic-bezier(.2,.7,.2,1); }
+.project-cover--photo:hover img,
+.project-story:hover .project-cover--photo img,
+.project-detail > .project-cover--photo:hover img { transform: scale(1.05); }
+.project-cover--contain { background: #f1f3f5; }
+.project-cover--contain:has(img[src*="janssen-acesso"]) { background: #fff; }
+.project-cover--contain img { object-fit: contain; }
+.project-cover--contain img[src*="edge-equipe"] { object-fit: cover; }
+.project-detail > .project-cover--contain { aspect-ratio: auto; min-height: 0; }
+.project-detail > .project-cover--contain img { position: static; height: auto; }
 .project-cover--photo figcaption {
   position: absolute; bottom: 16px; left: 16px; max-width: calc(100% - 32px);
   padding: 6px 12px; border-radius: 999px; background: rgb(0 0 0 / .8); color: #fff;
@@ -45,7 +57,15 @@
 .project-cover__caption { margin-top: 12px; font-size: 13px; letter-spacing: .04em; }
 .project-cover__footer { font-size: 10px; letter-spacing: .08em; }
 .project-cover__footer > span { opacity: .8; }
-.project-detail__title { font-size: clamp(2.6rem, 8vw, 6rem); font-weight: 500; line-height: 1.05; letter-spacing: -.055em; overflow-wrap: anywhere; }
+.project-detail__title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2.6rem, 8vw, 6rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+.project-detail__title:focus { outline: none; }
 .project-detail > .project-cover { @apply rounded-3xl; min-height: clamp(280px, 35vw, 460px); }
 .project-detail > .project-cover .project-cover__wordmark > span:first-of-type { font-size: clamp(36px, 7vw, 80px); }
 .project-detail__content { @apply grid gap-12 py-12 md:grid-cols-[240px_minmax(0,1fr)] md:gap-16 md:py-20; }
@@ -57,6 +77,22 @@
 :is(.project-story, .project-action, .project-next):focus-visible { @apply outline outline-2 outline-offset-4 outline-ring; }
 @media (min-width: 768px) {
   .project-story > .project-cover { margin: 12px 12px 12px 0; border-radius: 16px; }
+}
+@media (max-width: 767px) {
+  .project-story > .project-cover--photo {
+    margin: 10px;
+    width: calc(100% - 20px);
+    border: 1px solid rgb(255 255 255 / .12);
+    border-radius: 24px;
+    background: #111;
+    aspect-ratio: 4 / 3;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-story-list__item { position: sticky; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-cover--photo img { transition: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .project-story, .project-action, .project-next, .project-story__cta { transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease; }

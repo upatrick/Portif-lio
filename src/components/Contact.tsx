@@ -4,20 +4,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import {
-  Mail,
-  MapPin,
-  Phone,
-  Send,
-  CheckCircle,
-  Sparkles,
-  MessageSquare,
-  Clock,
-  Github,
-  Linkedin,
-  Heart,
-  Loader2,
-} from "lucide-react";
+import { IconMail as Mail, IconMapPin as MapPin, IconPhone as Phone, IconSend as Send, IconCircleCheck as CheckCircle, IconSparkles as Sparkles, IconMessage as MessageSquare, IconClock as Clock, IconBrandGithub as Github, IconBrandLinkedin as Linkedin, IconHeart as Heart, IconLoader2 as Loader2 } from "@tabler/icons-react";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";

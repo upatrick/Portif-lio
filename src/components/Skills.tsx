@@ -1,19 +1,7 @@
+import { IconBrandReact as TechBrandReact, IconBrandTypescript as TechBrandTypescript, IconBrandNextjs as TechBrandNextjs, IconBrandVue as TechBrandVue, IconBrandTailwind as TechBrandTailwind, IconBrandCss3 as TechBrandCss3, IconBrandFramerMotion as TechBrandFramerMotion, IconBrandFigma as TechBrandFigma, IconDevices as TechDevices, IconDeviceMobileBolt as TechDeviceMobileBolt, IconBrandNodejs as TechBrandNodejs, IconBrandPhp as TechBrandPhp, IconBrandGraphql as TechBrandGraphql, IconApi as TechApi, IconBrandMongodb as TechBrandMongodb, IconBrandAws as TechBrandAws, IconBrandVercel as TechBrandVercel, IconBrandGit as TechBrandGit, IconBrandGithub as TechBrandGithub, IconGitMerge as TechGitMerge, IconBrandVscode as TechBrandVscode, IconBrandJavascript as TechBrandJavascript, IconGauge as TechGauge } from "@tabler/icons-react";
 import React, { memo, useCallback } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  Code2,
-  Palette,
-  Smartphone,
-  Database,
-  Cloud,
-  GitBranch,
-  Figma,
-  Zap,
-  Sparkles,
-  Target,
-  Award,
-  Star,
-} from "lucide-react";
+import { IconCode as Code2, IconPalette as Palette, IconDeviceMobile as Smartphone, IconDatabase as Database, IconCloud as Cloud, IconGitBranch as GitBranch, IconBrandFigma as Figma, IconBolt as Zap, IconSparkles as Sparkles, IconTarget as Target, IconAward as Award, IconStar as Star } from "@tabler/icons-react";
 import { Card, CardContent } from "./ui/card";
 import { useTranslation } from "react-i18next";
 
@@ -23,10 +11,10 @@ const skillCategories = [
     icon: Code2,
     gradient: "from-blue-500 to-cyan-500",
     skills: [
-      { name: "React", level: 95, icon: "⚛️" },
-      { name: "TypeScript", level: 90, icon: "🔷" },
-      { name: "Next.js", level: 85, icon: "▲" },
-      { name: "Vue.js", level: 80, icon: "💚" },
+      { name: "React", level: 95, icon: TechBrandReact },
+      { name: "TypeScript", level: 90, icon: TechBrandTypescript },
+      { name: "Next.js", level: 85, icon: TechBrandNextjs },
+      { name: "Vue.js", level: 80, icon: TechBrandVue },
     ],
   },
   {
@@ -34,10 +22,10 @@ const skillCategories = [
     icon: Palette,
     gradient: "from-purple-500 to-pink-500",
     skills: [
-      { name: "Tailwind CSS", level: 95, icon: "🎨" },
-      { name: "CSS/SCSS", level: 90, icon: "💅" },
-      { name: "Framer Motion", level: 85, icon: "🎭" },
-      { name: "Figma", level: 80, icon: "🎯" },
+      { name: "Tailwind CSS", level: 95, icon: TechBrandTailwind },
+      { name: "CSS/SCSS", level: 90, icon: TechBrandCss3 },
+      { name: "Framer Motion", level: 85, icon: TechBrandFramerMotion },
+      { name: "Figma", level: 80, icon: TechBrandFigma },
     ],
   },
   {
@@ -45,9 +33,9 @@ const skillCategories = [
     icon: Smartphone,
     gradient: "from-green-500 to-emerald-500",
     skills: [
-      { name: "React Native", level: 75, icon: "📱" },
-      { name: "Responsive Design", level: 95, icon: "📐" },
-      { name: "PWA", level: 80, icon: "⚡" },
+      { name: "React Native", level: 75, icon: TechBrandReact },
+      { name: "Responsive Design", level: 95, icon: TechDevices },
+      { name: "PWA", level: 80, icon: TechDeviceMobileBolt },
     ],
   },
   {
@@ -55,11 +43,11 @@ const skillCategories = [
     icon: Database,
     gradient: "from-orange-500 to-red-500",
     skills: [
-      { name: "Node.js", level: 80, icon: "🟢" },
-      { name: "PHP", level: 75, icon: "🐘" },
-      { name: "GraphQL", level: 75, icon: "🔺" },
-      { name: "REST APIs", level: 85, icon: "🔗" },
-      { name: "MongoDB", level: 70, icon: "🍃" },
+      { name: "Node.js", level: 80, icon: TechBrandNodejs },
+      { name: "PHP", level: 75, icon: TechBrandPhp },
+      { name: "GraphQL", level: 75, icon: TechBrandGraphql },
+      { name: "REST APIs", level: 85, icon: TechApi },
+      { name: "MongoDB", level: 70, icon: TechBrandMongodb },
     ],
   },
   {
@@ -68,8 +56,8 @@ const skillCategories = [
     gradient: "from-indigo-500 to-blue-500",
     statusKey: "skills.studying",
     skills: [
-      { name: "AWS", level: 30, icon: "☁️" },
-      { name: "Vercel", level: 90, icon: "▲" },
+      { name: "AWS", level: 30, icon: TechBrandAws },
+      { name: "Vercel", level: 90, icon: TechBrandVercel },
     ],
   },
   {
@@ -77,26 +65,26 @@ const skillCategories = [
     icon: GitBranch,
     gradient: "from-gray-500 to-slate-500",
     skills: [
-      { name: "Git", level: 95, icon: "📚" },
-      { name: "GitHub", level: 90, icon: "🐙" },
-      { name: "CI/CD", level: 75, icon: "🔄" },
+      { name: "Git", level: 95, icon: TechBrandGit },
+      { name: "GitHub", level: 90, icon: TechBrandGithub },
+      { name: "CI/CD", level: 75, icon: TechGitMerge },
     ],
   },
 ];
 
 const tools = [
-  { name: "VS Code", icon: "💻", color: "text-blue-500" },
-  { name: "Figma", icon: Figma, color: "text-purple-500" },
-  { name: "Git", icon: GitBranch, color: "text-orange-500" },
-  { name: "GitHub", icon: "🐙", color: "text-gray-800" },
-  { name: "Vercel", icon: Cloud, color: "text-black" },
-  { name: "Performance", icon: Zap, color: "text-yellow-500" },
-  { name: "JavaScript", icon: "💛", color: "text-yellow-500" },
-  { name: "PHP", icon: "🐘", color: "text-indigo-500" },
-  { name: "TypeScript", icon: "🔷", color: "text-blue-600" },
-  { name: "Node.js", icon: "🟢", color: "text-green-600" },
-  { name: "Tailwind CSS", icon: "🎨", color: "text-cyan-500" },
-  { name: "React", icon: "⚛️", color: "text-blue-500" },
+  { name: "VS Code", icon: TechBrandVscode, color: "text-blue-500" },
+  { name: "Figma", icon: TechBrandFigma, color: "text-purple-500" },
+  { name: "Git", icon: TechBrandGit, color: "text-orange-500" },
+  { name: "GitHub", icon: TechBrandGithub, color: "text-foreground" },
+  { name: "Vercel", icon: TechBrandVercel, color: "text-foreground" },
+  { name: "Performance", icon: TechGauge, color: "text-yellow-500" },
+  { name: "JavaScript", icon: TechBrandJavascript, color: "text-yellow-500" },
+  { name: "PHP", icon: TechBrandPhp, color: "text-indigo-500" },
+  { name: "TypeScript", icon: TechBrandTypescript, color: "text-blue-600" },
+  { name: "Node.js", icon: TechBrandNodejs, color: "text-green-600" },
+  { name: "Tailwind CSS", icon: TechBrandTailwind, color: "text-cyan-500" },
+  { name: "React", icon: TechBrandReact, color: "text-blue-500" },
 ];
 
 const achievements = [
@@ -172,8 +160,13 @@ const Skills = memo(function Skills() {
         </motion.div>
 
         {/* Skills Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        <div className="skills-stack grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {skillCategories.map((category, categoryIndex) => (
+            <div
+              key={category.titleKey}
+              className="skills-stack__item"
+              style={{ "--skill-index": categoryIndex } as React.CSSProperties}
+            >
             <motion.div
               key={category.titleKey}
               initial={{ opacity: 0, y: 30 }}
@@ -181,7 +174,7 @@ const Skills = memo(function Skills() {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: categoryIndex * 0.1 }}
               whileHover={{ y: -5 }}
-              className="group"
+              className="skills-stack__motion group h-full"
             >
               <Card className="h-full hover:shadow-2xl transition-all duration-300 border-border/50 group-hover:border-primary/30 bg-background/50 backdrop-blur-sm">
                 <CardContent className="p-6">
@@ -217,7 +210,7 @@ const Skills = memo(function Skills() {
                       >
                         <div className="flex justify-between items-center">
                           <div className="flex items-center gap-2">
-                            <span className="text-lg">{skill.icon}</span>
+                            <skill.icon aria-hidden="true" className="h-5 w-5 shrink-0 text-muted-foreground" />
                             <span className="font-medium text-sm">
                               {skill.name === "Responsive Design"
                                 ? t("skills.skillNames.responsiveDesign")
@@ -251,6 +244,7 @@ const Skills = memo(function Skills() {
                 </CardContent>
               </Card>
             </motion.div>
+            </div>
           ))}
         </div>
 
@@ -302,7 +296,7 @@ const Skills = memo(function Skills() {
                   }}
                   transition={{ type: "spring", stiffness: 430, damping: 18 }}
                 >
-                  {typeof tool.icon === "string" ? tool.icon : <tool.icon className="h-5 w-5" />}
+                  <tool.icon aria-hidden="true" className="h-5 w-5" />
                 </motion.span>
                 <span className="relative text-sm font-medium text-foreground">
                   {tool.name === "Performance" ? t("skills.tools.performance") : tool.name}

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Menu, X, Sparkles, Code, User, Briefcase, Mail } from "lucide-react";
+import { IconMenu as Menu, IconX as X, IconSparkles as Sparkles, IconCode as Code, IconUser as User, IconBriefcase as Briefcase, IconMail as Mail } from "@tabler/icons-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Button } from "./ui/button";

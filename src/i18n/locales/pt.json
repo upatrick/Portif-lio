@@ -26,7 +26,7 @@
       "line2": "Desenvolvedor",
       "line3": "Fullstack"
     },
-    "description": "Crio aplicações web com React, TypeScript e PHP, com experiência em portais e sistemas internos.",
+    "description": "Da interface ao servidor, desenvolvo aplicações web do zero.",
     "buttons": {
       "viewProjects": "Ver Projetos",
       "contact": "Entre em Contato"
@@ -298,9 +298,9 @@
   "projects": {
     "photos": {
       "illustrative": "Imagem ilustrativa",
-      "janssenpro": "Foto ilustrativa de um profissional da saúde usando um celular.",
-      "edge": "Foto ilustrativa de um escritório moderno; não representa o ambiente da J&J.",
-      "minifazenda": "Foto ilustrativa de um campo ao pôr do sol; não é uma captura do jogo."
+      "janssenpro": "Captura do Janssen Pro Acesso com conteúdos sobre acesso a medicamentos e farmacoeconomia.",
+      "edge": "Foto de um encontro com a equipe da Johnson & Johnson.",
+      "minifazenda": "Imagem de referência do Mini Fazenda com plantações, personagem e construções."
     },
     "eyebrow": "Seleção de trabalhos",
     "title": "Projetos",
@@ -319,20 +319,58 @@
     "contact": "Entre em contato",
     "items": {
       "janssenpro": {
-        "description": "Portal da Johnson & Johnson voltado a profissionais da saúde.",
+        "description": "Portal da Johnson & Johnson para profissionais da saúde, com conteúdos sobre acesso a medicamentos e farmacoeconomia.",
         "contribution": "Contribuí para o desenvolvimento full stack com interfaces e módulos customizados em Drupal, JavaScript e PHP. Desenvolvi temas responsivos com Twig, construí páginas com Layout Builder e escrevi testes com PHPUnit e Jest.",
         "cover": "Portal para profissionais da saúde",
-        "overview": "O JanssenPro é um portal da Johnson & Johnson voltado a profissionais da saúde. Minha atuação envolveu o desenvolvimento full stack, com trabalho em interfaces responsivas, temas e módulos customizados."
+        "overview": "O JanssenPro reúne informações e conteúdos para profissionais da saúde. A área Janssen Pro Acesso apresenta materiais sobre acesso a medicamentos, avaliação de tecnologias em saúde e farmacoeconomia, organizados por temas e categorias. Minha atuação no portal envolveu o desenvolvimento full stack de interfaces responsivas, temas e módulos customizados."
       },
       "edge": {
-        "description": "Projeto profissional realizado no contexto da Johnson & Johnson.",
-        "cover": "Projeto profissional",
-        "overview": "Edge LATAM faz parte da minha trajetória de projetos profissionais no contexto da Johnson & Johnson."
+        "description": "Aplicação web da Johnson & Johnson com Next.js, autenticação Microsoft e funcionalidades de contatos.",
+        "cover": "Aplicação web · Autenticação e integrações",
+        "overview": "O EDGE LATAM é um projeto desenvolvido no contexto da Johnson & Johnson. A aplicação utiliza Next.js e integra autenticação com Microsoft Azure AD por meio do NextAuth.js. Entre os recursos trabalhados estão o gerenciamento de sessão, funcionalidades para preenchimento de contatos e uma seção de destaque com vídeo na interface.",
+        "contribution": "Participei do desenvolvimento e da manutenção da aplicação em colaboração com equipes multidisciplinares, contribuindo para integrações, autenticação e melhorias de funcionalidades e interfaces.",
+        "highlights": [
+          {
+            "title": "Autenticação Microsoft",
+            "text": "Integração com Microsoft Azure AD utilizando NextAuth.js e AzureADProvider."
+          },
+          {
+            "title": "Gerenciamento de sessão",
+            "text": "Uso de SessionProvider para disponibilizar o estado de autenticação aos componentes da aplicação."
+          },
+          {
+            "title": "Funcionalidades de contatos",
+            "text": "Integração de recursos para apoiar o preenchimento de informações de contato."
+          },
+          {
+            "title": "Interface com vídeo",
+            "text": "Hero com vídeo na seção de destaque da aplicação."
+          }
+        ]
       },
       "minifazenda": {
-        "description": "Um jogo desenvolvido como projeto pessoal.",
+        "description": "Jogo de fazenda para navegador com plantio, colheita, animais e evolução do terreno, inspirado nos clássicos jogos sociais.",
         "cover": "Jogo independente · Projeto pessoal",
-        "overview": "MiniFazenda é um jogo que desenvolvo como projeto pessoal, separado dos meus trabalhos profissionais."
+        "overview": "Mini Fazenda é um jogo de simulação rural em desenvolvimento, com visual nostálgico e elementos brasileiros. Cada jogador tem sua própria fazenda para cultivar alimentos, cuidar de animais, vender a produção e organizar construções e decorações. Missões, níveis e visitantes como preá, mamangava e seriema fazem parte da progressão.",
+        "contribution": "Desenvolvo a interface em React e o servidor em Node.js, conectando a experiência de jogo às regras de plantio, economia e progressão. O projeto inclui cadastro, login, sessões e persistência individual das fazendas, com suporte a SQLite, PostgreSQL e PGlite.",
+        "highlights": [
+          {
+            "title": "Ciclo da fazenda",
+            "text": "Plantio e colheita com tempo de crescimento, inventário, venda de produtos e cuidado com animais."
+          },
+          {
+            "title": "Terreno interativo",
+            "text": "Câmera com zoom, movimentação do personagem e posicionamento de construções e decorações com validação de espaço."
+          },
+          {
+            "title": "Progressão e identidade",
+            "text": "Missões com recompensas, experiência, níveis e um álbum de visitantes da fauna brasileira."
+          },
+          {
+            "title": "Contas e persistência",
+            "text": "API em Node.js com autenticação e armazenamento do progresso de cada jogador em banco de dados."
+          }
+        ]
       }
     },
     "view": "Ver projeto",

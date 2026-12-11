@@ -20,6 +20,7 @@
     "@react-spring/web": "^10.0.3",
     "@react-three/drei": "^9.122.0",
     "@react-three/fiber": "^8.18.0",
+    "@tabler/icons-react": "^3.57.0",
     "@types/three": "^0.180.0",
     "@vercel/analytics": "^1.4.1",
     "class-variance-authority": "^0.7.1",

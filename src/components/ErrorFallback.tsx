@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { AlertTriangle, RefreshCw, Home } from "lucide-react";
+import { IconAlertTriangle as AlertTriangle, IconRefresh as RefreshCw, IconHome as Home } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "./ui/button";
 

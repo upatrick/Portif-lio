@@ -1,18 +1,7 @@
 import React from "react";
 import useLiteEffects from "../lib/useLiteEffects";
 import { motion } from "framer-motion";
-import {
-  User,
-  Code,
-  Heart,
-  Coffee,
-  Award,
-  Zap,
-  Sparkles,
-  Target,
-  Loader,
-  Star,
-} from "lucide-react";
+import { IconUser as User, IconCode as Code, IconHeart as Heart, IconCoffee as Coffee, IconAward as Award, IconBolt as Zap, IconSparkles as Sparkles, IconTarget as Target, IconLoader as Loader, IconStar as Star } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { Card, CardContent } from "./ui/card";
 import { Button } from "./ui/button";

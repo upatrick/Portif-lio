@@ -1,20 +1,6 @@
 import React, { memo, useCallback } from "react";
 import { motion } from "framer-motion";
-import {
-  Github,
-  Linkedin,
-  Heart,
-  ArrowUp,
-  Sparkles,
-  Mail,
-  MessageCircle,
-  MapPin,
-  Phone,
-  Code,
-  Briefcase,
-  Coffee,
-  Zap,
-} from "lucide-react";
+import { IconBrandGithub as Github, IconBrandLinkedin as Linkedin, IconHeart as Heart, IconArrowUp as ArrowUp, IconSparkles as Sparkles, IconMail as Mail, IconMessageCircle as MessageCircle, IconMapPin as MapPin, IconPhone as Phone, IconCode as Code, IconBriefcase as Briefcase, IconCoffee as Coffee, IconBolt as Zap } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "./ui/button";
 
