@@ -140,7 +140,7 @@ html {
 
   .section-stack {
     display: grid;
-    gap: 24px;
+    gap: clamp(12px, 1.5vw, 18px);
     padding: 24px clamp(10px, 2.5vw, 40px) 0;
   }
 
@@ -208,6 +208,22 @@ html {
     display: block;
     position: relative;
     min-width: 0;
+<<<<<<< HEAD
+=======
+  }
+  .section-panel > section {
+    padding-block: 44px 64px;
+    border-radius: 0;
+    border-top: 0;
+    background:
+      radial-gradient(ellipse 90% 240px at 10% 0%, hsl(262 70% 55% / .09), transparent),
+      linear-gradient(
+        to bottom,
+        hsl(var(--background)) 0,
+        hsl(var(--muted) / .32) 72px,
+        hsl(var(--background)) 360px
+      );
+>>>>>>> 1b652389574e8238aef8378c94d622b3a463ce30
   }
   .section-panel > section {
     padding-block: 44px 64px;
@@ -271,6 +287,7 @@ html {
   }
 }
 
+<<<<<<< HEAD
 @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
   .section-panel[data-visible="true"] {
     animation: mobile-section-arrive 480ms cubic-bezier(.22, 1, .36, 1) both;
@@ -280,16 +297,50 @@ html {
 @keyframes mobile-section-arrive {
   from { opacity: .92; translate: 0 8px; }
   to { opacity: 1; translate: 0 0; }
+=======
+  .section-panel:nth-child(even) > section {
+    background:
+      radial-gradient(ellipse 90% 240px at 90% 0%, hsl(220 75% 55% / .09), transparent),
+      linear-gradient(
+        to bottom,
+        hsl(var(--background)) 0,
+        hsl(var(--muted) / .32) 72px,
+        hsl(var(--background)) 360px
+      );
+  }
+  .section-backdrop {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 80px, #000 calc(100% - 80px), transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 80px, #000 calc(100% - 80px), transparent);
+  }
+  #hero {
+    background: hsl(var(--background));
+  }
+  .section-stack--footer #footer {
+    border-top: 0;
+    background: linear-gradient(to bottom, hsl(var(--background)), hsl(var(--muted) / .2));
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .section-panel[data-visible="true"] {
+    animation: mobile-section-arrive 480ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+}
+
+@keyframes mobile-section-arrive {
+  from { opacity: .74; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+>>>>>>> 1b652389574e8238aef8378c94d622b3a463ce30
 }
 
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
   .section-panel[data-visible="true"] {
-    animation: section-arrive 700ms cubic-bezier(.22, 1, .36, 1) both;
+    animation: section-arrive 520ms cubic-bezier(.22, 1, .36, 1) both;
   }
 }
 
 @keyframes section-arrive {
-  from { opacity: .6; translate: 0 20px; }
+  from { opacity: .72; translate: 0 14px; }
   to { opacity: 1; translate: 0 0; }
 }
 
