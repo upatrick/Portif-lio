@@ -13,7 +13,7 @@
       "home": "Página inicial",
       "about": "Conheça minha trajetória",
       "experience": "Minha experiência profissional",
-      "projects": "Projetos em andamento",
+      "projects": "Conheça meus projetos",
       "skills": "Tecnologias e ferramentas",
       "contact": "Entre em contato"
     },
@@ -296,13 +296,54 @@
     "backToTop": "Voltar ao topo"
   },
   "projects": {
-    "title": {
-      "line1": "Projetos",
-      "line2": "em Andamento"
+    "photos": {
+      "illustrative": "Imagem ilustrativa",
+      "janssenpro": "Foto ilustrativa de um profissional da saúde usando um celular.",
+      "edge": "Foto ilustrativa de um escritório moderno; não representa o ambiente da J&J.",
+      "minifazenda": "Foto ilustrativa de um campo ao pôr do sol; não é uma captura do jogo."
     },
-    "subtitle": "Algo incrível está sendo preparado. Novos projetos inovadores estão em desenvolvimento para surpreender e encantar.",
-    "status": "Em Desenvolvimento",
-    "progress": "Progresso",
-    "cta": "Fique ligado para as próximas atualizações!"
+    "eyebrow": "Seleção de trabalhos",
+    "title": "Projetos",
+    "subtitle": "Conheça os projetos e os detalhes por trás de cada trabalho.",
+    "groups": {
+      "professional": "Profissionais · Johnson & Johnson",
+      "personal": "Projeto pessoal"
+    },
+    "categories": {
+      "professional": "Projeto profissional · J&J",
+      "personal": "Jogo · Projeto pessoal"
+    },
+    "contribution": "Minha contribuição",
+    "technologies": "Tecnologias",
+    "contactPrompt": "Vamos conversar sobre seu próximo projeto?",
+    "contact": "Entre em contato",
+    "items": {
+      "janssenpro": {
+        "description": "Portal da Johnson & Johnson voltado a profissionais da saúde.",
+        "contribution": "Contribuí para o desenvolvimento full stack com interfaces e módulos customizados em Drupal, JavaScript e PHP. Desenvolvi temas responsivos com Twig, construí páginas com Layout Builder e escrevi testes com PHPUnit e Jest.",
+        "cover": "Portal para profissionais da saúde",
+        "overview": "O JanssenPro é um portal da Johnson & Johnson voltado a profissionais da saúde. Minha atuação envolveu o desenvolvimento full stack, com trabalho em interfaces responsivas, temas e módulos customizados."
+      },
+      "edge": {
+        "description": "Projeto profissional realizado no contexto da Johnson & Johnson.",
+        "cover": "Projeto profissional",
+        "overview": "Edge LATAM faz parte da minha trajetória de projetos profissionais no contexto da Johnson & Johnson."
+      },
+      "minifazenda": {
+        "description": "Um jogo desenvolvido como projeto pessoal.",
+        "cover": "Jogo independente · Projeto pessoal",
+        "overview": "MiniFazenda é um jogo que desenvolvo como projeto pessoal, separado dos meus trabalhos profissionais."
+      }
+    },
+    "view": "Ver projeto",
+    "detail": {
+      "back": "Todos os projetos",
+      "next": "Próximo projeto",
+      "overview": "Sobre o projeto",
+      "context": "Contexto",
+      "type": "Categoria",
+      "facts": "Informações do projeto",
+      "notFound": "Projeto não encontrado"
+    }
   }
 }

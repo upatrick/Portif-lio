@@ -1,0 +1,41 @@
+﻿.site-navigation {
+  isolation: isolate;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+/* One continuous glass layer: solid at the top, fading below the links. */
+.site-navigation::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -72px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, hsl(var(--background) / .9), hsl(var(--background) / .55) 45%, hsl(var(--background) / .12) 78%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 32%, rgb(0 0 0 / .85) 50%, rgb(0 0 0 / .35) 75%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 32%, rgb(0 0 0 / .85) 50%, rgb(0 0 0 / .35) 75%, transparent 100%);
+}
+
+.site-navigation[data-menu-open="true"] { background: hsl(var(--background) / .97); }
+.site-navigation[data-menu-open="true"]::before { display: none; }
+
+@media (max-width: 767px), (pointer: coarse) {
+  .site-navigation::before {
+    bottom: -48px;
+    -webkit-backdrop-filter: blur(16px) saturate(130%);
+    backdrop-filter: blur(16px) saturate(130%);
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-navigation { background: hsl(var(--background) / .97); }
+  .site-navigation::before { display: none; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .site-navigation { background: hsl(var(--background)); }
+  .site-navigation::before { display: none; }
+}

@@ -123,6 +123,12 @@ html {
   scroll-padding-top: 4rem;
 }
 
+@media (min-width: 640px) {
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+}
+
 @media (min-width: 768px) {
   .section-surface {
     background: radial-gradient(ellipse closest-side at 50% 48%, hsl(var(--muted) / .33), transparent);
@@ -134,7 +140,7 @@ html {
 
   .section-stack {
     display: grid;
-    gap: 24px;
+    gap: clamp(12px, 1.5vw, 18px);
     padding: 24px clamp(10px, 2.5vw, 40px) 0;
   }
 
@@ -159,6 +165,18 @@ html {
     box-shadow: 0 16px 48px rgb(0 0 0 / .18);
   }
 
+  .section-panel--projects {
+    background: hsl(var(--background) / .56);
+    -webkit-backdrop-filter: blur(20px) saturate(130%);
+    backdrop-filter: blur(20px) saturate(130%);
+    border-color: hsl(var(--border) / .5);
+  }
+
+  .dark .section-panel--projects {
+    background: hsl(var(--background) / .62);
+    border-color: hsl(var(--foreground) / .1);
+  }
+
   .section-panel::after {
     content: "";
     position: absolute;
@@ -180,38 +198,71 @@ html {
 }
 
 @media (max-width: 767px) {
-  .section-stack,
+  .section-stack {
+    display: block;
+    background: hsl(var(--background));
+  }
   .section-panel {
-    display: contents;
+    display: block;
+    position: relative;
+    min-width: 0;
+  }
+  .section-panel > section {
+    padding-block: 44px 64px;
+    border-radius: 0;
+    border-top: 0;
+    background:
+      radial-gradient(ellipse 90% 240px at 10% 0%, hsl(262 70% 55% / .09), transparent),
+      linear-gradient(
+        to bottom,
+        hsl(var(--background)) 0,
+        hsl(var(--muted) / .32) 72px,
+        hsl(var(--background)) 360px
+      );
   }
 
-  #about,
-  #skills {
-    background: linear-gradient(to bottom right, hsl(var(--background)), hsl(var(--muted) / .2), hsl(var(--background)));
+  .section-panel:nth-child(even) > section {
+    background:
+      radial-gradient(ellipse 90% 240px at 90% 0%, hsl(220 75% 55% / .09), transparent),
+      linear-gradient(
+        to bottom,
+        hsl(var(--background)) 0,
+        hsl(var(--muted) / .32) 72px,
+        hsl(var(--background)) 360px
+      );
   }
+  .section-backdrop {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 80px, #000 calc(100% - 80px), transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 80px, #000 calc(100% - 80px), transparent);
+  }
+  #hero {
+    background: hsl(var(--background));
+  }
+  .section-stack--footer #footer {
+    border-top: 0;
+    background: linear-gradient(to bottom, hsl(var(--background)), hsl(var(--muted) / .2));
+  }
+}
 
-  #projects {
-    background: linear-gradient(to bottom right, hsl(var(--background)), hsl(var(--background) / .5), hsl(var(--primary) / .05));
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .section-panel[data-visible="true"] {
+    animation: mobile-section-arrive 480ms cubic-bezier(.22, 1, .36, 1) both;
   }
+}
 
-  #contact,
-  #footer {
-    background: linear-gradient(to bottom right, hsl(var(--background)), hsl(var(--muted) / .1), hsl(var(--background)));
-  }
-
-  #footer {
-    border-top: 1px solid hsl(var(--border) / .5);
-  }
+@keyframes mobile-section-arrive {
+  from { opacity: .74; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
   .section-panel[data-visible="true"] {
-    animation: section-arrive 700ms cubic-bezier(.22, 1, .36, 1) both;
+    animation: section-arrive 520ms cubic-bezier(.22, 1, .36, 1) both;
   }
 }
 
 @keyframes section-arrive {
-  from { opacity: .6; translate: 0 20px; }
+  from { opacity: .72; translate: 0 14px; }
   to { opacity: 1; translate: 0 0; }
 }
 
@@ -262,7 +313,7 @@ body,
 }
 
 @media (max-width: 767px), (pointer: coarse) {
-  header,
+  header:not(.site-navigation),
   [class*="backdrop-blur"],
   .glass {
     backdrop-filter: none !important;
