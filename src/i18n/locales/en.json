@@ -126,6 +126,7 @@
       },
       "button": {
         "send": "Send Message",
+        "sent": "Sent",
         "sending": "Sending Message..."
       },
       "success": "Message sent successfully! I'll get back to you within 24 hours.",
@@ -174,6 +175,7 @@
     }
   },
   "experience": {
+    "readingProgress": "Professional experience reading progress",
     "title": "Professional Experience",
     "current": "Current",
     "linkedin": "View details on LinkedIn",

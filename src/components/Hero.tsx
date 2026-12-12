@@ -1,8 +1,9 @@
 import React, { lazy, Suspense, useMemo, useCallback } from "react";
 import { motion } from "framer-motion";
-import { IconDownload as Download, IconMail as Mail, IconEye as Eye, IconMessageCircle as MessageCircle, IconSparkles as Sparkles, IconCode as Code, IconPalette as Palette, IconBolt as Zap, IconStar as Star, IconLoader as Loader } from "@tabler/icons-react";
+import { IconDownload as Download, IconMail as Mail, IconEye as Eye, IconMessageCircle as MessageCircle, IconSparkles as Sparkles, IconPalette as Palette, IconBolt as Zap, IconStar as Star, IconLoader as Loader } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "./ui/button";
+import { EyeTracker } from "./EyeTracker";
 
 import useLiteEffects from "../lib/useLiteEffects";
 
@@ -280,23 +281,10 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
             className="relative"
           >
-            <div className="relative w-full max-w-sm mx-auto lg:max-w-none h-[380px] sm:h-[420px] md:h-[460px] lg:h-[500px] rounded-2xl overflow-hidden bg-gradient-to-br from-primary/5 to-purple-500/5 border border-border/50 backdrop-blur-sm">
+            <div className="relative grid w-full max-w-sm mx-auto lg:max-w-none min-h-[356px] sm:min-h-[396px] md:min-h-[436px] lg:min-h-[476px] p-2 sm:p-3 lg:p-4 rounded-2xl overflow-hidden bg-gradient-to-br from-primary/5 to-purple-500/5 border border-border/50 backdrop-blur-sm">
               <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-purple-500/10" />
-              <div className="absolute inset-2 sm:inset-3 lg:inset-4 rounded-xl bg-gradient-to-br from-background to-background/50 border border-border/30 flex flex-col items-center justify-center space-y-2 sm:space-y-3 md:space-y-4 lg:space-y-6 p-2 sm:p-3 lg:p-4">
-                {/* Profile Image */}
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  className="relative flex-shrink-0"
-                >
-                  <div className="h-20 w-20 rounded-full bg-gradient-to-br from-primary to-purple-500 p-1 sm:h-24 sm:w-24 md:h-28 md:w-28 lg:h-32 lg:w-32">
-                    <div className="flex h-full w-full items-center justify-center rounded-full bg-background">
-                      <Code className="h-8 w-8 text-primary sm:h-10 sm:w-10 md:h-11 md:w-11 lg:h-12 lg:w-12" />
-                    </div>
-                  </div>
-                  <div className="absolute -bottom-1 sm:-bottom-2 -right-1 sm:-right-2 w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 lg:w-8 lg:h-8 bg-green-500 rounded-full border-2 sm:border-3 lg:border-4 border-background flex items-center justify-center">
-                    <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white rounded-full animate-pulse" />
-                  </div>
-                </motion.div>
+              <div className="relative min-w-0 rounded-xl bg-gradient-to-br from-background to-background/50 border border-border/30 flex flex-col items-center justify-center space-y-2 sm:space-y-3 md:space-y-4 lg:space-y-6 px-2 py-3 sm:px-3 lg:px-4">
+                <EyeTracker size={160} within="#hero" />
 
                 {/* Name and Title */}
                 <div className="text-center space-y-0.5 sm:space-y-1 md:space-y-2">
@@ -356,7 +344,7 @@ export default function Hero() {
                     size="sm"
                     variant="outline"
                     onClick={handleDownloadCV}
-                    className="flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300 text-[10px] sm:text-xs h-8 sm:h-9"
+                    className="flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all duration-300 text-[10px] sm:text-xs h-8 sm:h-9"
                   >
                     <span className="flex w-14 items-center gap-2 text-left">
                       <Download aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />

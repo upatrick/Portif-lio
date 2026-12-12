@@ -126,6 +126,7 @@
       },
       "button": {
         "send": "Enviar Mensagem",
+        "sent": "Enviado",
         "sending": "Enviando Mensagem..."
       },
       "success": "Mensagem enviada com sucesso! Entrarei em contato em até 24 horas.",
@@ -174,6 +175,7 @@
     }
   },
   "experience": {
+    "readingProgress": "Progresso de leitura das experiências profissionais",
     "title": "Experiências Profissionais",
     "current": "Atual",
     "linkedin": "Ver detalhes no LinkedIn",

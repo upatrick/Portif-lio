@@ -1,5 +1,5 @@
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useRef, useState } from "react";
+import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
 import { IconBuildingSkyscraper as Building2, IconCode as Code, IconBriefcase as Briefcase, IconExternalLink as ExternalLink, IconLayoutGrid as LayoutGrid, IconGauge as Gauge, IconRocket as Rocket, IconUsers as Users, IconBolt as Zap, type Icon as LucideIcon } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
@@ -35,6 +35,23 @@ const experiences: ExperienceItem[] = [
 
 export default function Experience() {
   const { t } = useTranslation();
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const [percentage, setPercentage] = useState(0);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start center", "end center"],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.0001,
+  });
+  const indicatorTop = useTransform(smoothProgress, [0, 1], ["0%", "100%"]);
+
+  useMotionValueEvent(smoothProgress, "change", (value) => {
+    setPercentage(Math.round(Math.min(1, Math.max(0, value)) * 100));
+  });
 
   return (
     <section id="experience" className="py-16">
@@ -51,9 +68,31 @@ export default function Experience() {
           </h2>
         </motion.div>
 
-        <div className="relative">
-          {/* Timeline line */}
-          <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary/50 via-primary/30 to-transparent hidden md:block" />
+        <div ref={timelineRef} className="relative md:grid md:grid-cols-[3rem_minmax(0,1fr)] md:gap-4">
+          <div className="relative hidden md:block">
+            <div
+              role="progressbar"
+              aria-label={t("experience.readingProgress")}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={percentage}
+              className="absolute inset-0 flex justify-center text-primary"
+            >
+              <div className="relative h-full w-0.5 overflow-hidden rounded-full bg-primary/15">
+                <motion.div
+                  className="absolute inset-0 origin-top rounded-full bg-primary"
+                  style={{ scaleY: smoothProgress }}
+                />
+              </div>
+              <motion.span
+                className="absolute left-1/2 z-10 -translate-x-1/2 -translate-y-1/2 rounded-full border border-border bg-background px-1.5 py-1 text-[10px] font-medium tabular-nums md:text-xs"
+                style={{ top: indicatorTop }}
+                aria-hidden="true"
+              >
+                {percentage}%
+              </motion.span>
+            </div>
+          </div>
 
           <div className="experience-stack space-y-8">
             {experiences.map((exp, index) => (
@@ -66,13 +105,10 @@ export default function Experience() {
                 className="experience-stack__item relative"
                 style={{ "--experience-index": index } as React.CSSProperties}
               >
-                {/* Timeline dot */}
-                <div className="absolute left-6 top-6 w-4 h-4 bg-primary rounded-full border-4 border-background hidden md:block" />
-
                 <motion.div
                   whileHover={{ y: -2 }}
                   transition={{ duration: 0.2 }}
-                  className="ml-0 md:ml-16 bg-card border border-border rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300"
+                  className="bg-card border border-border rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300"
                 >
                   <div className="relative min-w-0 md:pl-16">
                     <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">

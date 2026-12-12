@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { IconMail as Mail, IconMapPin as MapPin, IconPhone as Phone, IconSend as Send, IconCircleCheck as CheckCircle, IconSparkles as Sparkles, IconMessage as MessageSquare, IconClock as Clock, IconBrandGithub as Github, IconBrandLinkedin as Linkedin, IconHeart as Heart, IconLoader2 as Loader2 } from "@tabler/icons-react";
-import { Button } from "./ui/button";
+import { SendButton } from "./motion/send-button";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { Label } from "./ui/label";
@@ -30,12 +30,12 @@ const socialLinks = [
   },
 ];
 
-const createContactSchema = (t: any) =>
+const createContactSchema = () =>
   z.object({
-    name: z.string().min(2, t("contact.form.errors.nameMin")),
-    email: z.string().email(t("contact.form.errors.emailInvalid")),
-    subject: z.string().min(5, t("contact.form.errors.subjectMin")),
-    message: z.string().min(10, t("contact.form.errors.messageMin")),
+    name: z.string().min(2, "contact.form.errors.nameMin"),
+    email: z.string().email("contact.form.errors.emailInvalid"),
+    subject: z.string().min(5, "contact.form.errors.subjectMin"),
+    message: z.string().min(10, "contact.form.errors.messageMin"),
   });
 
 export default function Contact() {
@@ -75,11 +75,12 @@ export default function Contact() {
   ];
   const {
     register,
+    setError,
     handleSubmit,
     formState: { errors, isSubmitting, isSubmitSuccessful },
     reset,
   } = useForm<ContactFormData>({
-    resolver: zodResolver(createContactSchema(t)),
+    resolver: zodResolver(createContactSchema()),
   });
 
   const onSubmit = async (data: ContactFormData) => {
@@ -263,7 +264,7 @@ export default function Contact() {
                   </p>
                 </div>
 
-                <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+                <form noValidate onSubmit={(event) => { void handleSubmit(onSubmit)(event).catch(() => setError("root", { message: "contact.form.sendFailed" })); }} className="space-y-6">
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="name" className="text-sm font-medium">
@@ -282,7 +283,7 @@ export default function Contact() {
                       {errors.name && (
                         <p className="text-xs text-destructive flex items-center gap-1">
                           <span className="w-1 h-1 bg-destructive rounded-full"></span>
-                          {errors.name.message}
+                          {t(errors.name.message ?? "contact.form.sendFailed")}
                         </p>
                       )}
                     </div>
@@ -305,7 +306,7 @@ export default function Contact() {
                       {errors.email && (
                         <p className="text-xs text-destructive flex items-center gap-1">
                           <span className="w-1 h-1 bg-destructive rounded-full"></span>
-                          {errors.email.message}
+                          {t(errors.email.message ?? "contact.form.sendFailed")}
                         </p>
                       )}
                     </div>
@@ -328,7 +329,7 @@ export default function Contact() {
                     {errors.subject && (
                       <p className="text-xs text-destructive flex items-center gap-1">
                         <span className="w-1 h-1 bg-destructive rounded-full"></span>
-                        {errors.subject.message}
+                        {t(errors.subject.message ?? "contact.form.sendFailed")}
                       </p>
                     )}
                   </div>
@@ -351,30 +352,22 @@ export default function Contact() {
                     {errors.message && (
                       <p className="text-xs text-destructive flex items-center gap-1">
                         <span className="w-1 h-1 bg-destructive rounded-full"></span>
-                        {errors.message.message}
+                        {t(errors.message.message ?? "contact.form.sendFailed")}
                       </p>
                     )}
                   </div>
 
-                  <Button
+                  <SendButton
                     type="submit"
-                    variant="gradient"
-                    className="w-full h-12 shadow-lg hover:shadow-xl transition-all duration-300"
-                    disabled={isSubmitting}
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-3" />
-                        {t("contact.form.button.sending")}
-                      </>
-                    ) : (
-                      <>
-                        <Send className="h-4 w-4 mr-3" />
-                        {t("contact.form.button.send")}
-                      </>
-                    )}
-                  </Button>
-
+                    status={isSubmitting ? "sending" : isSubmitSuccessful ? "sent" : "idle"}
+                    className="h-12 w-full justify-center"
+                    labels={{
+                      send: t("contact.form.button.send"),
+                      sending: t("contact.form.button.sending"),
+                      sent: t("contact.form.button.sent"),
+                    }}
+                  />
+                  {errors.root && <p role="alert" className="text-sm text-destructive">{t(errors.root.message ?? "contact.form.sendFailed")}</p>}
                   {isSubmitSuccessful && (
                     <motion.div
                       initial={{ opacity: 0, y: 10, scale: 0.95 }}
