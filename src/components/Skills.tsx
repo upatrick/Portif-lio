@@ -4,7 +4,7 @@ import React, { memo } from "react";
 import { Marquee } from "./motion/marquee";
 import RotatingSkillCards from "./motion/RotatingSkillCards";
 import { motion, useReducedMotion } from "framer-motion";
-import { IconCode as Code2, IconPalette as Palette, IconDeviceMobile as Smartphone, IconDatabase as Database, IconCloud as Cloud, IconGitBranch as GitBranch, IconBrandFigma as Figma, IconBolt as Zap, IconSparkles as Sparkles, IconTarget as Target, IconAward as Award, IconStar as Star } from "@tabler/icons-react";
+import { IconCode as Code2, IconPalette as Palette, IconDeviceMobile as Smartphone, IconDatabase as Database, IconCloud as Cloud, IconGitBranch as GitBranch, IconBrandFigma as Figma, IconBolt as Zap, IconTarget as Target, IconAward as Award, IconStar as Star } from "@tabler/icons-react";
 import { Card, CardContent } from "./ui/card";
 import { useTranslation } from "react-i18next";
 
@@ -114,16 +114,6 @@ const Skills = memo(function Skills() {
           transition={{ duration: 0.6 }}
           className="text-center mb-6 md:mb-16"
         >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-            className="inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r from-primary/10 to-purple-500/10 text-primary text-sm font-medium border border-primary/20 mb-4"
-          >
-            <Sparkles className="w-4 h-4 mr-2 animate-pulse" />
-            {t("skills.badge")}
-          </motion.div>
           <h2 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-primary to-purple-500 bg-clip-text text-transparent">
             {t("skills.title")}
           </h2>

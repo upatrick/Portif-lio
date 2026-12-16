@@ -1,7 +1,7 @@
 import React from "react";
 import useLiteEffects from "../lib/useLiteEffects";
 import { motion } from "framer-motion";
-import { IconUser as User, IconCode as Code, IconHeart as Heart, IconCoffee as Coffee, IconAward as Award, IconBolt as Zap, IconSparkles as Sparkles, IconTarget as Target, IconLoader as Loader, IconStar as Star } from "@tabler/icons-react";
+import { IconUser as User, IconCode as Code, IconHeart as Heart, IconCoffee as Coffee, IconAward as Award, IconBolt as Zap, IconTarget as Target, IconLoader as Loader, IconStar as Star } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { Card, CardContent } from "./ui/card";
 import { Button } from "./ui/button";
@@ -16,25 +16,26 @@ export default function About() {
       icon: Code,
       title: t("about.highlights.cleanCode.title"),
       description: t("about.highlights.cleanCode.description"),
-      gradient: "from-blue-500 to-cyan-500",
+      hue: 235,
     },
     {
       icon: Zap,
       title: t("about.highlights.performance.title"),
       description: t("about.highlights.performance.description"),
-      gradient: "from-yellow-500 to-orange-500",
+      hue: 260,
     },
     {
       icon: Heart,
       title: t("about.highlights.uxui.title"),
       description: t("about.highlights.uxui.description"),
-      gradient: "from-pink-500 to-rose-500",
+      hue: 318,
+      saturation: "42%",
     },
     {
       icon: Award,
       title: t("about.highlights.quality.title"),
       description: t("about.highlights.quality.description"),
-      gradient: "from-purple-500 to-indigo-500",
+      hue: 280,
     },
   ];
 
@@ -127,16 +128,6 @@ export default function About() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-            className="inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r from-primary/10 to-purple-500/10 text-primary text-sm font-medium border border-primary/20 mb-4 backdrop-blur-sm"
-          >
-            <Sparkles className="w-4 h-4 mr-2 animate-pulse" />
-            {t("about.badge")}
-          </motion.div>
           <h2 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-primary to-purple-500 bg-clip-text text-transparent">
             {t("about.title")}
           </h2>
@@ -394,13 +385,15 @@ export default function About() {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
               className="about-highlight group"
+              style={{
+                "--highlight-hue": item.hue,
+                "--highlight-saturation": item.saturation,
+              } as React.CSSProperties}
             >
-              <Card className="about-highlight__glass h-full hover:shadow-xl transition-all duration-300 border-border/50 group-hover:border-primary/30 bg-background/50 backdrop-blur-sm">
+              <Card className="about-highlight__glass h-full rounded-2xl backdrop-blur-sm">
                 <CardContent className="about-highlight__content p-2.5 text-center min-[375px]:p-3 md:p-6">
-                  <div
-                    className={`about-highlight__icon mb-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-r ${item.gradient} transition-transform duration-300 group-hover:scale-110 md:mb-4 md:h-12 md:w-12 md:rounded-xl`}
-                  >
-                    <item.icon className="h-4 w-4 text-white md:h-6 md:w-6" />
+                  <div className="about-highlight__icon mb-2 inline-flex h-9 w-9 items-center justify-center rounded-xl md:mb-4 md:h-12 md:w-12 md:rounded-2xl">
+                    <item.icon className="h-5 w-5 transition-transform duration-300 motion-safe:group-hover:scale-110 md:h-7 md:w-7" />
                   </div>
                   <h4 className="mb-1 text-sm font-semibold transition-colors group-hover:text-primary md:mb-2 md:text-lg">
                     {item.title}

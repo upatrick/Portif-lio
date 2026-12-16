@@ -5,7 +5,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion, useReducedMotion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { IconMail as Mail, IconMapPin as MapPin, IconPhone as Phone, IconUser as User, IconCircleCheck as CheckCircle, IconSparkles as Sparkles, IconMessage as MessageSquare, IconClock as Clock, IconBrandGithub as Github, IconBrandLinkedin as Linkedin, IconHeart as Heart, IconTextCaption as Subject } from "@tabler/icons-react";
+import { IconMail as Mail, IconMapPin as MapPin, IconPhone as Phone, IconUser as User, IconCircleCheck as CheckCircle, IconMessage as MessageSquare, IconClock as Clock, IconBrandGithub as Github, IconBrandLinkedin as Linkedin, IconHeart as Heart, IconTextCaption as Subject } from "@tabler/icons-react";
 import { SendButton } from "./motion/send-button";
 import { cn } from "../lib/utils";
 
@@ -134,16 +134,6 @@ export default function Contact() {
           transition={{ duration: 0.6 }}
           className="text-center mb-6 md:mb-16"
         >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-            className="inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r from-primary/10 to-purple-500/10 text-primary text-sm font-medium border border-primary/20 mb-4"
-          >
-            <Sparkles className="w-4 h-4 mr-2 animate-pulse" />
-            {t("contact.badge")}
-          </motion.div>
           <h2 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-primary to-purple-500 bg-clip-text text-transparent">
             {t("contact.title")}
           </h2>
