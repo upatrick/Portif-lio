@@ -230,10 +230,13 @@ html {
     isolation: isolate;
     padding-bottom: 84px;
   }
-  .skills-stack > .skills-stack__item {
+  .skills-stack > .skills-stack__item,
+  .experience-stack > .experience-stack__item {
+    --stack-index: var(--experience-index, var(--skill-index));
     position: sticky;
-    top: calc(5rem + var(--skill-index) * .75rem);
-    z-index: calc(var(--skill-index) + 1);
+    /* Let tall cards scroll until their bottom clears the viewport edge. */
+    top: min(5rem + var(--stack-index) * .75rem, 100svh - var(--card-height) - 5rem);
+    z-index: calc(var(--stack-index) + 1);
     opacity: 1 !important;
     transform: none !important;
   }
@@ -253,13 +256,6 @@ html {
 
 @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
   .experience-stack { isolation: isolate; padding-bottom: 24px; }
-  .experience-stack > .experience-stack__item {
-    position: sticky;
-    top: calc(5rem + var(--experience-index) * .75rem);
-    z-index: calc(var(--experience-index) + 1);
-    opacity: 1 !important;
-    transform: none !important;
-  }
   .experience-stack__item > div:last-child {
     background: hsl(var(--card));
     border-radius: 24px;

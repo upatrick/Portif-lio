@@ -1,5 +1,7 @@
 import { IconBrandReact as TechBrandReact, IconBrandTypescript as TechBrandTypescript, IconBrandNextjs as TechBrandNextjs, IconBrandVue as TechBrandVue, IconBrandTailwind as TechBrandTailwind, IconBrandCss3 as TechBrandCss3, IconBrandFramerMotion as TechBrandFramerMotion, IconBrandFigma as TechBrandFigma, IconDevices as TechDevices, IconDeviceMobileBolt as TechDeviceMobileBolt, IconBrandNodejs as TechBrandNodejs, IconBrandPhp as TechBrandPhp, IconBrandGraphql as TechBrandGraphql, IconApi as TechApi, IconBrandMongodb as TechBrandMongodb, IconBrandAws as TechBrandAws, IconBrandVercel as TechBrandVercel, IconBrandGit as TechBrandGit, IconBrandGithub as TechBrandGithub, IconGitMerge as TechGitMerge, IconBrandVscode as TechBrandVscode, IconBrandJavascript as TechBrandJavascript, IconGauge as TechGauge } from "@tabler/icons-react";
-import React, { memo, useCallback } from "react";
+import React, { memo } from "react";
+import { Marquee } from "./motion/marquee";
+import { useCardStack } from "../lib/useCardStack";
 import { motion, useReducedMotion } from "framer-motion";
 import { IconCode as Code2, IconPalette as Palette, IconDeviceMobile as Smartphone, IconDatabase as Database, IconCloud as Cloud, IconGitBranch as GitBranch, IconBrandFigma as Figma, IconBolt as Zap, IconSparkles as Sparkles, IconTarget as Target, IconAward as Award, IconStar as Star } from "@tabler/icons-react";
 import { Card, CardContent } from "./ui/card";
@@ -96,6 +98,7 @@ const achievements = [
 const Skills = memo(function Skills() {
   const { t } = useTranslation();
   const reduceMotion = useReducedMotion();
+  const stackRef = useCardStack();
 
   return (
     <section
@@ -160,7 +163,7 @@ const Skills = memo(function Skills() {
         </motion.div>
 
         {/* Skills Grid */}
-        <div className="skills-stack grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        <div ref={stackRef} className="skills-stack grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {skillCategories.map((category, categoryIndex) => (
             <div
               key={category.titleKey}
@@ -248,7 +251,9 @@ const Skills = memo(function Skills() {
           ))}
         </div>
 
-        {/* Tools Section */}
+      </div>
+
+      <div className="container max-w-6xl lg:max-w-none lg:px-0">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -256,16 +261,13 @@ const Skills = memo(function Skills() {
           transition={{ duration: 0.8 }}
           className="text-center"
         >
-          <h3 className="text-2xl font-semibold mb-8 text-foreground">
+          <h3 className="text-2xl font-semibold mb-4 text-foreground">
             {t("skills.favorites")}
           </h3>
-          <div className="flex flex-wrap justify-center gap-4">
+          <Marquee className="pt-4 pb-10">
             {tools.map((tool, index) => (
-              <motion.div
+              <motion.li
                 key={tool.name}
-                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
                 transition={{ type: "spring", stiffness: 380, damping: 26 }}
                 whileHover="hover"
                 variants={{
@@ -301,9 +303,9 @@ const Skills = memo(function Skills() {
                 <span className="relative text-sm font-medium text-foreground">
                   {tool.name === "Performance" ? t("skills.tools.performance") : tool.name}
                 </span>
-              </motion.div>
+              </motion.li>
             ))}
-          </div>
+          </Marquee>
         </motion.div>
       </div>
     </section>

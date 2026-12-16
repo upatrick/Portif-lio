@@ -4,6 +4,7 @@ import { IconArrowLeft as ArrowLeft, IconArrowUpRight as ArrowUpRight, IconArrow
 import { useTranslation } from "react-i18next";
 import { projects } from "../data/projects";
 import ProjectCover from "../components/ProjectCover";
+import { Marquee } from "../components/motion/marquee";
 import SEO from "../components/SEO";
 import "../styles/projects.css";
 
@@ -42,11 +43,22 @@ export default function ProjectDetails() {
       </header>
       <ProjectCover project={project} priority />
       <div className="project-detail__content">
-        <aside aria-label={t("projects.detail.facts")}>
+        <aside className="min-w-0" aria-label={t("projects.detail.facts")}>
           <dl className="space-y-7">
             <div><dt className="project-eyebrow">{t("projects.detail.context")}</dt><dd className="mt-2 text-sm">{project.category === "professional" ? "Johnson & Johnson" : t("projects.groups.personal")}</dd></div>
             <div><dt className="project-eyebrow">{t("projects.detail.type")}</dt><dd className="mt-2 text-sm">{t(`projects.categories.${project.category}`)}</dd></div>
-            {project.technologies.length > 0 && <div><dt className="project-eyebrow">{t("projects.technologies")}</dt><dd><ul className="mt-3 flex flex-wrap gap-2">{project.technologies.map(tech => <li className="project-tag" key={tech}>{tech}</li>)}</ul></dd></div>}
+            {project.technologies.length > 0 && (
+              <div>
+                <dt className="project-eyebrow">{t("projects.technologies")}</dt>
+                <dd className="mt-3">
+                  <Marquee gap="0.5rem">
+                    {project.technologies.map(tech => (
+                      <li className="project-tag" key={tech}>{tech}</li>
+                    ))}
+                  </Marquee>
+                </dd>
+              </div>
+            )}
           </dl>
           {project.links.map(link => <a className="project-action mt-6" key={link.href} href={link.href}>{t(link.labelKey)}<ArrowUpRight size={16} aria-hidden="true" /></a>)}
         </aside>

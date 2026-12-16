@@ -1,17 +1,20 @@
-import React from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { IconMail as Mail, IconMapPin as MapPin, IconPhone as Phone, IconSend as Send, IconCircleCheck as CheckCircle, IconSparkles as Sparkles, IconMessage as MessageSquare, IconClock as Clock, IconBrandGithub as Github, IconBrandLinkedin as Linkedin, IconHeart as Heart, IconLoader2 as Loader2 } from "@tabler/icons-react";
+import { IconMail as Mail, IconMapPin as MapPin, IconPhone as Phone, IconUser as User, IconCircleCheck as CheckCircle, IconSparkles as Sparkles, IconMessage as MessageSquare, IconClock as Clock, IconBrandGithub as Github, IconBrandLinkedin as Linkedin, IconHeart as Heart, IconTextCaption as Subject } from "@tabler/icons-react";
 import { SendButton } from "./motion/send-button";
-import { Input } from "./ui/input";
-import { Textarea } from "./ui/textarea";
-import { Label } from "./ui/label";
-import { Card, CardContent } from "./ui/card";
+import { cn } from "../lib/utils";
 
-type ContactFormData = z.infer<ReturnType<typeof createContactSchema>>;
+// Contact adaptation of https://beui.dev/components/blocks/signup-form
+const fields = [
+  { name: "name", icon: User },
+  { name: "email", icon: Mail },
+  { name: "subject", icon: Subject },
+  { name: "message", icon: MessageSquare },
+] as const;
 
 const socialLinks = [
   {
@@ -30,16 +33,19 @@ const socialLinks = [
   },
 ];
 
-const createContactSchema = () =>
-  z.object({
-    name: z.string().min(2, "contact.form.errors.nameMin"),
-    email: z.string().email("contact.form.errors.emailInvalid"),
-    subject: z.string().min(5, "contact.form.errors.subjectMin"),
-    message: z.string().min(10, "contact.form.errors.messageMin"),
-  });
+const contactSchema = z.object({
+  name: z.string().trim().min(2, "contact.form.errors.nameMin"),
+  email: z.string().trim().email("contact.form.errors.emailInvalid"),
+  subject: z.string().trim().min(5, "contact.form.errors.subjectMin"),
+  message: z.string().trim().min(10, "contact.form.errors.messageMin"),
+});
+
+type ContactFormData = z.infer<typeof contactSchema>;
 
 export default function Contact() {
   const { t } = useTranslation();
+  const reduceMotion = useReducedMotion();
+  const [sent, setSent] = useState(false);
 
   const contactInfo = [
     {
@@ -75,12 +81,14 @@ export default function Contact() {
   ];
   const {
     register,
+    watch,
     setError,
     handleSubmit,
-    formState: { errors, isSubmitting, isSubmitSuccessful },
+    formState: { errors, touchedFields, isSubmitting },
     reset,
   } = useForm<ContactFormData>({
-    resolver: zodResolver(createContactSchema()),
+    mode: "onTouched",
+    resolver: zodResolver(contactSchema),
   });
 
   const onSubmit = async (data: ContactFormData) => {
@@ -104,9 +112,10 @@ export default function Contact() {
 
       // Reset form after successful submission
       reset();
+      setSent(true);
     } catch (error) {
       console.error("EmailJS error:", error);
-      throw new Error(t("contact.form.sendFailed"));
+      setError("root", { type: "server" });
     }
   };
 
@@ -253,138 +262,120 @@ export default function Contact() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="order-1 lg:order-2"
           >
-            <Card className="border-border/50 bg-background/50 backdrop-blur-sm">
-              <CardContent className="p-8">
-                <div className="mb-6">
-                  <h3 className="text-xl font-semibold mb-2">
-                    {t("contact.form.title")}
-                  </h3>
-                  <p className="text-muted-foreground text-sm">
-                    {t("contact.form.description")}
-                  </p>
-                </div>
+            <form
+              noValidate
+              aria-labelledby="contact-form-title"
+              onSubmit={handleSubmit(onSubmit)}
+              onChange={() => setSent(false)}
+              className="mx-auto flex w-full max-w-md flex-col gap-5 rounded-3xl border border-border p-5 sm:p-6"
+            >
+              <div className="flex flex-col gap-1">
+                <h3 id="contact-form-title" className="text-xl font-medium tracking-tight">
+                  {t("contact.form.title")}
+                </h3>
+                <p className="text-sm text-muted-foreground">{t("contact.form.description")}</p>
+              </div>
 
-                <form noValidate onSubmit={(event) => { void handleSubmit(onSubmit)(event).catch(() => setError("root", { message: "contact.form.sendFailed" })); }} className="space-y-6">
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="name" className="text-sm font-medium">
-                        {t("contact.form.name")} *
-                      </Label>
-                      <Input
-                        id="name"
-                        {...register("name")}
-                        placeholder={t("contact.form.placeholders.name")}
-                        className={`h-12 ${
-                          errors.name
-                            ? "border-destructive focus:border-destructive"
-                            : "focus:border-primary"
-                        }`}
-                      />
-                      {errors.name && (
-                        <p className="text-xs text-destructive flex items-center gap-1">
-                          <span className="w-1 h-1 bg-destructive rounded-full"></span>
-                          {t(errors.name.message ?? "contact.form.sendFailed")}
-                        </p>
-                      )}
-                    </div>
+              <div className="flex flex-col gap-1">
+                {fields.map(({ name, icon: Icon }) => {
+                  const error = errors[name]?.message;
+                  const valid = touchedFields[name] && !error && contactSchema.shape[name].safeParse(watch(name)).success;
+                  const multiline = name === "message";
+                  const props = {
+                    ...register(name),
+                    id: name,
+                    required: true,
+                    readOnly: isSubmitting,
+                    "aria-invalid": !!error,
+                    "aria-describedby": error ? name + "-error" : undefined,
+                    placeholder: t("contact.form.placeholders." + name),
+                    className: "block w-full bg-transparent pl-10 pr-9 text-base leading-6 text-foreground outline-none placeholder:text-muted-foreground/60",
+                  };
 
-                    <div className="space-y-2">
-                      <Label htmlFor="email" className="text-sm font-medium">
-                        {t("contact.form.email")} *
-                      </Label>
-                      <Input
-                        id="email"
-                        type="email"
-                        {...register("email")}
-                        placeholder={t("contact.form.placeholders.email")}
-                        className={`h-12 ${
-                          errors.email
-                            ? "border-destructive focus:border-destructive"
-                            : "focus:border-primary"
-                        }`}
-                      />
-                      {errors.email && (
-                        <p className="text-xs text-destructive flex items-center gap-1">
-                          <span className="w-1 h-1 bg-destructive rounded-full"></span>
-                          {t(errors.email.message ?? "contact.form.sendFailed")}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="subject" className="text-sm font-medium">
-                      {t("contact.form.subject")} *
-                    </Label>
-                    <Input
-                      id="subject"
-                      {...register("subject")}
-                      placeholder={t("contact.form.placeholders.subject")}
-                      className={`h-12 ${
-                        errors.subject
-                          ? "border-destructive focus:border-destructive"
-                          : "focus:border-primary"
-                      }`}
-                    />
-                    {errors.subject && (
-                      <p className="text-xs text-destructive flex items-center gap-1">
-                        <span className="w-1 h-1 bg-destructive rounded-full"></span>
-                        {t(errors.subject.message ?? "contact.form.sendFailed")}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="message" className="text-sm font-medium">
-                      {t("contact.form.message")} *
-                    </Label>
-                    <Textarea
-                      id="message"
-                      {...register("message")}
-                      placeholder={t("contact.form.placeholders.message")}
-                      rows={5}
-                      className={`resize-none ${
-                        errors.message
-                          ? "border-destructive focus:border-destructive"
-                          : "focus:border-primary"
-                      }`}
-                    />
-                    {errors.message && (
-                      <p className="text-xs text-destructive flex items-center gap-1">
-                        <span className="w-1 h-1 bg-destructive rounded-full"></span>
-                        {t(errors.message.message ?? "contact.form.sendFailed")}
-                      </p>
-                    )}
-                  </div>
-
-                  <SendButton
-                    type="submit"
-                    status={isSubmitting ? "sending" : isSubmitSuccessful ? "sent" : "idle"}
-                    className="h-12 w-full justify-center"
-                    labels={{
-                      send: t("contact.form.button.send"),
-                      sending: t("contact.form.button.sending"),
-                      sent: t("contact.form.button.sent"),
-                    }}
-                  />
-                  {errors.root && <p role="alert" className="text-sm text-destructive">{t(errors.root.message ?? "contact.form.sendFailed")}</p>}
-                  {isSubmitSuccessful && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      className="flex items-center gap-3 text-green-600 bg-green-50 dark:bg-green-900/20 p-4 rounded-xl border border-green-200 dark:border-green-800"
-                    >
-                      <div className="p-2 bg-green-100 dark:bg-green-800 rounded-full">
-                        <CheckCircle className="h-4 w-4" />
+                  return (
+                    <div key={name} className="flex flex-col gap-1.5">
+                      <label htmlFor={name} className="px-1 text-sm font-medium">
+                        {t("contact.form." + name)} *
+                      </label>
+                      <motion.div
+                        initial={false}
+                        animate={{ x: error && !reduceMotion ? [0, -4, 4, -3, 3, 0] : 0 }}
+                        transition={{ duration: 0.28 }}
+                        className={cn(
+                          "group relative border transition-colors duration-200 focus-within:ring-2",
+                          multiline ? "rounded-3xl" : "rounded-full",
+                          error
+                            ? "border-destructive ring-2 ring-destructive/25"
+                            : "border-input hover:border-primary/50 focus-within:border-primary focus-within:ring-ring/30",
+                        )}
+                      >
+                        <Icon aria-hidden className="pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-muted-foreground transition-colors group-focus-within:text-primary" />
+                        {multiline ? (
+                          <textarea {...props} rows={4} className={cn(props.className, "min-h-28 resize-y rounded-3xl py-2.5")} />
+                        ) : (
+                          <input
+                            {...props}
+                            type={name === "email" ? "email" : "text"}
+                            autoComplete={name === "subject" ? "off" : name}
+                            className={cn(props.className, "h-11 rounded-full")}
+                          />
+                        )}
+                        {valid && (
+                          <motion.span
+                            aria-hidden
+                            initial={reduceMotion ? false : { scale: 0 }}
+                            animate={{ scale: 1 }}
+                            className="pointer-events-none absolute right-3 top-3 text-emerald-600 dark:text-emerald-400"
+                          >
+                            <CheckCircle className="h-5 w-5" />
+                          </motion.span>
+                        )}
+                      </motion.div>
+                      <div className="min-h-4">
+                        {error && (
+                          <motion.p
+                            id={name + "-error"}
+                            role="alert"
+                            initial={reduceMotion ? false : { opacity: 0, y: -4 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            className="px-1 text-xs text-destructive"
+                          >
+                            {t(error)}
+                          </motion.p>
+                        )}
                       </div>
-                      <span className="text-sm font-medium">
-                        {t("contact.form.success")}
-                      </span>
-                    </motion.div>
-                  )}
-                </form>
-              </CardContent>
-            </Card>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {errors.root && (
+                <p role="alert" className="rounded-2xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+                  {t("contact.form.sendFailed")}
+                </p>
+              )}
+              <SendButton
+                type="submit"
+                disabled={isSubmitting}
+                status={isSubmitting ? "sending" : sent ? "sent" : "idle"}
+                className="h-12 w-full justify-center"
+                labels={{
+                  send: t("contact.form.button.send"),
+                  sending: t("contact.form.button.sending"),
+                  sent: t("contact.form.button.sent"),
+                }}
+              />
+              {sent && (
+                <motion.p
+                  role="status"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  className="text-center text-sm text-emerald-700 dark:text-emerald-400"
+                >
+                  {t("contact.form.success")}
+                </motion.p>
+              )}
+            </form>
           </motion.div>
         </div>
       </div>

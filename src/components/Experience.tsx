@@ -2,6 +2,7 @@ import React, { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
 import { IconBuildingSkyscraper as Building2, IconCode as Code, IconBriefcase as Briefcase, IconExternalLink as ExternalLink, IconLayoutGrid as LayoutGrid, IconGauge as Gauge, IconRocket as Rocket, IconUsers as Users, IconBolt as Zap, type Icon as LucideIcon } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
+import { useCardStack } from "../lib/useCardStack";
 
 interface ExperienceItem {
   company: string;
@@ -17,7 +18,6 @@ const experiences: ExperienceItem[] = [
     translationKey: "experience.items.estrelaDeveloper",
     icon: <Briefcase className="w-5 h-5" />,
     highlightIcons: [Code, Zap, Rocket],
-    current: true,
   },
   {
     company: "Johnson & Johnson",
@@ -36,6 +36,7 @@ const experiences: ExperienceItem[] = [
 export default function Experience() {
   const { t } = useTranslation();
   const timelineRef = useRef<HTMLDivElement>(null);
+  const stackRef = useCardStack();
   const [percentage, setPercentage] = useState(0);
   const { scrollYProgress } = useScroll({
     target: timelineRef,
@@ -94,7 +95,7 @@ export default function Experience() {
             </div>
           </div>
 
-          <div className="experience-stack space-y-8">
+          <div ref={stackRef} className="experience-stack space-y-8">
             {experiences.map((exp, index) => (
               <motion.div
                 key={index}
