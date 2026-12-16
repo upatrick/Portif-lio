@@ -111,7 +111,7 @@ export default function Header() {
       <div className="container flex items-center justify-between h-16 sm:h-18 px-4 sm:px-6 lg:px-8">
         {/* Logo */}
         <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-          <Link to="/" className="flex items-center gap-3 group">
+          <Link to="/" className="site-brand flex items-center gap-1 min-[390px]:gap-3 group">
             <div className="relative">
               <img
                 src="/logo-p-escuro.png"
@@ -120,14 +120,14 @@ export default function Header() {
                 className="h-8 w-8 rounded-xl object-cover transition-transform duration-300 group-hover:scale-110 sm:h-10 sm:w-10"
               />
             </div>
-            <span className="text-lg sm:text-xl font-bold bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent group-hover:from-primary/90 group-hover:to-purple-600/90 transition-all duration-300">
+            <span className="text-sm min-[390px]:text-lg sm:text-xl font-bold bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent group-hover:from-primary/90 group-hover:to-purple-600/90 transition-colors duration-300">
               Patrick Dutra
             </span>
           </Link>
         </motion.div>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-2 lg:gap-3">
+        <nav className="ml-auto hidden md:flex items-center gap-1 lg:gap-2 xl:gap-3">
           {navItems.map((item, index) => (
             <motion.button
               key={item.href}
@@ -149,7 +149,7 @@ export default function Header() {
               }}
               transition={{ type: "spring", stiffness: 380, damping: 26 }}
               onClick={() => scrollToSection(item.href)}
-              className={`group relative isolate px-4 py-2 rounded-xl text-sm font-medium transition-colors duration-300 ${
+              className={`group relative isolate px-1.5 lg:px-3 xl:px-4 py-2 rounded-xl text-sm font-medium transition-colors duration-300 ${
                 activeSection === item.href.substring(1)
                   ? "text-primary bg-primary/10 shadow-lg"
                   : "text-muted-foreground hover:text-primary hover:bg-primary/5 hover:shadow-lg"
@@ -158,7 +158,7 @@ export default function Header() {
               <div className="relative z-10 flex items-center gap-2">
                 <motion.span
                   aria-hidden="true"
-                  className="grid h-4 w-4 place-items-center rounded-md"
+                  className="hidden lg:grid h-4 w-4 place-items-center rounded-md"
                   variants={{
                     hover: {
                       rotate: reduceMotion ? 0 : -12,
@@ -198,17 +198,12 @@ export default function Header() {
             </motion.button>
           ))}
 
-          <div className="ml-4 pl-4 border-l border-border/50 flex items-center gap-2">
-            <LanguageToggle />
-            <ThemeToggle />
-          </div>
         </nav>
 
-        {/* Mobile Menu Button */}
-        <div className="md:hidden flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1 min-[360px]:gap-2 md:ml-2 md:border-l md:border-border/50 md:pl-2 xl:ml-7 xl:pl-4">
           <LanguageToggle />
           <ThemeToggle />
-          <motion.div whileTap={{ scale: 0.95 }}>
+          <motion.div className="md:hidden" whileTap={{ scale: 0.95 }}>
             <Button
               variant="ghost"
               size="icon"

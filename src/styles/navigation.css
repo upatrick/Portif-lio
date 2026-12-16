@@ -22,6 +22,17 @@
 .site-navigation[data-menu-open="true"] { background: hsl(var(--background) / .97); }
 .site-navigation[data-menu-open="true"]::before { display: none; }
 
+@media (max-width: 359px) {
+  .site-navigation > .container { padding-inline: 8px; }
+  .site-brand span { font-size: 12px; }
+}
+
+@media (min-width: 768px) and (max-width: 849px), (min-width: 1024px) and (max-width: 1099px) {
+  .site-navigation .site-brand { gap: 6px; }
+  .site-brand span { font-size: 16px; }
+  .site-navigation nav button { padding-inline: 4px; }
+}
+
 @media (max-width: 767px), (pointer: coarse) {
   .site-navigation::before {
     bottom: -48px;

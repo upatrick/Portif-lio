@@ -1,0 +1,56 @@
+/*
+From Uiverse.io by rishichawda - https://uiverse.io/rishichawda/fluffy-robin-48
+MIT License, Copyright (c) I had seen the design concept somewhere and Implemented it on my website (converted the image to svg, added transitions). this was a couple of years ago so i'm not able to find the dribbble or figma link (or wherever i found it). , rishichawda (Rishi Kumar Chawda)
+*/
+.theme-switch {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  min-height: 44px;
+  cursor: pointer;
+  view-transition-name: theme-switch;
+}
+
+.theme-switch svg {
+  width: 100%;
+  border-radius: 2rem;
+}
+
+.theme-switch input:focus-visible + svg {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.theme-switch__container,
+.theme-switch__button,
+.theme-switch__sun,
+.theme-switch__moon,
+.theme-switch__cloud,
+.theme-switch__stars,
+.theme-switch__patches {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.theme-switch input:checked + svg .theme-switch__container { fill: #2b4360; }
+.theme-switch input:checked + svg .theme-switch__button { transform: translate(28px, 2.333px); }
+
+.theme-switch__moon,
+.theme-switch__stars,
+.theme-switch input:checked + svg .theme-switch__sun,
+.theme-switch input:checked + svg .theme-switch__cloud {
+  opacity: 0;
+}
+
+.theme-switch input:checked + svg .theme-switch__moon,
+.theme-switch input:checked + svg .theme-switch__stars {
+  opacity: 1;
+}
+
+/* Keep the switch visible while the circular page reveal runs. */
+::view-transition-old(theme-switch) { display: none; }
+::view-transition-new(theme-switch) { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch svg * { transition: none; }
+}

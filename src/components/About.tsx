@@ -5,6 +5,7 @@ import { IconUser as User, IconCode as Code, IconHeart as Heart, IconCoffee as C
 import { useTranslation } from "react-i18next";
 import { Card, CardContent } from "./ui/card";
 import { Button } from "./ui/button";
+import "../styles/about-highlights.css";
 
 export default function About() {
   const { t } = useTranslation();
@@ -380,7 +381,10 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-16"
+          role="group"
+          aria-label={t("about.title")}
+          tabIndex={isMobile ? undefined : 0}
+          className="about-highlights mt-8 grid grid-cols-2 gap-2 sm:gap-3 md:mt-16 md:gap-6 lg:grid-cols-4"
         >
           {highlights.map((item, index) => (
             <motion.div
@@ -389,20 +393,19 @@ export default function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              whileHover={{ y: -5, scale: 1.02 }}
-              className="group"
+              className="about-highlight group"
             >
-              <Card className="h-full hover:shadow-xl transition-all duration-300 border-border/50 group-hover:border-primary/30 bg-background/50 backdrop-blur-sm">
-                <CardContent className="p-6 text-center">
+              <Card className="about-highlight__glass h-full hover:shadow-xl transition-all duration-300 border-border/50 group-hover:border-primary/30 bg-background/50 backdrop-blur-sm">
+                <CardContent className="about-highlight__content p-2.5 text-center min-[375px]:p-3 md:p-6">
                   <div
-                    className={`inline-flex items-center justify-center w-12 h-12 bg-gradient-to-r ${item.gradient} rounded-xl mb-4 group-hover:scale-110 transition-transform duration-300`}
+                    className={`about-highlight__icon mb-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-r ${item.gradient} transition-transform duration-300 group-hover:scale-110 md:mb-4 md:h-12 md:w-12 md:rounded-xl`}
                   >
-                    <item.icon className="h-6 w-6 text-white" />
+                    <item.icon className="h-4 w-4 text-white md:h-6 md:w-6" />
                   </div>
-                  <h4 className="font-semibold mb-2 text-lg group-hover:text-primary transition-colors">
+                  <h4 className="mb-1 text-sm font-semibold transition-colors group-hover:text-primary md:mb-2 md:text-lg">
                     {item.title}
                   </h4>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
+                  <p className="text-xs leading-4 text-muted-foreground md:text-sm md:leading-relaxed">
                     {item.description}
                   </p>
                 </CardContent>

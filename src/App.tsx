@@ -8,9 +8,8 @@ import SEO from "./components/SEO";
 import Analytics from "./components/Analytics";
 import LoadingSpinner from "./components/LoadingSpinner";
 import ErrorFallback from "./components/ErrorFallback";
+import Home from "./pages/Home";
 
-// Lazy load pages for code splitting
-const Home = lazy(() => import("./pages/Home"));
 const ProjectDetails = lazy(() => import("./pages/ProjectDetails"));
 
 export default function App() {
@@ -21,12 +20,17 @@ export default function App() {
         <Analytics />
         <VercelAnalytics />
         <Layout>
-          <Suspense fallback={<LoadingSpinner />}>
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/projects/:slug" element={<ProjectDetails />} />
-            </Routes>
-          </Suspense>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route
+              path="/projects/:slug"
+              element={
+                <Suspense fallback={<LoadingSpinner />}>
+                  <ProjectDetails />
+                </Suspense>
+              }
+            />
+          </Routes>
         </Layout>
       </HelmetProvider>
     </ErrorBoundary>

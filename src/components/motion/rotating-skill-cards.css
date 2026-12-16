@@ -1,0 +1,48 @@
+/* From Uiverse.io by musashi-13 - https://uiverse.io/musashi-13/strange-eel-100
+   MIT License, Copyright (c) musashi-13 (Karan Hathwar) */
+
+@keyframes skill-orbit-turn {
+  from { transform: perspective(var(--depth)) rotateY(-360deg); }
+  to { transform: perspective(var(--depth)) rotateY(0deg); }
+}
+
+@keyframes skill-orbit-brightness {
+  10%, 90% { filter: brightness(1); }
+  50% { filter: brightness(.1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skill-orbit {
+    --face-width: min(300px, 69vw);
+    --radius: calc(var(--face-width) * 1.08);
+    --depth: calc(var(--radius) * 800 / 150);
+    --period: 20s;
+    padding-block: 4rem;
+    max-width: 850px;
+    margin-inline: auto;
+  }
+
+  .skill-orbit .skill-orbit__ring {
+    grid-template-columns: var(--face-width);
+    justify-content: center;
+    transform-style: preserve-3d;
+    animation: skill-orbit-turn var(--period) linear infinite;
+    will-change: transform;
+  }
+
+  .skill-orbit .skill-orbit__face {
+    grid-area: 1 / 1;
+    min-width: 0;
+    transform: rotateY(calc(360deg * var(--phase))) translateZ(var(--radius));
+    animation: skill-orbit-brightness var(--period) linear infinite;
+    animation-delay: calc(-1 * var(--period) * var(--phase));
+    will-change: filter;
+  }
+
+  @media (hover: hover) {
+    .skill-orbit:hover .skill-orbit__ring,
+    .skill-orbit:hover .skill-orbit__face {
+      animation-play-state: paused;
+    }
+  }
+}

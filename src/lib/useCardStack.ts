@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 
-export function useCardStack() {
-  const stack = useRef<HTMLDivElement>(null);
+export function useCardStack<T extends HTMLElement = HTMLDivElement>() {
+  const stack = useRef<T>(null);
 
   useLayoutEffect(() => {
     if (!stack.current || typeof ResizeObserver === "undefined") return;

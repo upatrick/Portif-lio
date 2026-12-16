@@ -16,7 +16,11 @@
   animation: marquee-scroll var(--duration) linear infinite;
 }
 
-.marquee:hover .marquee-track,
+.marquee--reverse .marquee-track {
+  animation-direction: reverse;
+}
+
+.marquee:not(.marquee--continuous):hover .marquee-track,
 .marquee:focus-within .marquee-track,
 .marquee:active .marquee-track {
   animation-play-state: paused;

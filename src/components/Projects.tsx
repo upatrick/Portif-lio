@@ -1,4 +1,4 @@
-﻿import { useRef } from "react";
+﻿import { useCardStack } from "../lib/useCardStack";
 import { Link } from "react-router-dom";
 import { IconArrowUpRight as ArrowUpRight } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
@@ -9,11 +9,12 @@ import "../styles/projects.css";
 
 export default function Projects() {
   const { t } = useTranslation();
-  const storiesRef = useRef<HTMLOListElement>(null);
+  const storiesRef = useCardStack<HTMLOListElement>();
   const reduceMotion = useReducedMotion() ?? false;
   const { scrollYProgress } = useScroll({
     target: storiesRef,
-    offset: ["start start", "end end"],
+    // Measure the whole list, even when it is shorter than the viewport.
+    offset: ["start 104px", "end 104px"],
   });
 
   return (
@@ -67,13 +68,13 @@ function ProjectStory({
       className="project-story-list__item"
       style={{
         scale: reduceMotion ? 1 : scale,
-        top: `calc(6.5rem + ${index * 0.75}rem)`,
+        top: `min(${104 + index * 12}px, 100svh - var(--card-height) - 5rem)`,
         zIndex: index + 1,
       }}
       initial={reduceMotion ? false : { opacity: 0, y: 24 }}
       whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.18 }}
-      transition={{ duration: 0.5, delay: reduceMotion ? 0 : index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, margin: "0px 0px 80px 0px" }}
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
     >
       <article aria-labelledby={`card-${project.id}`}>
         <Link to={`/projects/${project.slug}`} className="project-story group" aria-labelledby={`card-${project.id} view-${project.id}`}>

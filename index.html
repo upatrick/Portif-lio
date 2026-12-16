@@ -1,9 +1,18 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="antialiased">
+<html lang="en" class="antialiased dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Patrick Dutra - Desenvolvedor fullstack</title>
+    <title>Patrick Dutra - Full-Stack Developer</title>
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "light") {
+          document.documentElement.classList.remove("dark");
+        }
+      } catch {
+        // Keep the default dark theme when storage is unavailable.
+      }
+    </script>
     <link rel="icon" type="image/png" href="/logo-p-escuro.png" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#8b5cf6" />

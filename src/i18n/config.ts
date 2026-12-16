@@ -15,17 +15,22 @@ const resources = {
 };
 
 i18n
+  .on("languageChanged", (language) => {
+    document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
+  })
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
     resources,
-    fallbackLng: "pt",
-    lng: "pt", // default language
+    fallbackLng: "en",
+    supportedLngs: ["en", "pt"],
     interpolation: {
       escapeValue: false, // react already safes from xss
     },
     detection: {
-      order: ["localStorage", "navigator"],
+      order: ["localStorage"],
+      // The old i18nextLng key was automatically set to Portuguese on every load.
+      lookupLocalStorage: "portfolio.language",
       caches: ["localStorage"],
     },
   });

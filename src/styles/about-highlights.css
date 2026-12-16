@@ -1,0 +1,122 @@
+/*
+ * From Uiverse.io by codebykay101 - https://uiverse.io/codebykay101/ugly-lion-23
+ * MIT License, Copyright (c) codebykay101 (CodeByKay)
+ */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .about-highlights.grid {
+    --glass-ink: var(--foreground);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    padding-block: 2rem;
+    border-radius: 1rem;
+    outline-offset: 4px;
+  }
+
+  .dark .about-highlights { --glass-ink: 0 0% 100%; }
+  .about-highlight:nth-child(1) { --tilt: -15deg; }
+  .about-highlight:nth-child(2) { --tilt: -5deg; }
+  .about-highlight:nth-child(3) { --tilt: 5deg; z-index: 1; }
+  .about-highlight:nth-child(4) { --tilt: 15deg; }
+
+  .about-highlights .about-highlight {
+    position: relative;
+    width: 180px;
+    height: 200px;
+    margin: 0 -22px;
+    rotate: var(--tilt);
+    transition: rotate .5s, translate .5s, margin .5s;
+  }
+
+  .about-highlights:is(:hover, :focus-visible) .about-highlight {
+    rotate: 0deg;
+    margin: 0 10px;
+  }
+
+  /* Keep titles clear of the overlap while centering the outer icons. */
+  .about-highlights:not(:hover, :focus-visible) .about-highlight:nth-child(-n+2) {
+    --content-offset: -20px;
+  }
+
+  .about-highlights:not(:hover, :focus-visible) .about-highlight:is(:first-child, :last-child) {
+    translate: 0 34px;
+  }
+
+  .about-highlights:not(:hover, :focus-visible) .about-highlight:last-child {
+    --content-offset: 26px;
+  }
+
+  .about-highlight .about-highlight__glass {
+    overflow: hidden;
+    color: hsl(var(--glass-ink));
+    background: linear-gradient(#fff2, transparent);
+    border: 1px solid hsl(var(--glass-ink) / .1);
+    border-radius: 10px;
+    box-shadow: 0 25px 25px rgb(0 0 0 / .25);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .about-highlight .about-highlight__content {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 100%;
+    padding: 0;
+  }
+
+  .about-highlight .about-highlight__icon {
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    background: none;
+    transform: none;
+    transition: transform .5s;
+  }
+
+  .about-highlight:nth-child(2) .about-highlight__icon {
+    transform: translateX(var(--content-offset, 0px));
+  }
+
+  .about-highlight__icon svg {
+    width: 100%;
+    height: 100%;
+    color: inherit;
+  }
+
+  .about-highlight .about-highlight__content h4 {
+    position: absolute;
+    inset: auto 0 0;
+    display: grid;
+    place-items: center;
+    height: 40px;
+    margin: 0;
+    padding-left: max(0px, 2 * var(--content-offset, 0px));
+    padding-right: max(0px, -2 * var(--content-offset, 0px));
+    transition: padding .5s;
+    background: hsl(var(--glass-ink) / .05);
+    color: inherit;
+    font-size: 1rem;
+  }
+
+  .about-highlight__content p {
+    position: absolute;
+    inset: 62px 10px 40px;
+    display: grid;
+    align-items: center;
+    font-size: 13px;
+    line-height: 17px;
+    opacity: 0;
+    transition: opacity .15s;
+  }
+
+  .about-highlights:is(:hover, :focus-visible) .about-highlight__icon {
+    transform: translateY(-62px);
+  }
+
+  .about-highlights:is(:hover, :focus-visible) .about-highlight__content p {
+    opacity: 1;
+    transition: opacity .25s .25s;
+  }
+}

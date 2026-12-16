@@ -1,13 +1,18 @@
 import React, { lazy, Suspense, useMemo, useCallback } from "react";
 import { motion } from "framer-motion";
-import { IconDownload as Download, IconMail as Mail, IconEye as Eye, IconMessageCircle as MessageCircle, IconSparkles as Sparkles, IconPalette as Palette, IconBolt as Zap, IconStar as Star, IconLoader as Loader } from "@tabler/icons-react";
+import { IconDownload as Download, IconMail as Mail, IconEye as Eye, IconMessageCircle as MessageCircle, IconPalette as Palette, IconBolt as Zap, IconStar as Star, IconLoader as Loader } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "./ui/button";
 import { EyeTracker } from "./EyeTracker";
+import "../styles/hero-availability.css";
 
 import useLiteEffects from "../lib/useLiteEffects";
 
 const SceneCanvas = lazy(() => import("./3d/SceneCanvas"));
+
+function scrollToContact() {
+  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+}
 
 export default function Hero() {
   const { t } = useTranslation();
@@ -159,15 +164,22 @@ export default function Hero() {
             className="space-y-4 sm:space-y-5 md:space-y-6 lg:space-y-8"
           >
             <div className="space-y-3 sm:space-y-4">
-              <motion.div
+              {/* From Uiverse.io by Zain-Muhammad - https://uiverse.io/Zain-Muhammad/plastic-gecko-7
+                  MIT License, Copyright (c) Zain-Muhammad (Zain Muhammad) */}
+              <motion.button
+                type="button"
+                onClick={scrollToContact}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2, duration: 0.6 }}
-                className="inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r from-primary/10 to-purple-500/10 text-primary text-sm font-medium border border-primary/20 backdrop-blur-sm"
+                className="hero-availability text-sm"
               >
-                <Sparkles className="w-4 h-4 mr-2 animate-pulse" />
+                <span className="hero-availability__circle" aria-hidden="true">
+                  <span className="hero-availability__dot" />
+                  <span className="hero-availability__outline" />
+                </span>
                 {t("hero.badge")}
-              </motion.div>
+              </motion.button>
 
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
@@ -208,7 +220,7 @@ export default function Hero() {
                 }
                 className="group shadow-lg hover:shadow-xl transition-all duration-300 text-sm sm:text-base h-11 sm:h-12"
               >
-                <span className="relative z-10 flex w-40 items-center gap-2 text-left sm:w-auto">
+                <span className="relative z-10 flex items-center gap-2 pr-6 md:pr-0">
                   <Eye aria-hidden="true" className="h-4 w-4 shrink-0 group-hover:translate-x-1 transition-transform" />
                   <span>{t("hero.buttons.viewProjects")}</span>
                 </span>
@@ -217,14 +229,10 @@ export default function Hero() {
               <Button
                 variant="outline"
                 size="lg"
-                onClick={() =>
-                  document
-                    .getElementById("contact")
-                    ?.scrollIntoView({ behavior: "smooth" })
-                }
+                onClick={scrollToContact}
                 className="group border-2 hover:bg-primary hover:text-primary-foreground transition-all duration-300 text-sm sm:text-base h-11 sm:h-12"
               >
-                <span className="flex w-40 items-center gap-2 text-left sm:w-auto">
+                <span className="flex items-center gap-2 pr-6 md:pr-0">
                   <MessageCircle aria-hidden="true" className="h-4 w-4 shrink-0 group-hover:scale-110 transition-transform" />
                   <span>{t("hero.buttons.contact")}</span>
                 </span>
@@ -346,7 +354,7 @@ export default function Hero() {
                     onClick={handleDownloadCV}
                     className="flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all duration-300 text-[10px] sm:text-xs h-8 sm:h-9"
                   >
-                    <span className="flex w-14 items-center gap-2 text-left">
+                    <span className="flex items-center gap-2 pr-[22px] md:w-14 md:pr-0 md:text-left">
                       <Download aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
                       <span>{t("hero.profile.buttons.cv")}</span>
                     </span>
@@ -354,14 +362,10 @@ export default function Hero() {
                   <Button
                     size="sm"
                     variant="gradient"
-                    onClick={() =>
-                      document
-                        .getElementById("contact")
-                        ?.scrollIntoView({ behavior: "smooth" })
-                    }
+                    onClick={scrollToContact}
                     className="text-[10px] sm:text-xs h-8 sm:h-9"
                   >
-                    <span className="flex w-14 items-center gap-2 text-left">
+                    <span className="flex items-center gap-2 pr-[22px] md:w-14 md:pr-0 md:text-left">
                       <Mail aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
                       <span>{t("hero.profile.buttons.email")}</span>
                     </span>

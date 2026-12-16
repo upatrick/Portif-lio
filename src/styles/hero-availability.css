@@ -1,0 +1,107 @@
+/* From Uiverse.io by Zain-Muhammad - https://uiverse.io/Zain-Muhammad/plastic-gecko-7
+   MIT License, Copyright (c) Zain-Muhammad (Zain Muhammad) */
+
+.hero-availability {
+  --availability-animation: 2s ease-in-out infinite;
+  --availability-accent: 262 83% 58%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: hsl(var(--primary));
+  background: linear-gradient(110deg, hsl(var(--availability-accent) / .1), hsl(330 81% 60% / .05))
+    hsl(var(--background) / .55);
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  border: 1px solid hsl(var(--availability-accent) / .24);
+  font-weight: 600;
+  position: relative;
+  transition: background-color .2s, border-color .2s, box-shadow .2s;
+  cursor: pointer;
+}
+
+.dark .hero-availability {
+  --availability-accent: 263 96% 77%;
+}
+
+.hero-availability:hover {
+  background-color: hsl(var(--background) / .9);
+  border-color: hsl(var(--availability-accent) / .5);
+  box-shadow: 0 4px 16px hsl(var(--availability-accent) / .14);
+}
+
+.hero-availability:active {
+  background-color: hsl(var(--availability-accent) / .14);
+  box-shadow: none;
+}
+
+.hero-availability:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.hero-availability__circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+  color: hsl(var(--availability-accent));
+  width: 12px;
+  height: 12px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  animation: hero-availability-circle var(--availability-animation);
+}
+
+.hero-availability__dot,
+.hero-availability__outline {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.hero-availability__dot {
+  width: 8px;
+  height: 8px;
+  background-color: currentColor;
+  animation: hero-availability-dot var(--availability-animation);
+}
+
+.hero-availability__outline {
+  width: 12px;
+  height: 12px;
+  animation: hero-availability-outline var(--availability-animation);
+  animation-delay: 0.9s;
+}
+
+@keyframes hero-availability-circle {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.5; }
+}
+
+@keyframes hero-availability-dot {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0); }
+}
+
+@keyframes hero-availability-outline {
+  0% {
+    transform: scale(0);
+    outline: solid 6px currentColor;
+    outline-offset: 0;
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    outline: solid 0 transparent;
+    outline-offset: 6px;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-availability__circle,
+  .hero-availability__dot,
+  .hero-availability__outline {
+    animation: none;
+  }
+}
