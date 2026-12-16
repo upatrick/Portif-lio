@@ -22,17 +22,26 @@ i18n
   .use(initReactI18next)
   .init({
     resources,
-    fallbackLng: "en",
-    supportedLngs: ["en", "pt"],
+    fallbackLng: "pt",
+    supportedLngs: ["pt", "en"],
     interpolation: {
       escapeValue: false, // react already safes from xss
     },
     detection: {
       order: ["localStorage"],
-      // The old i18nextLng key was automatically set to Portuguese on every load.
-      lookupLocalStorage: "portfolio.language",
-      caches: ["localStorage"],
+      // The previous key also stored English automatically on first visit.
+      lookupLocalStorage: "portfolio.selectedLanguage",
+      caches: [],
     },
   });
+
+export function selectLanguage(language: "pt" | "en") {
+  try {
+    localStorage.setItem("portfolio.selectedLanguage", language);
+  } catch {
+    // Language switching still works when storage is unavailable.
+  }
+  return i18n.changeLanguage(language);
+}
 
 export default i18n;

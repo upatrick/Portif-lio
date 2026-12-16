@@ -1,5 +1,6 @@
 ﻿import React from "react";
 import { useTranslation } from "react-i18next";
+import { selectLanguage } from "../i18n/config";
 import "../styles/language-toggle.css";
 
 export default function LanguageToggle() {
@@ -14,7 +15,7 @@ export default function LanguageToggle() {
       type="button"
       className="language-toggle"
       data-language={isPortuguese ? "pt" : "en"}
-      onClick={() => i18n.changeLanguage(isPortuguese ? "en" : "pt")}
+      onClick={() => selectLanguage(isPortuguese ? "en" : "pt")}
       aria-label={label}
       title={label}
     >
