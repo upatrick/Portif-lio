@@ -100,10 +100,7 @@ export default function Header() {
   };
 
   return (
-    <motion.header
-      initial={reduceMotion ? false : { y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: reduceMotion ? 0 : 0.6 }}
+    <header
       data-scrolled={isScrolled}
       data-menu-open={isOpen}
       className="site-navigation fixed top-0 w-full z-50"
@@ -128,15 +125,9 @@ export default function Header() {
 
         {/* Desktop Navigation */}
         <nav className="ml-auto hidden md:flex items-center gap-1 lg:gap-2 xl:gap-3">
-          {navItems.map((item, index) => (
+          {navItems.map((item) => (
             <motion.button
               key={item.href}
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{
-                opacity: 1,
-                scale: 1,
-                transition: { delay: index * 0.1, duration: 0.5 },
-              }}
               whileHover={item.href === "#hero" ? "hover" : { scale: 1.1, y: -3 }}
               whileFocus={item.href === "#hero" ? "hover" : undefined}
               variants={{
@@ -308,6 +299,6 @@ export default function Header() {
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }

@@ -147,9 +147,6 @@
       "dark": "escuro"
     }
   },
-  "common": {
-    "loading": "Carregando..."
-  },
   "errorFallback": {
     "title": "Ops! Algo deu errado",
     "description": "Desculpe pelo inconveniente. Ocorreu um erro inesperado.",

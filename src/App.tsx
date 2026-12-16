@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from "react";
+import React from "react";
 import { Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { ErrorBoundary } from "react-error-boundary";
@@ -6,11 +6,9 @@ import { Analytics as VercelAnalytics } from "@vercel/analytics/react";
 import Layout from "./components/Layout";
 import SEO from "./components/SEO";
 import Analytics from "./components/Analytics";
-import LoadingSpinner from "./components/LoadingSpinner";
 import ErrorFallback from "./components/ErrorFallback";
 import Home from "./pages/Home";
-
-const ProjectDetails = lazy(() => import("./pages/ProjectDetails"));
+import ProjectDetails from "./pages/ProjectDetails";
 
 export default function App() {
   return (
@@ -22,14 +20,7 @@ export default function App() {
         <Layout>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route
-              path="/projects/:slug"
-              element={
-                <Suspense fallback={<LoadingSpinner />}>
-                  <ProjectDetails />
-                </Suspense>
-              }
-            />
+            <Route path="/projects/:slug" element={<ProjectDetails />} />
           </Routes>
         </Layout>
       </HelmetProvider>

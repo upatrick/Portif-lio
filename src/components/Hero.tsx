@@ -1,6 +1,6 @@
 import React, { lazy, Suspense, useMemo, useCallback } from "react";
 import { motion } from "framer-motion";
-import { IconDownload as Download, IconMail as Mail, IconEye as Eye, IconMessageCircle as MessageCircle, IconPalette as Palette, IconBolt as Zap, IconStar as Star, IconLoader as Loader } from "@tabler/icons-react";
+import { IconDownload as Download, IconMail as Mail, IconEye as Eye, IconMessageCircle as MessageCircle, IconPalette as Palette, IconBolt as Zap, IconStar as Star } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "./ui/button";
 import { EyeTracker } from "./EyeTracker";
@@ -158,9 +158,6 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-10 lg:gap-12 items-center">
           {/* Left Content */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
             className="space-y-4 sm:space-y-5 md:space-y-6 lg:space-y-8"
           >
             <div className="space-y-3 sm:space-y-4">
@@ -169,9 +166,6 @@ export default function Hero() {
               <motion.button
                 type="button"
                 onClick={scrollToContact}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2, duration: 0.6 }}
                 className="hero-availability text-sm"
               >
                 <span className="hero-availability__circle" aria-hidden="true">
@@ -182,9 +176,6 @@ export default function Hero() {
               </motion.button>
 
               <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4, duration: 0.8 }}
                 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-bold tracking-tight leading-tight"
               >
                 <span className="block text-foreground">{t("hero.title.line1")}</span>
@@ -195,9 +186,6 @@ export default function Hero() {
               </motion.h1>
 
               <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6, duration: 0.6 }}
                 className="text-sm sm:text-base md:text-lg lg:text-xl text-muted-foreground max-w-full lg:max-w-lg leading-relaxed"
               >
                 {t("hero.description")}
@@ -205,9 +193,6 @@ export default function Hero() {
             </div>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8, duration: 0.6 }}
               className="flex flex-col items-stretch gap-3 sm:flex-row md:gap-4"
             >
               <Button
@@ -241,9 +226,6 @@ export default function Hero() {
 
             {/* Enhanced Stats */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-              transition={{ delay: 1, duration: 0.6 }}
               className="grid grid-cols-3 gap-3 sm:gap-4 md:gap-6 lg:gap-8 pt-6 sm:pt-8 border-t border-border/50"
             >
               <motion.div
@@ -284,9 +266,6 @@ export default function Hero() {
 
           {/* Right Content - Enhanced Profile Section */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
             className="relative"
           >
             <div className="relative grid w-full max-w-sm mx-auto lg:max-w-none min-h-[356px] sm:min-h-[396px] md:min-h-[436px] lg:min-h-[476px] p-2 sm:p-3 lg:p-4 rounded-2xl overflow-hidden bg-gradient-to-br from-primary/5 to-purple-500/5 border border-border/50 backdrop-blur-sm">
